@@ -26,22 +26,22 @@ Ziel der App: Nutzer sollen Länder und Städte interaktiv entdecken, Informatio
 
 ## User Stories
 
-### 1. Weltkarte erkunden
+## **1. Weltkarte erkunden**
 
 **User Story:**
 
-Als Nutzer möchte ich eine interaktive Weltkarte nutzen können, damit ich Länder einfach entdecken und auswählen kann.
+Als Nutzer möchte ich eine interaktive Weltkarte oder eine übersichtliche Länderliste nutzen können, damit ich Länder einfach entdecken und auswählen kann.
 
 **Akzeptanzkriterien:**
 
-- Die Weltkarte wird beim App-Start vollständig geladen angezeigt.
-- Länder sind visuell klar markiert und anklickbar.
+- (Die Weltkarte wird beim App-Start vollständig geladen angezeigt.)
+- Länder sind visuell klar ersichtlich und anklickbar.
 - Beim Klick auf ein Land öffnet sich die Länder-Detailansicht.
-- Die Karte unterstützt Zoom- und Pan-Funktion.
+- Die Karte unterstützt Zoom- und Pan-Funktion. / Die Länderliste unterstützt verschiedene Filter- und Suchoptionen
 
 ---
 
-### 2. Länderinformationen anzeigen
+## **2. Länderinformationen anzeigen**
 
 **User Story:**
 
@@ -50,17 +50,17 @@ Als Nutzer möchte ich auf ein Land klicken und wichtige Informationen sehen, da
 **Akzeptanzkriterien:**
 
 - Nach Auswahl eines Landes werden folgende Daten angezeigt:
-  - Hauptstadt
-  - Währung
-  - Uhrzeit (Live-Anzeige)
-  - Wetterdaten
-  - Kurze Länderbeschreibung
+    - Hauptstadt
+    - Währung
+    - Uhrzeit (Live-Anzeige)
+    - Wetterdaten
+    - Kurze Länderbeschreibung
 - Informationen werden innerhalb von maximal 2 Sekunden geladen.
 - Die Darstellung ist übersichtlich und strukturiert.
 
 ---
 
-### 3. Städte entdecken
+## **3. Städte entdecken**
 
 **User Story:**
 
@@ -75,7 +75,7 @@ Als Nutzer möchte ich innerhalb eines Landes verschiedene Städte ansehen könn
 
 ---
 
-### 4. Wetter und lokale Infos prüfen
+## **4. Wetter und lokale Infos prüfen**
 
 **User Story:**
 
@@ -90,7 +90,7 @@ Als Nutzer möchte ich das aktuelle Wetter, die Uhrzeit und grundlegende Infos e
 
 ---
 
-### 5. Reiseziele speichern
+## **5. Reiseziele speichern**
 
 **User Story:**
 
@@ -105,7 +105,7 @@ Als Nutzer möchte ich Städte und Länder in einer Favoritenliste speichern kö
 
 ---
 
-### 6. Reiseinspiration erhalten
+## **6. Reiseinspiration erhalten (Optional)**
 
 **User Story:**
 
@@ -118,9 +118,7 @@ Als Nutzer möchte ich Empfehlungen für Reiseziele basierend auf meinen Interes
 - Nutzer kann Empfehlungen filtern (z. B. Strand, Stadt, Natur).
 - Empfehlungen werden regelmäßig aktualisiert.
 
----
-
-### 7. Reiseplanung erstellen
+## **7. Reiseplanung erstellen**
 
 **User Story:**
 
