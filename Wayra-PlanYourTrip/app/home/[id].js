@@ -47,29 +47,93 @@ export default function CountryDetail() {
 	}
 
 	return (
-		<ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
+		<ScrollView style={styles.container} contentContainerStyle={styles.content}>
 			<Header title="Detail" leftButton={{ icon: "arrow-back", onPress: () => router.push('/home') }} />
-			
-			<Flag pngUrl={country.flags?.png} svgUrl={country.flags?.svg} style={{ width: "100%", height: 200 }} />
 
-			<Text style={styles.title}>{country.name.common}</Text>
-			<Text style={styles.official}>{country.name.official}</Text>
+			<View style={styles.flagWrapper}>
+				<Flag pngUrl={country.flags?.png} svgUrl={country.flags?.svg} style={styles.flag} />
+			</View>
 
-			<Text style={styles.field}>Region: {country.region}</Text>
-			<Text style={styles.field}>Capital: {country.capital?.[0] ?? '—'}</Text>
-			<Text style={styles.field}>Population: {country.population ? country.population.toLocaleString() : '—'}</Text>
-			<Text style={styles.field}>Currencies: {country.currencies ? Object.keys(country.currencies).join(', ') : '—'}</Text>
-			<Text style={styles.field}>Languages: {country.languages ? Object.values(country.languages).join(', ') : '—'}</Text>
+			<View style={styles.info}>
+				<Text style={styles.title}>{country.name.common}</Text>
+				<Text style={styles.official}>{country.name.official}</Text>
+
+				<View style={styles.stats}>
+					<View style={styles.chip}>
+						<Text style={styles.chipLabel}>Region</Text>
+						<Text style={styles.chipValue}>{country.region ?? '—'}</Text>
+					</View>
+					<View style={styles.chip}>
+						<Text style={styles.chipLabel}>Capital</Text>
+						<Text style={styles.chipValue}>{country.capital?.[0] ?? '—'}</Text>
+					</View>
+					<View style={styles.chip}>
+						<Text style={styles.chipLabel}>Population</Text>
+						<Text style={styles.chipValue}>{country.population ? country.population.toLocaleString() : '—'}</Text>
+					</View>
+				</View>
+
+				<View style={styles.detailsRow}>
+					<View style={styles.detailsCol}>
+						<Text style={styles.fieldLabel}>Currencies</Text>
+						<Text style={styles.fieldValue}>{country.currencies ? Object.keys(country.currencies).join(', ') : '—'}</Text>
+					</View>
+
+					<View style={styles.detailsCol}>
+						<Text style={styles.fieldLabel}>Languages</Text>
+						<Text style={styles.fieldValue}>{country.languages ? Object.values(country.languages).join(', ') : '—'}</Text>
+					</View>
+				</View>
+			</View>
 		</ScrollView>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: { flex: 1, backgroundColor: '#fff' },
+	container: { flex: 1, backgroundColor: '#F7F8FA' },
+	content: { paddingBottom: 40 },
 	center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-	title: { fontSize: 22, fontWeight: '700', marginTop: 12, marginHorizontal: 16 },
-	official: { fontSize: 14, color: '#666', marginHorizontal: 16, marginBottom: 8 },
-	field: { fontSize: 14, marginHorizontal: 16, marginTop: 6 },
+
+	flagWrapper: {
+		justifyContent: 'center',
+		alignItems: 'center',
+		marginHorizontal: 16,
+		marginTop: 25,
+		elevation: 4,
+		shadowColor: '#000',
+		shadowOffset: { width: 0, height: 4 },
+		shadowOpacity: 0.08,
+		shadowRadius: 10,
+	},
+	flag: { width: '100%', height: 220, borderRadius: 14 },
+
+	info: { paddingHorizontal: 16, paddingTop: 12 },
+	title: { fontSize: 24, fontWeight: '800', color: '#0f1724' },
+	official: { fontSize: 14, color: '#6b7280', marginTop: 4 },
+
+	stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+	chip: {
+		backgroundColor: '#fff',
+		paddingHorizontal: 12,
+		paddingVertical: 8,
+		borderRadius: 12,
+		marginRight: 8,
+		marginBottom: 8,
+		elevation: 1,
+		shadowColor: '#000',
+		shadowOffset: { width: 0, height: 1 },
+		shadowOpacity: 0.06,
+		shadowRadius: 4,
+	},
+	chipLabel: { fontSize: 11, color: '#9ca3af' },
+	chipValue: { fontSize: 13, fontWeight: '700', color: '#0f1724', marginTop: 2 },
+
+	details: { marginTop: 12, backgroundColor: 'transparent' },
+	detailsRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 },
+	detailsCol: { flex: 1 },
+	fieldLabel: { fontSize: 13, color: '#6b7280', marginTop: 0 },
+	fieldValue: { fontSize: 15, color: '#111827', marginTop: 4, flexWrap: 'wrap' },
+
 	notFound: { padding: 16, fontSize: 16, color: '#b00' },
 	backButton: { padding: 10, backgroundColor: '#ddd', borderRadius: 5, margin: 10 },
 	backText: { fontSize: 16, color: '#000' },
