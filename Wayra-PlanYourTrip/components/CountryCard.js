@@ -5,10 +5,12 @@ import {
   StyleSheet,
   ActivityIndicator,
   TextInput,
+  Pressable,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import TitleHeader from "./Titel";
 import Flag from "./Flag"; // PNG-first flag renderer; falls back to SVG when PNG fails
+import { Link } from "expo-router";
 
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
@@ -36,7 +38,7 @@ export default function CountryCard() {
 
   // filter data based on search input
   const filtered = data.filter((country) =>
-    country.name.common.toLowerCase().includes(search.toLowerCase())
+    country.name.common.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -62,16 +64,24 @@ export default function CountryCard() {
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <View style={styles.card}>
-            {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
-            <Flag pngUrl={item.flags?.png} svgUrl={item.flags?.svg} style={styles.flag} />
-            <View style={styles.cardBody}>
-              <Text style={styles.name}>{item.name.common}</Text>
-              {item.region ? (
-                <Text style={styles.region}>{item.region}</Text>
-              ) : null}
-            </View>
-          </View>
+          <Link href={`/home/${item.name.common}`} asChild>
+              <Pressable>
+              <View style={styles.card}>
+                {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
+                <Flag
+                  pngUrl={item.flags?.png}
+                  svgUrl={item.flags?.svg}
+                  style={styles.flag}
+                />
+                <View style={styles.cardBody}>
+                  <Text style={styles.name}>{item.name.common}</Text>
+                  {item.region ? (
+                    <Text style={styles.region}>{item.region}</Text>
+                  ) : null}
+                </View>
+              </View>
+            </Pressable>
+          </Link>
         )}
       />
     </View>
