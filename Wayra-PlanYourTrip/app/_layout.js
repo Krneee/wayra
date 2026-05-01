@@ -36,6 +36,12 @@ export default function TabsLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="home/[id]"
+        options={{
+          href: null, // Hide this screen from the tab bar
+        }}
+      />
       <Tabs.Screen name="index" options={{ href: null }} />
     </Tabs>
     </WishlistProvider>
