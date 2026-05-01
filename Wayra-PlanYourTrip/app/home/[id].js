@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from "react-native";
 import Header from "../../components/Header";
 import Flag from "../../components/Flag";
-import { useLocalSearchParams } from "expo-router";
-import { Link } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Pressable } from "react-native";
 
 export default function CountryDetail() {
 	const { id } = useLocalSearchParams();
+	const router = useRouter();
 	const [country, setCountry] = useState(null);
 	const [loading, setLoading] = useState(true);
 
@@ -48,7 +48,7 @@ export default function CountryDetail() {
 
 	return (
 		<ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
-			<Header title={country.name.common} />
+			<Header title="Detail" />
 
 			<Flag pngUrl={country.flags?.png} svgUrl={country.flags?.svg} style={{ width: "100%", height: 200 }} />
 
@@ -60,6 +60,10 @@ export default function CountryDetail() {
 			<Text style={styles.field}>Population: {country.population ? country.population.toLocaleString() : '—'}</Text>
 			<Text style={styles.field}>Currencies: {country.currencies ? Object.keys(country.currencies).join(', ') : '—'}</Text>
 			<Text style={styles.field}>Languages: {country.languages ? Object.values(country.languages).join(', ') : '—'}</Text>
+
+			<Pressable style={styles.backButton} onPress={() => router.push('/home')}>
+				<Text style={styles.backText}>← Back</Text>
+			</Pressable>
 		</ScrollView>
 	);
 }
@@ -71,4 +75,6 @@ const styles = StyleSheet.create({
 	official: { fontSize: 14, color: '#666', marginHorizontal: 16, marginBottom: 8 },
 	field: { fontSize: 14, marginHorizontal: 16, marginTop: 6 },
 	notFound: { padding: 16, fontSize: 16, color: '#b00' },
+	backButton: { padding: 10, backgroundColor: '#ddd', borderRadius: 5, margin: 10 },
+	backText: { fontSize: 16, color: '#000' },
 });
