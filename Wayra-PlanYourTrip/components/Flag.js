@@ -80,7 +80,7 @@ export default function Flag({ svgUrl, pngUrl, style }) {
         <Image
             source={{ uri: pngUrl }}
             style={styles.fill}
-            resizeMode="cover"
+            resizeMode="stretch" // Show the whole flag, even if it leaves empty space (e.g. Switzerland).
             // PNG broken? Switch to the SVG fallback.
             onError={() => setUseSvg(true)}
           />
