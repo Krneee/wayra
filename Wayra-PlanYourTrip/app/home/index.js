@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, Image, FlatList } from "react-native";
 import Header from "../../components/Header";
 import TitleHeader from "../../components/Titel";
-import DetailHome from "../../components/DetailHome";
+import CountryCard from "../../components/CountryCard";
 import { SearchBar } from "react-native-elements";
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
         data={[{ key: "Explore the World" }]}
         keyExtractor={(item) => item.key}
         renderItem={({ item }) => (
-          <DetailHome title={item.key} image={item.image} />
+          <CountryCard title={item.key} image={item.image} />
         )}
       />
     </View>
