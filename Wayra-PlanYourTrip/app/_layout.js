@@ -7,21 +7,30 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "#ffffff",
-        tabBarInactiveTintColor: colors.black,
+        tabBarActiveTintColor: colors.black,
+        tabBarInactiveTintColor: colors.white,
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: colors.primary,
-          paddingTop: 10,
+          backgroundColor: "#B6D0E2",
+          paddingTop: 20,
         },
       }}
     >
       <Tabs.Screen
         name="home/index"
         options={{
-          tabBarLabel: "Home",
+          tabBarLabel: "",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="favorites/index"
+        options={{
+          tabBarLabel: "",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="heart" color={color} size={size} />
           ),
         }}
       />
