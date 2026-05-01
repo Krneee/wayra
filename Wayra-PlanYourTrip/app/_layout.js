@@ -1,10 +1,12 @@
 import { Tabs } from "expo-router";
 import { useTheme } from "../Context/ThemeContext";
+import { WishlistProvider } from "../Context/WishlistContext";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function TabsLayout() {
   const { colors } = useTheme();
   return (
+    <WishlistProvider>
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: colors.black,
@@ -36,5 +38,6 @@ export default function TabsLayout() {
       />
       <Tabs.Screen name="index" options={{ href: null }} />
     </Tabs>
+    </WishlistProvider>
   );
 }

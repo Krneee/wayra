@@ -6,14 +6,18 @@ import {
   StyleSheet,
   ActivityIndicator,
   TextInput,
+  TouchableOpacity,
 } from "react-native";
 import React, { useEffect, useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { useWishlist } from "../Context/WishlistContext";
 import TitleHeader from "./Titel";
 
 export default function DetailHome() {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
+  const { toggleWishlist, isWishlisted } = useWishlist();
 
   useEffect(() => {
     fetch(
@@ -68,6 +72,16 @@ export default function DetailHome() {
               style={styles.flag}
               resizeMode="cover"
             />
+            <TouchableOpacity
+              style={styles.heartBtn}
+              onPress={() => toggleWishlist(item)}
+            >
+              <Ionicons
+                name={isWishlisted(item.name.common) ? "heart" : "heart-outline"}
+                size={20}
+                color={isWishlisted(item.name.common) ? "#e53935" : "#ccc"}
+              />
+            </TouchableOpacity>
             <View style={styles.cardBody}>
               <Text style={styles.name}>{item.name.common}</Text>
               {item.region ? (
@@ -129,6 +143,15 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 8,
+  },
+  heartBtn: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    backgroundColor: "rgba(255,255,255,0.85)",
+    borderRadius: 20,
+    padding: 4,
+    zIndex: 10,
   },
   flag: {
     width: "100%",
