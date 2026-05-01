@@ -78,12 +78,12 @@ export default function Flag({ svgUrl, pngUrl, style }) {
     return (
       <View style={[styles.container, style]}>
         <Image
-          source={{ uri: pngUrl }}
-          style={styles.fill}
-          resizeMode="contain"
-          // PNG broken? Switch to the SVG fallback.
-          onError={() => setUseSvg(true)}
-        />
+            source={{ uri: pngUrl }}
+            style={styles.fill}
+            resizeMode="cover"
+            // PNG broken? Switch to the SVG fallback.
+            onError={() => setUseSvg(true)}
+          />
       </View>
     );
   }
@@ -97,12 +97,12 @@ export default function Flag({ svgUrl, pngUrl, style }) {
       )}
       {!loading && svgText && (
         // SvgXml renders the normalized XML string.
-        // width/height "100%" fills the container; meet = fully visible, never cropped.
+        // width/height "100%" fills the container; slice = behave like 'cover' and crop to fill.
         <SvgXml
           xml={svgText}
           width="100%"
           height="100%"
-          preserveAspectRatio="xMidYMid meet"
+          preserveAspectRatio="xMidYMid slice"
         />
       )}
     </View>

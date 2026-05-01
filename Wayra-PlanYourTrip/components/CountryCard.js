@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   card: {
-    flex: 1,
+    width: "100%",
     borderRadius: 14,
     overflow: "hidden",
     backgroundColor: "#ffffff",
