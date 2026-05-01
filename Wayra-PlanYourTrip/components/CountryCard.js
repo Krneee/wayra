@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  Image,
   FlatList,
   StyleSheet,
   ActivityIndicator,
@@ -9,6 +8,7 @@ import {
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import TitleHeader from "./Titel";
+import Flag from "./Flag"; // PNG-first flag renderer; falls back to SVG when PNG fails
 
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
@@ -63,11 +63,8 @@ export default function CountryCard() {
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <View style={styles.card}>
-            <Image
-              source={{ uri: item.flags.png }}
-              style={styles.flag}
-              resizeMode="cover"
-            />
+            {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
+            <Flag pngUrl={item.flags?.png} svgUrl={item.flags?.svg} style={styles.flag} />
             <View style={styles.cardBody}>
               <Text style={styles.name}>{item.name.common}</Text>
               {item.region ? (
