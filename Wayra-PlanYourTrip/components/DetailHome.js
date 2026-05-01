@@ -1,16 +1,28 @@
-import { View, Text, Image, FlatList, StyleSheet, ActivityIndicator } from "react-native";
-import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  Image,
+  FlatList,
+  StyleSheet,
+  ActivityIndicator,
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import { SearchBar } from "react-native-elements";
+import TitleHeader from "./Titel";
 
 export default function DetailHome() {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
-    fetch('https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region')
-    .then((response) => response.json())
-    .then((json) => setData(json))
-    .catch((error) => console.error(error))
-    .finally(() => setLoading(false));
+    fetch(
+      "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region",
+    )
+      .then((response) => response.json())
+      .then((json) => setData(json))
+      .catch((error) => console.error(error))
+      .finally(() => setLoading(false));
   }, []);
 
   if (isLoading) {
@@ -22,26 +34,46 @@ export default function DetailHome() {
     );
   }
 
+  // filter data based on search input
+  const filtered = data.filter((country) =>
+    country.name.common.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
-    <FlatList
-      data={data}
-      keyExtractor={(item) => item.name.common}
-      numColumns={2}
-      columnWrapperStyle={styles.row}
-      contentContainerStyle={styles.list}
-      showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => (
-        <View style={styles.card}>
-          <Image source={{ uri: item.flags.png }} style={styles.flag} resizeMode="cover" />
-          <View style={styles.cardBody}>
-            <Text style={styles.name}>{item.name.common}</Text>
-            {item.region ? (
-              <Text style={styles.region}>{item.region}</Text>
-            ) : null}
+    <View>
+      <SearchBar
+        placeholder="Search for a country..."
+        containerStyle={styles.searchContainer}
+        inputContainerStyle={styles.searchInputContainer}
+        inputStyle={styles.searchInput}
+        value={search}
+        onChangeText={(text) => setSearch(text)}
+      />
+      <TitleHeader title="Explore the World" />
+      <FlatList
+        data={filtered}
+        keyExtractor={(item) => item.name.common}
+        numColumns={2}
+        columnWrapperStyle={styles.row}
+        contentContainerStyle={styles.list}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Image
+              source={{ uri: item.flags.png }}
+              style={styles.flag}
+              resizeMode="cover"
+            />
+            <View style={styles.cardBody}>
+              <Text style={styles.name}>{item.name.common}</Text>
+              {item.region ? (
+                <Text style={styles.region}>{item.region}</Text>
+              ) : null}
+            </View>
           </View>
-        </View>
-      )}
-    />
+        )}
+      />
+    </View>
   );
 }
 
