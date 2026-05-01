@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import Flag from "../../components/Flag";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Pressable } from "react-native";
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Pressable, TouchableOpacity } from "react-native";
 
 export default function CountryDetail() {
 	const { id } = useLocalSearchParams();
@@ -40,7 +40,7 @@ export default function CountryDetail() {
 	if (!country) {
 		return (
 			<View style={styles.container}>
-				<Header title={id || "Country"} />
+				<Header title={id} />
 				<Text style={styles.notFound}>Country not found: {id}</Text>
 			</View>
 		);
@@ -48,8 +48,8 @@ export default function CountryDetail() {
 
 	return (
 		<ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
-			<Header title="Detail" />
-
+			<Header title="Detail" leftButton={{ icon: "arrow-back", onPress: () => router.push('/home') }} />
+			
 			<Flag pngUrl={country.flags?.png} svgUrl={country.flags?.svg} style={{ width: "100%", height: 200 }} />
 
 			<Text style={styles.title}>{country.name.common}</Text>
@@ -60,10 +60,6 @@ export default function CountryDetail() {
 			<Text style={styles.field}>Population: {country.population ? country.population.toLocaleString() : '—'}</Text>
 			<Text style={styles.field}>Currencies: {country.currencies ? Object.keys(country.currencies).join(', ') : '—'}</Text>
 			<Text style={styles.field}>Languages: {country.languages ? Object.values(country.languages).join(', ') : '—'}</Text>
-
-			<Pressable style={styles.backButton} onPress={() => router.push('/home')}>
-				<Text style={styles.backText}>← Back</Text>
-			</Pressable>
 		</ScrollView>
 	);
 }
