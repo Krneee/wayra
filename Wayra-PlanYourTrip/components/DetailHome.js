@@ -5,9 +5,9 @@ import {
   FlatList,
   StyleSheet,
   ActivityIndicator,
+  TextInput,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import { SearchBar } from "react-native-elements";
 import TitleHeader from "./Titel";
 
 export default function DetailHome() {
@@ -41,15 +41,19 @@ export default function DetailHome() {
 
   return (
     <View>
-      <SearchBar
-        placeholder="Search for a country..."
-        containerStyle={styles.searchContainer}
-        inputContainerStyle={styles.searchInputContainer}
-        inputStyle={styles.searchInput}
-        value={search}
-        onChangeText={(text) => setSearch(text)}
-      />
       <TitleHeader title="Explore the World" />
+      <View style={styles.searchWrapper}>
+        <Text style={styles.searchIcon}>🔍</Text>
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search for a country..."
+          placeholderTextColor="#aaa"
+          value={search}
+          onChangeText={(text) => setSearch(text)}
+          clearButtonMode="while-editing"
+          returnKeyType="search"
+        />
+      </View>
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.name.common}
@@ -78,9 +82,36 @@ export default function DetailHome() {
 }
 
 const styles = StyleSheet.create({
+  searchWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginHorizontal: 16,
+    marginBottom: 40,
+    marginTop: 4,
+    paddingHorizontal: 14,
+    borderRadius: 50,
+    backgroundColor: "#fff",
+    height: 46,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  searchIcon: {
+    fontSize: 15,
+    marginRight: 8,
+    color: "#aaa",
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    color: "#1a1a2e",
+    fontWeight: "500",
+  },
   list: {
     paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingTop: 4,
     paddingBottom: 32,
   },
   row: {
