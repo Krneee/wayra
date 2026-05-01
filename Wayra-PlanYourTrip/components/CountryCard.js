@@ -11,11 +11,15 @@ import React, { useEffect, useState } from "react";
 import TitleHeader from "./Titel";
 import Flag from "./Flag"; // PNG-first flag renderer; falls back to SVG when PNG fails
 import { Link } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { useWishlist } from "../Context/WishlistContext";
+import { TouchableOpacity } from "react-native";
 
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
+  const { toggleWishlist, isWishlisted } = useWishlist();
 
   useEffect(() => {
     fetch(
@@ -65,7 +69,7 @@ export default function CountryCard() {
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <Link href={`/home/${item.name.common}`} asChild>
-              <Pressable>
+            <Pressable>
               <View style={styles.card}>
                 {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
                 <Flag
@@ -73,6 +77,18 @@ export default function CountryCard() {
                   svgUrl={item.flags?.svg}
                   style={styles.flag}
                 />
+                <TouchableOpacity
+                  style={styles.heartBtn}
+                  onPress={() => toggleWishlist(item)}
+                >
+                  <Ionicons
+                    name={
+                      isWishlisted(item.name.common) ? "heart" : "heart-outline"
+                    }
+                    size={20}
+                    color={isWishlisted(item.name.common) ? "#e53935" : "#ccc"}
+                  />
+                </TouchableOpacity>
                 <View style={styles.cardBody}>
                   <Text style={styles.name}>{item.name.common}</Text>
                   {item.region ? (
@@ -86,6 +102,8 @@ export default function CountryCard() {
       />
     </View>
   );
+
+  
 }
 
 const styles = StyleSheet.create({
@@ -109,6 +127,15 @@ const styles = StyleSheet.create({
     fontSize: 15,
     marginRight: 8,
     color: "#aaa",
+  },
+  heartBtn: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    backgroundColor: "rgba(255,255,255,0.85)",
+    borderRadius: 20,
+    padding: 4,
+    zIndex: 10,
   },
   searchInput: {
     flex: 1,

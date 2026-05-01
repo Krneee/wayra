@@ -1,7 +1,17 @@
-import { View, Text, FlatList, Image, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  FlatList,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
 import Header from "../../components/Header";
 import { useWishlist } from "../../Context/WishlistContext";
 import { Ionicons } from "@expo/vector-icons";
+import { Link } from "expo-router";
+import Flag from "../../components/Flag";
+import { Pressable } from "react-native";
 
 export default function Favorites() {
   const { wishlist, toggleWishlist } = useWishlist();
@@ -23,25 +33,30 @@ export default function Favorites() {
           contentContainerStyle={styles.list}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
-            <View style={styles.card}>
-              <Image
-                source={{ uri: item.flags.png }}
-                style={styles.flag}
-                resizeMode="cover"
-              />
-              <TouchableOpacity
-                style={styles.heartBtn}
-                onPress={() => toggleWishlist(item)}
-              >
-                <Ionicons name="heart" size={20} color="#e53935" />
-              </TouchableOpacity>
-              <View style={styles.cardBody}>
-                <Text style={styles.name}>{item.name.common}</Text>
-                {item.region ? (
-                  <Text style={styles.region}>{item.region}</Text>
-                ) : null}
-              </View>
-            </View>
+            <Link href={`/home/${item.name.common}`} asChild>
+              <Pressable>
+                <View style={styles.card}>
+                  {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
+                  <Flag
+                    pngUrl={item.flags?.png}
+                    svgUrl={item.flags?.svg}
+                    style={styles.flag}
+                  />
+                  <TouchableOpacity
+                    style={styles.heartBtn}
+                    onPress={() => toggleWishlist(item)}
+                  >
+                    <Ionicons name="heart" size={20} color="#e53935" />
+                  </TouchableOpacity>
+                  <View style={styles.cardBody}>
+                    <Text style={styles.name}>{item.name.common}</Text>
+                    {item.region ? (
+                      <Text style={styles.region}>{item.region}</Text>
+                    ) : null}
+                  </View>
+                </View>
+              </Pressable>
+            </Link>
           )}
         />
       )}
@@ -58,7 +73,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    gap: 12,
     marginTop: 80,
   },
   emptyText: {
@@ -74,10 +88,10 @@ const styles = StyleSheet.create({
   row: {
     justifyContent: "space-between",
     marginBottom: 16,
-    gap: 16,
   },
   card: {
-    flex: 1,
+    width: "100%",
+    marginBottom: 16,
     borderRadius: 14,
     overflow: "hidden",
     backgroundColor: "#ffffff",
@@ -89,7 +103,7 @@ const styles = StyleSheet.create({
   },
   flag: {
     width: "100%",
-    aspectRatio: 3 / 2,
+    height: 120,
   },
   heartBtn: {
     position: "absolute",
