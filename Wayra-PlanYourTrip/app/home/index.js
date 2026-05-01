@@ -1,11 +1,22 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Image, FlatList } from "react-native";
 import Header from "../../components/Header";
 import TitleHeader from "../../components/Titel";
+import DetailHome from "../../components/DetailHome";
 
-export default function DetailHome() {
+export default function Home() {
   return (
     <View>
       <Header title="Home" />
+      <FlatList
+        data={[{ key: "Explore the World" }]}
+        keyExtractor={(item) => item.key}
+        renderItem={({ item}) => 
+        <DetailHome
+            title={item.key}
+            image={item.image}
+        />
+        }
+      />
     </View>
   );
 }
