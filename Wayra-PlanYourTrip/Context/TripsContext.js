@@ -1,0 +1,44 @@
+import { createContext, useContext, useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+const TripsContext = createContext({
+  trips: [],
+  addTrip: () => {},
+  removeTrip: () => {},
+});
+
+export const TripsProvider = ({ children }) => {
+  const [trips, setTrips] = useState([]);
+
+  useEffect(() => {
+    AsyncStorage.getItem("trips").then((val) => {
+      if (val) setTrips(JSON.parse(val));
+    });
+  }, []);
+
+  const persist = (next) => AsyncStorage.setItem("trips", JSON.stringify(next));
+
+  const addTrip = (trip) => {
+    setTrips((prev) => {
+      const next = [...prev, trip];
+      persist(next);
+      return next;
+    });
+  };
+
+  const removeTrip = (id) => {
+    setTrips((prev) => {
+      const next = prev.filter((t) => t.id !== id);
+      persist(next);
+      return next;
+    });
+  };
+
+  return (
+    <TripsContext.Provider value={{ trips, addTrip, removeTrip }}>
+      {children}
+    </TripsContext.Provider>
+  );
+};
+
+export const useTrips = () => useContext(TripsContext);

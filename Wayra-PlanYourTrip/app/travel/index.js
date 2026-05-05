@@ -1,8 +1,13 @@
 import { View, Text, StyleSheet } from "react-native";
 import Header from "../../components/Header";
 import { FAB } from "react-native-paper";
+import { useRouter } from "expo-router";
+import router from "expo-router";
+import TitleHeader from "../../components/Titel";
+import { useAsyncStorage } from "@react-native-async-storage/async-storage";
 
 export default function Travel() {
+  const router = useRouter();
   return (
     <View style={styles.container}>
       <Header title="Travel" />
@@ -12,9 +17,9 @@ export default function Travel() {
           icon="plus"
           label="Add Trip"
           color="#fff"
-          onPress={() => console.log("Add Trip")}
+          onPress={() => router.push("/travelForm")}
         />
-        <Text style={styles.text}>This is the travel screen.</Text>
+        <TitleHeader title="Your Trips" />
       </View>
     </View>
   );
