@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   bottom: {},
   regionPill: {
     alignSelf: "flex-start",
-    backgroundColor: "rgba(255,255,255,0.88)",
+    backgroundColor: "rgba(0,0,0,0.48)",
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   regionText: {
     fontSize: 9,
     fontWeight: "700",
-    color: "#444",
+    color: "#fff",
     letterSpacing: 0.2,
   },
   overlay: {
