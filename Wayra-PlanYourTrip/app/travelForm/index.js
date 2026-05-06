@@ -10,8 +10,8 @@ import Header from "../../components/Header";
 import { useRouter } from "expo-router";
 import TitleHeader from "../../components/Titel";
 import { TextInput, Button } from "react-native-paper";
-import { useState } from "react";
-import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import { useLocalSearchParams } from "expo-router";
 import { useTrips } from "../../Context/TripsContext";
 
 export default function TravelForm() {
@@ -30,10 +30,26 @@ export default function TravelForm() {
       return;
     }
     if (id) {
-      u
+      updateTrip(id, { where, fromDate, toDate, description });
+      router.push("/travel");
+    } else {
+      addTrip({ id: Date.now().toString(), where, fromDate, toDate, description });
+      router.push("/travel");
     }
-
   }
+
+  useEffect(() => {
+    if (id && trips.length) {
+      const trip = trips.find((t) => t.id === id);
+      if (trip) {
+        setWhere(trip.where);
+        setFromDate(trip.fromDate);
+        setToDate(trip.toDate);
+        setDescription(trip.description);
+      }
+    }
+  }, [id, trips]);
+
 
   function onCancel() {
     router.push("/travel");

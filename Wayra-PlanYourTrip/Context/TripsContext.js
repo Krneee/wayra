@@ -5,6 +5,7 @@ const TripsContext = createContext({
   trips: [],
   addTrip: () => {},
   removeTrip: () => {},
+  updateTrip: () => {},
 });
 
 export const TripsProvider = ({ children }) => {
@@ -43,7 +44,7 @@ export const TripsProvider = ({ children }) => {
   };
 
   return (
-    <TripsContext.Provider value={{ trips, addTrip, removeTrip }}>
+    <TripsContext.Provider value={{ trips, addTrip, removeTrip, updateTrip }}>
       {children}
     </TripsContext.Provider>
   );
