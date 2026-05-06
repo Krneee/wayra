@@ -3,7 +3,7 @@ import Header from "../../components/Header";
 import Flag from "../../components/Flag";
 import { useLocalSearchParams, useRouter, Link } from "expo-router";
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Pressable, TouchableOpacity, Image } from "react-native";
-import citiesData from "../../data/Countrie's_Cities.json";
+import citiesData from "../../data/Countries_Cities.json";
 
 export default function CountryDetail() {
 	const { id } = useLocalSearchParams();

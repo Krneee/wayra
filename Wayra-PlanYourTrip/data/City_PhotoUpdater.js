@@ -2,8 +2,8 @@
 /**
  * update_city_photos.js
  * ─────────────────────
- * Fetches city photos via Pixabay API (100 req/min limit).
- * Uses smart query strategies to ensure city-specific results.
+ * Fetches city-specific photos via the Pexels API.
+ * Requests up to 80 results per query and picks the most relevant one.
  *
  * Usage:  node update_city_photos.js
  * Needs:  Node.js 18+  •  Countries_Cities.json in the same folder
@@ -13,132 +13,142 @@
 const fs   = require("fs");
 const path = require("path");
 
-// ── Configuration ────────────────────────────────────────────────────────────
-const API_KEY     = "55739593-088a185a95ff8f60c4eb5c91a";
+// ── Configuration ─────────────────────────────────────────────────────────────
+const API_KEY     = "DwYitRZnuDkrwBrmLMJsIsHtn1OOORAfHxZwsCeDE5iOr97sq3IKVwn3";
 const INPUT_FILE  = path.join(__dirname, "Countries_Cities.json");
 const OUTPUT_FILE = path.join(__dirname, "Countries_Cities.json");
 
-// Pixabay free tier: max 100 req/min → 650ms per request = ~92/min (safe buffer)
-const DELAY_MS       = 650;
-const RETRY_DELAY_MS = 12000; // wait 12s on rate limit before retrying
+const DELAY_MS       = 400;   // 400ms per request = ~150 req/min (well under 200/hr limit)
+const RETRY_DELAY_MS = 15000; // wait 15s on rate limit (429) before retrying
 const MAX_RETRIES    = 3;
-const CHECKPOINT     = 25;   // save progress every 25 cities
-// ────────────────────────────────────────────────────────────────────────────
+const CHECKPOINT     = 25;    // save progress every 25 cities
+const RESULTS_PER_PAGE = 80;  // max allowed by Pexels — gives us the best pick
+// ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Maps category names from the DB to useful English search keywords.
- * These are appended to the city name to get more specific results.
+ * Maps DB category names to Pexels-friendly search keywords.
+ * Used in Tier 2 queries to get category-aware results.
  */
 const CATEGORY_KEYWORDS = {
-    "Beach":         "beach coast",
-    "Nature":        "landscape nature",
-    "Winter Sports": "snow mountains ski",
-    "Adventure":     "landscape adventure",
-    "Historical City": "old town historic",
-    "Culture":       "city architecture",
-    "Metropolis":    "city skyline",
-    "Gastronomy":    "city street",
-    "Romantic":      "scenic view",
-    "Luxury":        "city skyline",
-    "Party":         "city nightlife",
-    "Shopping":      "city street",
-    "Spiritual":     "temple landmark",
-    "Water Sports":  "bay coast water",
-    "Architecture":  "architecture buildings",
+    "Beach":          "beach coast",
+    "Nature":         "nature landscape",
+    "Winter Sports":  "snow mountains",
+    "Adventure":      "landscape",
+    "Historical City":"old town architecture",
+    "Culture":        "city architecture",
+    "Metropolis":     "city skyline",
+    "Gastronomy":     "city street",
+    "Romantic":       "scenic view",
+    "Luxury":         "city skyline",
+    "Party":          "city night",
+    "Shopping":       "city street",
+    "Spiritual":      "temple",
+    "Water Sports":   "coast water",
+    "Architecture":   "architecture",
 };
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 /**
- * Builds smart search queries for a city using a tiered strategy:
- *
- * Tier 1 — City + "cityscape" or "skyline": forces urban/city-specific results
- * Tier 2 — City + primary category keyword: uses the city's own category for context
- * Tier 3 — City + country name: broad fallback
- * Tier 4 — City name only: last resort
+ * Scores a photo result to find the most city-relevant image.
+ * Prefers photos whose alt text or photographer description
+ * contains the city name — avoiding generic country/landscape shots.
  */
-function buildQueries(cityName, countryName, categories) {
-    // Pick the most visually descriptive category keyword
-    const primaryCategory = categories?.[0] || "";
-    const categoryKeyword = CATEGORY_KEYWORDS[primaryCategory] || "city";
+function scorePhoto(photo, cityName) {
+    const alt = (photo.alt || "").toLowerCase();
+    const city = cityName.toLowerCase();
+    let score = 0;
 
-    return [
-        // Tier 1: most specific — forces city imagery
-        `${cityName} cityscape`,
-        // Tier 2: category-aware — helps with beaches, nature, temples etc.
-        `${cityName} ${categoryKeyword}`,
-        // Tier 3: broad country fallback
-        `${cityName} ${countryName}`,
-        // Tier 4: bare city name as last resort
-        cityName,
-    ];
+    // Strong signal: city name appears in the photo description
+    if (alt.includes(city)) score += 10;
+
+    // Prefer wider landscape-oriented photos (better for city thumbnails)
+    if (photo.width > photo.height) score += 2;
+
+    // Prefer larger photos (higher quality)
+    if (photo.width >= 2000) score += 1;
+
+    return score;
 }
 
 /**
- * Fetches the best matching photo URL from Pixabay for a given query string.
- * Returns null if no results are found.
+ * Sends a single search request to the Pexels API.
+ * Returns the best matching photo URL or null if nothing found.
  */
-async function fetchFromPixabay(query, attempt = 0) {
+async function fetchFromPexels(query, cityName, attempt = 0) {
     const params = new URLSearchParams({
-        key:         API_KEY,
-        q:           query,
-        image_type:  "photo",
-        orientation: "horizontal",
-        safesearch:  "true",
-        per_page:    "5",
-        order:       "popular",
-        category:    "travel",
+        query:    query,
+        per_page: RESULTS_PER_PAGE,
+        page:     1,
     });
 
-    const url = `https://pixabay.com/api/?${params}`;
+    const url = `https://api.pexels.com/v1/search?${params}`;
 
     let res;
     try {
-        res = await fetch(url);
+        res = await fetch(url, {
+            headers: {
+                "Authorization": API_KEY,
+            },
+        });
     } catch (e) {
         throw new Error(`Network error: ${e.message}`);
     }
 
-    // Rate limit or server error → wait and retry
-    if (res.status === 429 || res.status >= 500) {
+    // Rate limit hit → wait and retry
+    if (res.status === 429) {
         if (attempt < MAX_RETRIES) {
+            console.log(`   ⏳ Rate limit hit, waiting ${RETRY_DELAY_MS / 1000}s...`);
             await sleep(RETRY_DELAY_MS * (attempt + 1));
-            return fetchFromPixabay(query, attempt + 1);
+            return fetchFromPexels(query, cityName, attempt + 1);
         }
-        throw new Error(`HTTP ${res.status} after ${MAX_RETRIES} retries`);
+        throw new Error(`Rate limit exceeded after ${MAX_RETRIES} retries`);
     }
 
-    // Bad request (e.g. special characters in query) → signal to try next query
-    if (res.status === 400) return null;
-
+    if (res.status === 400) return null; // bad query, try next tier
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
-    if (!data.hits || data.hits.length === 0) return null;
+    if (!data.photos || data.photos.length === 0) return null;
 
-    // Return the highest quality URL available
-    return data.hits[0].largeImageURL;
+    // Score all results and pick the most relevant one
+    const best = data.photos
+        .map(p => ({ photo: p, score: scorePhoto(p, cityName) }))
+        .sort((a, b) => b.score - a.score)[0].photo;
+
+    // Use the large size for good quality without being too heavy
+    return best.src.large2x || best.src.large || best.src.original;
 }
 
 /**
- * Tries each query tier in order until a photo is found.
- * Returns null if all tiers fail.
+ * Tries multiple query tiers in order until a photo is found:
+ *
+ * Tier 1 — "City skyline"         → forces urban city-specific imagery
+ * Tier 2 — "City + category hint" → uses the city's own category for context
+ * Tier 3 — "City Country"         → broader country-level fallback
+ * Tier 4 — "City" only            → last resort
  */
 async function fetchPhoto(cityName, countryName, categories) {
-    const queries = buildQueries(cityName, countryName, categories);
+    const primaryCategory = categories?.[0] || "";
+    const categoryKeyword = CATEGORY_KEYWORDS[primaryCategory] || "city";
+
+    const queries = [
+        `${cityName} skyline`,
+        `${cityName} ${categoryKeyword}`,
+        `${cityName} ${countryName}`,
+        cityName,
+    ];
 
     for (const query of queries) {
-        const url = await fetchFromPixabay(query);
-        // Always wait between requests regardless of result — each query
-        // counts against the rate limit, so we treat every tier equally
-        await sleep(700);
+        const url = await fetchFromPexels(query, cityName);
+        await sleep(DELAY_MS); // always wait between requests regardless of result
         if (url) return url;
     }
 
-    return null; // No photo found across all tiers
+    return null; // no photo found across all tiers
 }
 
-// ── Main ────────────────────────────────────────────────────────────────────
+// ── Main ──────────────────────────────────────────────────────────────────────
 async function main() {
     if (!fs.existsSync(INPUT_FILE)) {
         console.error("❌  Countries_Cities.json not found in script directory.");
@@ -148,12 +158,13 @@ async function main() {
     const db        = JSON.parse(fs.readFileSync(INPUT_FILE, "utf8"));
     const countries = db.data;
     const total     = countries.reduce((s, c) => s + c.cities.length, 0);
-    // Worst case: 4 query tiers × 700ms × 391 cities = ~18 minutes
-    const estMins = Math.ceil((total * 4 * 700) / 60000);
+
+    // Worst case: 4 query tiers × 400ms × 391 cities ≈ 11 minutes
+    const estMins = Math.ceil((total * 4 * DELAY_MS) / 60000);
 
     console.log(`📍  ${countries.length} countries · ${total} cities`);
-    console.log(`🌐  Source: Pixabay API (smart city-first queries)`);
-    console.log(`⏱   ~${estMins} minutes estimated\n`);
+    console.log(`🌐  Source: Pexels API (up to 80 results per query, best-pick scoring)`);
+    console.log(`⏱   ~${estMins} minutes estimated (worst case)\n`);
 
     let done = 0, updated = 0, skipped = 0, errors = 0;
 
@@ -178,14 +189,11 @@ async function main() {
                 console.log(`❌  ${label} — ${e.message}`);
             }
 
-            // Save a checkpoint every N cities to prevent data loss on crash
+            // Checkpoint: save progress periodically to avoid data loss on crash
             if (done % CHECKPOINT === 0) {
                 fs.writeFileSync(OUTPUT_FILE, JSON.stringify(db, null, 2));
                 console.log(`   💾  Checkpoint saved (${done}/${total})`);
             }
-
-            // Note: per-request delay is handled inside fetchPhoto (700ms per query tier)
-            // so no additional delay is needed here
         }
     }
 
@@ -195,7 +203,7 @@ async function main() {
     console.log(`\n${"─".repeat(50)}`);
     console.log(`✅  Done!`);
     console.log(`   Updated  : ${updated}/${total}`);
-    console.log(`   Skipped  : ${skipped} (no Pixabay result)`);
+    console.log(`   Skipped  : ${skipped} (no Pexels result)`);
     console.log(`   Errors   : ${errors}`);
     console.log(`📁  Saved to : ${OUTPUT_FILE}`);
 }

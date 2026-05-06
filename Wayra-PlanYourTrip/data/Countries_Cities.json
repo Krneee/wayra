@@ -9,7 +9,7 @@
       "cities": [
         {
           "name": "Kabul",
-          "photo": "https://pixabay.com/get/g223d1b0238c9c76233209b4267c33e076cbb9d02ba123a655d3f4f127567aaeaba34b19be34e69cb4826f917187bee6e48fe4b64675c4d8796c713566d878e01_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31736113/pexels-photo-31736113.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -19,7 +19,7 @@
         },
         {
           "name": "Herat",
-          "photo": "https://pixabay.com/get/gacbf29c3f3d8e7b282e2dcf65f25d778c78e219806fad5a3a406f6ebc4e6b8f575de1d9a7f4e11c23cbf0d4b1a680b0635cfff9ed37e5345ac3b7c7132072316_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33716478/pexels-photo-33716478.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -36,7 +36,7 @@
       "cities": [
         {
           "name": "Tirana",
-          "photo": "https://pixabay.com/get/g0f7b348fc3994572af579dce27f36571a41aa35658fc6d8985d7c32b1754b155614025fa43fd898450779303cea10b5ce272fdcb9b0b7ed6a28c550c96dd20bd_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14085010/pexels-photo-14085010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -47,7 +47,7 @@
         },
         {
           "name": "Shkoder",
-          "photo": "https://pixabay.com/get/gbe8f834437fc8523ee7aed6de1aa0cd9b6cfd690012314a892e8d9cff21f4f6634472e0c9c4fa3b7c165c89458ab7903766554d88667a1dab90d8222d6a215ba_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36962961/pexels-photo-36962961.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Nature",
@@ -65,7 +65,7 @@
       "cities": [
         {
           "name": "Algiers",
-          "photo": "https://pixabay.com/get/g83064243f26c331d3b76cb6468af1b00f42db7b67a01f1c683114af3cb4465139d0c10acd6aa7fb0f97ae2f882b36501558dff4889278cc628cec8dd112270fc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11720558/pexels-photo-11720558.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -76,7 +76,7 @@
         },
         {
           "name": "Oran",
-          "photo": "https://pixabay.com/get/gf980029f3b15e9ca42031ba91c670b8765e06800c712416b63234e2ed8a6af1e1e0658a46f3f1a6940e75b9dd8ce5892f0393ba7da48db5f8ab72663fdc59223_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36737518/pexels-photo-36737518.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -87,7 +87,7 @@
         },
         {
           "name": "Constantine",
-          "photo": "https://pixabay.com/get/g3a16a9e43ba0e8f61632259afa1c0f96169a8bf8f0b765f415b3c769e693d78d0488468c795efabc63d73780c067cad11748a966a3a070e1642b267773e97ec2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18314361/pexels-photo-18314361.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -104,7 +104,7 @@
       "cities": [
         {
           "name": "Andorra la Vella",
-          "photo": "https://pixabay.com/get/g3d8128ad53972728c5513e43d4e4daf38d8f74040fa7993c5d38034d6ab3d3ac1c66daa610c78eb4e882bf0a7c76a047cc365017d359ab332c86aa671735c090_1280.jpg",
+          "photo": "https://images.pexels.com/photos/26558346/pexels-photo-26558346.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Shopping",
             "Winter Sports",
@@ -115,7 +115,7 @@
         },
         {
           "name": "Soldeu",
-          "photo": "https://pixabay.com/get/ge99e2375c410f773c1a1b89095443f47a97cca4add22864483d8e61a7160b6c0d64792ef1a4565011f2fdc7b4bf45e696fdaa3da470228f08900e4ec9f178304_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27668927/pexels-photo-27668927.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Nature",
@@ -133,7 +133,7 @@
       "cities": [
         {
           "name": "Saint John's",
-          "photo": "https://pixabay.com/get/g24d1a6280bda02bbbe8753a21c8c53928544a72d897b48424f67664c2a6f624cf25640bc88f9a481453449575d95e8c40fde34c00326d6d6692d2a18eda3e902_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12936149/pexels-photo-12936149.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -144,7 +144,7 @@
         },
         {
           "name": "English Harbour",
-          "photo": "https://pixabay.com/get/gf3967bc59c5ac7cdeddb37c11fd33020babb84d0c6f5191b3be272ca457caf6e635836fe6006acf52533b567fad242a8cce0dbeada65213810483d924ccddf91_1280.jpg",
+          "photo": "https://images.pexels.com/photos/1112364/pexels-photo-1112364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -162,7 +162,7 @@
       "cities": [
         {
           "name": "Buenos Aires",
-          "photo": "https://pixabay.com/get/ge5c2d8cf50b8c8c918b5bb0ba3734e542496be9e93354bc0b8a525b59128d6951af920ded7fea513441924c5e4544cd78175faa0c01a66aa6452cef824aee879_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15942533/pexels-photo-15942533.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -174,7 +174,7 @@
         },
         {
           "name": "Bariloche",
-          "photo": "https://pixabay.com/get/gcdaa48fbec1b96a6713f0fa447890dae4447f7ae8dc7c0ae27cc185fa7df02545c379c45e213fa4f1c6ff1c9829a4164d5f6956365dcd181778f6ba4f7d40f95_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33714448/pexels-photo-33714448.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -185,7 +185,7 @@
         },
         {
           "name": "El Calafate",
-          "photo": "https://pixabay.com/get/g2c72d71188c550a24cf9d6e420791abaf35b3de8c107b00ba4e6ea4a1b5e7f20ce00db89026ac1c2eecf5f424bfc67dee15cd7cd56026aa66c233acaa488037c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20067935/pexels-photo-20067935.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -195,7 +195,7 @@
         },
         {
           "name": "Mendoza",
-          "photo": "https://pixabay.com/get/g4d98df21238eb0477365e9ec41c3a0b48d0ee737886404b1b6d52c9709428f98be2d4427de45589e97e57d4fd51a9c39428d5131af37f3fd0a577edee8dfaa66_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19104652/pexels-photo-19104652.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Gastronomy",
             "Nature",
@@ -206,7 +206,7 @@
         },
         {
           "name": "Salta",
-          "photo": "https://pixabay.com/get/ga7c11634175ac75c453251644bf7bde56467c9379d11fb07426efe2dd5fefb8dd22a6910fda398b33bd848cda7638f2569ce1094eecf7fdfe94972a599e69db1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13146457/pexels-photo-13146457.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -224,7 +224,7 @@
       "cities": [
         {
           "name": "Yerevan",
-          "photo": "https://pixabay.com/get/g7928e33ffc0cff23fbc99d2b2cc0bdb29a9efa0101508854d7c10771a07761328f0d228e424f810888491ee953ba971dc5541a7db9d808abb090a17fcdbc83a3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16206879/pexels-photo-16206879.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -236,7 +236,7 @@
         },
         {
           "name": "Dilijan",
-          "photo": "https://pixabay.com/get/g6dd0854f0ba137405a36401c39fec3059d0df6614d1606a0f56b4952580bcbdd8ae79d353e50ffa61119bef4b5daaf7edc65a578aa81bf96634227156cbfa2dc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35148286/pexels-photo-35148286.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Culture"
@@ -253,7 +253,7 @@
       "cities": [
         {
           "name": "Sydney",
-          "photo": "https://pixabay.com/get/g02b57e04f6efcd6cf41fe8ccdf06cd1e05ae77de3c8738f808e3a6bb362ebd6b035b2c7be9afac52ac495e0a4653b5bd69aa2fdc8846001d1ed88f5908d8c806_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20636688/pexels-photo-20636688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Beach",
@@ -264,7 +264,7 @@
         },
         {
           "name": "Melbourne",
-          "photo": "https://pixabay.com/get/g3cb5cce008052ede46f7162008d7730f49ca2e599bfd56e8fa23aad0ed73dc49f1c05596769204ea544fe9cf366cc6166aaca163d1851f5c05ffa6b185b95b7b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36825735/pexels-photo-36825735.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -276,7 +276,7 @@
         },
         {
           "name": "Cairns",
-          "photo": "https://pixabay.com/get/gbb0bf0cc7a3b98e26d02a348584e4e1ef0d9cb8dbe0827812501b8b91c9bccf1ab33b1197c1fa3b28b8e02265d9a59937dbe0d2012a108f2eef1d5f3c09f10c5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10595958/pexels-photo-10595958.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -287,7 +287,7 @@
         },
         {
           "name": "Brisbane",
-          "photo": "https://pixabay.com/get/g98edfe2946269dd59fa32ff1c59204b90a8c5c5cc19c7b01fb68623047cfd019c4d95152706bdb2e5f3cafb7ab2490cfcd0a7284af48ba0e0e361a22e44e65de_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28100965/pexels-photo-28100965.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -298,7 +298,7 @@
         },
         {
           "name": "Perth",
-          "photo": "https://pixabay.com/get/g0e187c3a53698cf693a374a2fc40cff6a865be53c332c4df0550853df4ce64be8442f0121cad521fa69f301c950ab2fd5f000218f9f5757429162c760773e813_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16229050/pexels-photo-16229050.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Metropolis",
@@ -316,7 +316,7 @@
       "cities": [
         {
           "name": "Vienna",
-          "photo": "https://pixabay.com/get/g9513b230b2f6cf09a082ed94bd964d5884c1cef0bec58353d08f7a565457e0fdfe92c526e3de7958ee5f8e2ab448245d9a9e5b01344b97a5b34b054c3de087d8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33636686/pexels-photo-33636686.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -328,7 +328,7 @@
         },
         {
           "name": "Salzburg",
-          "photo": "https://pixabay.com/get/gf3a37a98a5b76fe6be9b70a57c69cfb71d10d47c83f7d943469aeb4f64d42ea1d40658408576e34229b029882a188ba1a45b4b6ea853f9d6e3e3d353e17272b1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34190237/pexels-photo-34190237.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -339,7 +339,7 @@
         },
         {
           "name": "Innsbruck",
-          "photo": "https://pixabay.com/get/g2e66a5eddfa8267159df93a402953831232f566915c6cc7ce7cc67b71c339b504e3d17d5e16bea2f403257b94ec915622b430e5b4e5e7a6185a03441fc503146_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20807992/pexels-photo-20807992.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Nature",
@@ -350,7 +350,7 @@
         },
         {
           "name": "Hallstatt",
-          "photo": "https://pixabay.com/get/gb2e50ed91d3710514e5b7343861291abcfc528cedbb715560b958a4ff9fe9fcef5a77f0aa2ee7a4d1fe7a1cff4783c84b639dad8ebba706aacf0ba603c4031ac_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35770033/pexels-photo-35770033.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Romantic",
@@ -368,7 +368,7 @@
       "cities": [
         {
           "name": "Baku",
-          "photo": "https://pixabay.com/get/g3bd592c9430aad7234dc20870a2220efc0857390469e05a0f871288327319272e6f2516f288217e0783ee4112a5751e9232b7df851901107d8a4d0a6ba8a847c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33962920/pexels-photo-33962920.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -379,7 +379,7 @@
         },
         {
           "name": "Sheki",
-          "photo": "https://pixabay.com/get/gdc968f878c12583956dda6f1d31ae7815ca8af1768a86b8483fd1054144407584cbec5517a6c508a00f5a7585c53dfcc8bda69386ae45650f17e6068c95614fc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33852553/pexels-photo-33852553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -397,7 +397,7 @@
       "cities": [
         {
           "name": "Nassau",
-          "photo": "https://pixabay.com/get/gbac12597124cfbab87750c7175876a109a2cfb0d5c3ec3d52c070208b411db64e46603e6e80f0b1a2af333ae37ea0c0b49e4e7f4efb4f0ea9384f6c1accf9cc2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/9400986/pexels-photo-9400986.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -408,7 +408,7 @@
         },
         {
           "name": "Freeport",
-          "photo": "https://pixabay.com/get/g7530ce7e94b4e920fba47f11db2a52f408f6d4db04c2b1f2d7c18670715777f6f4e51ca8a21cf091a51cf71d52e3c69bf78494d505f85d8365e92a783f9403ba_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31374106/pexels-photo-31374106.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -426,7 +426,7 @@
       "cities": [
         {
           "name": "Manama",
-          "photo": "https://pixabay.com/get/gefced3db419cac5b07c7517527a113f3bbd263e58287d58af3305340adcc87446c4d7beb2926ba4439588b9820d4bb03761b4a6419bfdeddfdadea0d10e65747_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16178063/pexels-photo-16178063.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Luxury",
@@ -445,7 +445,7 @@
       "cities": [
         {
           "name": "Dhaka",
-          "photo": "https://pixabay.com/get/gb585c891a8b0a96eb08e9239f3c309c4ee705fa185255bdde2cabf8f7b1b6d0143d1191fde60b6683bb1d7938f2844262e80d0cc46a8ac07a53f64034b557afe_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -456,7 +456,7 @@
         },
         {
           "name": "Cox's Bazar",
-          "photo": "https://pixabay.com/get/gdcefd20f963bcd6886e4680fa8697985ebbaf19143e29f59d04d633f0e0928f6cb32ff7bff18bbcc5174467ba1e243233fd9863930747c0248d8227328c6b6aa_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6138765/pexels-photo-6138765.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature"
@@ -473,7 +473,7 @@
       "cities": [
         {
           "name": "Bridgetown",
-          "photo": "https://pixabay.com/get/g30522c3b90470803c9402aa93efc765c1293125d896ad9436c849be134c3f2af0fcaa129d94149702d6a2215414c98e9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32115340/pexels-photo-32115340.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -492,7 +492,7 @@
       "cities": [
         {
           "name": "Minsk",
-          "photo": "https://pixabay.com/get/ga5d61c9762772794f82474638f311c8cff15d04508f386eb34a151eef57ce91aecd0246262ebb86fea1b430ce1672854f0b676338fca47ff289a46fd32f4b7a5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27855082/pexels-photo-27855082.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -503,7 +503,7 @@
         },
         {
           "name": "Brest",
-          "photo": "https://pixabay.com/get/g6f05bd9d814e0f99cdfe222a8f9956df8cadb53a6059e78dc3822b0eda3ba2853057caf6f79907d5535cfe78a2a694996abd23c277f16f21d32e58e9bbfc3f2a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34415600/pexels-photo-34415600.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -520,7 +520,7 @@
       "cities": [
         {
           "name": "Brussels",
-          "photo": "https://pixabay.com/get/g25226584cf49fc9b51ba90e7b155ee637db13a7a15f9e44b5f54950cf3f12b4cac0c2ef974e12f7f866869e050be7b47475acd9275f2ac8dda23993d643dc460_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28530781/pexels-photo-28530781.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -532,7 +532,7 @@
         },
         {
           "name": "Bruges",
-          "photo": "https://pixabay.com/get/g6f95ed78e273e5765000a2664d52d91b7ffaa9e7aff0c70854457c60046ca336c8d8fc501c3f5a1096accc224068134d7e9c3cf4b198caae7bc779d5ee6416b6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5215151/pexels-photo-5215151.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Historical City",
@@ -543,7 +543,7 @@
         },
         {
           "name": "Ghent",
-          "photo": "https://pixabay.com/get/gefe37163ca3b0b1b47d03c936b05acb8b47aedf425703709d1f8bfef0e9b7db6ea0b175a9e3d92df33e428445f7da9beaed75dab77dd0875d1f4c00682de04cf_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31362376/pexels-photo-31362376.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -555,7 +555,7 @@
         },
         {
           "name": "Antwerp",
-          "photo": "https://pixabay.com/get/g98fec794b5324abfe940c121775c14d134e6ac4e5584b59a78da24d8dcd0440ee24b83c7fcb0570b6cd26de5587a848aaf77d9f04c76e621c6bf20262c0c3a18_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14529110/pexels-photo-14529110.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -574,7 +574,7 @@
       "cities": [
         {
           "name": "Belize City",
-          "photo": "https://pixabay.com/get/g433f3454ad2f060cdf2a3d7703cb811ea89e7ce6d81997d35789254e7cbbe96885557fff35f96a04cee45b0490de22a1a580cb37051ae69213648f4cf551b118_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18976054/pexels-photo-18976054.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Water Sports",
@@ -585,7 +585,7 @@
         },
         {
           "name": "San Ignacio",
-          "photo": "https://pixabay.com/get/g17bd03799a4e105af47d91cac62c101fa4a102a007329b75705fceabea29bfe5a0b7cd58592e773a2aa0cc21604ab67427be0e551199668312a5490b10d10b45_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35491433/pexels-photo-35491433.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -603,7 +603,7 @@
       "cities": [
         {
           "name": "Cotonou",
-          "photo": "https://pixabay.com/get/gd6a408f38fb9088ef12de9d7590941af1c7907dacdab667243edcf00920ba76bf54869eaccdaf50e300e0951632c9e2a890423743fa28f07fa516077fee0369f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37084127/pexels-photo-37084127.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis"
@@ -613,7 +613,7 @@
         },
         {
           "name": "Ouidah",
-          "photo": "https://pixabay.com/get/gb3cd87fcc7487a1afd421c560b3b020ead9e4e6952e781f35f50add4dd35ff9d3e46d85b39f3d08c7723ce0ec4450de381ed5e453f92938e2864194207d39418_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11740221/pexels-photo-11740221.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -631,7 +631,7 @@
       "cities": [
         {
           "name": "Thimphu",
-          "photo": "https://pixabay.com/get/gf0c5c078386c7c947b3e860ea448de9b35f455656198ff7701b4bf365ee37f045570c1fab5a2c85faedb95e2c0b798bf18f0a65efc1821f918c5ba2b2c091625_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31640287/pexels-photo-31640287.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -643,7 +643,7 @@
         },
         {
           "name": "Paro",
-          "photo": "https://pixabay.com/get/gaf95e4b1ee758ca979110ac1076ef175fa2458022cf4b796c1d00c19e539812b68488c564fb527cbbc11c9cd3bdac047c96ebb5fc7bbbc3e81dff3e4971b4ffd_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35197059/pexels-photo-35197059.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Spiritual",
@@ -662,7 +662,7 @@
       "cities": [
         {
           "name": "La Paz",
-          "photo": "https://pixabay.com/get/gb441c135dcefdd3700cbadbff2b2a7721847779598d767076a57bd3909bf584d7b56110dee95b9b0d76f8b548b0d89fba0242ba5cd4b1f68ed713105c9607333_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36303146/pexels-photo-36303146.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -673,7 +673,7 @@
         },
         {
           "name": "Uyuni",
-          "photo": "https://pixabay.com/get/gc9df6d305b7d8d7e47279dae17400b129d0f60802cb771c80c97496be5e8f80b04baacdd25143ffd803452d31c78a43e9c593a3c0c48630a09a557a7db746d43_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6082451/pexels-photo-6082451.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -683,7 +683,7 @@
         },
         {
           "name": "Sucre",
-          "photo": "https://pixabay.com/get/g1714d12a35faa952bbe56c0728676c962a74bd19ffaf12994f0542cb1430be1c4fa2b91226204ea112eacab10c066f49f367a3244f5900129574ae2a021f4438_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7051846/pexels-photo-7051846.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -700,7 +700,7 @@
       "cities": [
         {
           "name": "Sarajevo",
-          "photo": "https://pixabay.com/get/g14a092402fa263dfc40cd67cade56e834a9ff9ed34ec3a6332d66ee84c53e01220af0ec44910b865dddfce24c4f4abc81da269f5e2ae11a9ea3c5cd763ec7ccc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36707012/pexels-photo-36707012.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -711,7 +711,7 @@
         },
         {
           "name": "Mostar",
-          "photo": "https://pixabay.com/get/g0d67c8bdb6404da1a0b8d06c26019d0bdf3d5c03cd27f4eb5aaf7c0c1afd0625e95b93f56948ccd62fea56e8e157c25a63e9da4f1e37efe4dd0db178eba01dce_1280.jpg",
+          "photo": "https://images.pexels.com/photos/8677114/pexels-photo-8677114.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -729,7 +729,7 @@
       "cities": [
         {
           "name": "Maun",
-          "photo": "https://pixabay.com/get/g89f6960f9c2be42dddcf1416dc3fc5e74ece9a6756583366a9ccb41d26b65632f3fff39d0c1dd7b51421c09409e1895383cd07f43b2c899ab28ecc47cf2f107a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16010052/pexels-photo-16010052.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -739,7 +739,7 @@
         },
         {
           "name": "Kasane",
-          "photo": "https://pixabay.com/get/ge5c5110f10c7415394029ab6053f0d5ca49ce4af3c445f488585e9a0261c5d99b88164917095e897f3ab934cb45ce592d4eee569aab003110436740d7eb68981_1280.jpg",
+          "photo": "https://images.pexels.com/photos/143141/pexels-photo-143141.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -756,7 +756,7 @@
       "cities": [
         {
           "name": "Rio de Janeiro",
-          "photo": "https://pixabay.com/get/g94970e0962aba037ebda280d361c15d3b4dbc3a529155e5171628129dba75e6b11c949dd5f42f82d832fee0aab4de752654519202d84b2af544702a8e06b388e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30540840/pexels-photo-30540840.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -768,7 +768,7 @@
         },
         {
           "name": "São Paulo",
-          "photo": "https://pixabay.com/get/gc2890ac394602283178daf66ffc5498fe432ee3d25379a67787781cbc1e126b626b7f9483d6f4e31273099fefb11359ce768e5258466a0f149f0c4b6b989fa51_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6420235/pexels-photo-6420235.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -780,7 +780,7 @@
         },
         {
           "name": "Salvador",
-          "photo": "https://pixabay.com/get/gca521005da54434ee7bb1fc7f481f5b41a400fe1473972753449bb7c1079d014d938ae375e368fd9efa21d8ccf86857e94de8c49a2c7ad1294f726e4aab8dd91_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16842368/pexels-photo-16842368.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -792,7 +792,7 @@
         },
         {
           "name": "Manaus",
-          "photo": "https://pixabay.com/get/g08b5208836bc228896f1d5d483f877a25afbdab781e5b723c3a2b07461e325b33809e94783e7b8f1bd7a2478cad99ea8545a5426e274c77ff00296c7249beabb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17291230/pexels-photo-17291230.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -802,7 +802,7 @@
         },
         {
           "name": "Florianópolis",
-          "photo": "https://pixabay.com/get/gb93c011316a6fad429aa2a39ba3b8ccdb4cce3ae1e270a41250bc9e63a37b4e8455e1b52608eeccb4ab467d81a0a2e0dedc5d488683d3aebb9f638f22bcc7752_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6676186/pexels-photo-6676186.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -820,7 +820,7 @@
       "cities": [
         {
           "name": "Bandar Seri Begawan",
-          "photo": "https://pixabay.com/get/gbbb333784f11b78b5bae7df0a1b73a0dbf3debd6b5d389470ee75790b1e64611c4b548c58d6770302ef6e578fd0807c5d5800e85395de4e514fbd313ed4e1fde_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12587133/pexels-photo-12587133.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -838,7 +838,7 @@
       "cities": [
         {
           "name": "Sofia",
-          "photo": "https://pixabay.com/get/gefcce62bdceefd2a16487ee511aa5bbe9aa3cfb08d12ec4525945c9fede81aee9f0d3249ba8af7496739bbebff5aad2a661b29cfbbf21cd7b026fa8f2cccdf9c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18345751/pexels-photo-18345751.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -849,7 +849,7 @@
         },
         {
           "name": "Plovdiv",
-          "photo": "https://pixabay.com/get/g04ac6a2ee5bc3de87175d61794153f723fd031ff6db4465336b0f7a908bdbfc356ff7b14368597658559b88ebad24a626318fcf83c79d7690510944a5db848c9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4456056/pexels-photo-4456056.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -860,7 +860,7 @@
         },
         {
           "name": "Bansko",
-          "photo": "https://pixabay.com/get/g353fcc7e175b2c9db131de66fec3701e6c859bf5d0643bceb21994849c3e93a99dbd1a4701bdbcbeacd0cf00a178103370aaa305763bdb2d92073c0a81572f0b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15576694/pexels-photo-15576694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Nature",
@@ -878,7 +878,7 @@
       "cities": [
         {
           "name": "Siem Reap",
-          "photo": "https://pixabay.com/get/g6f2ecefcedcb36c80140d191cabd7749bbfb2a9b7dd7d68add9fbc1b8be680c30d60de05a150b08002ea5458e0f15fedb08b5400c9e221181b2ee00f2e81c9e3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19143423/pexels-photo-19143423.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -889,7 +889,7 @@
         },
         {
           "name": "Phnom Penh",
-          "photo": "https://pixabay.com/get/g27e358c31dfa04e94d4be0936a7a99c4ef4a9773bc96b69fc329f89041caa876ebdaa7473ba5b39980f5d0d712fa8b147484d635a3099f5eff599d1cd4b239bb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19063338/pexels-photo-19063338.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -900,7 +900,7 @@
         },
         {
           "name": "Sihanoukville",
-          "photo": "https://pixabay.com/get/g60476f3fba680e9132d7a8019e74b078a7bc6d0eac92f4703dfecfe91517cff7ece7802d0d2e1d60448f4bd687c7075a1fa4a06967a25300e71616f2c6dde8ae_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18259623/pexels-photo-18259623.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -918,7 +918,7 @@
       "cities": [
         {
           "name": "Douala",
-          "photo": "https://pixabay.com/get/gb6eda35b5591498410da9ed0b80a576ad06a042c1308c37ed88c92d7ddaaf92459f66b73f1c51f593cd1761894fd6e5b5e1fa70134129818922fe898ed9e0521_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12251155/pexels-photo-12251155.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture"
@@ -928,7 +928,7 @@
         },
         {
           "name": "Yaoundé",
-          "photo": "https://pixabay.com/get/g9baaebe1ba031c4dbc628e79022862c26b9f43f27bfffc24ce087c13076b58bdf9968b3e4a65ca80a08121c0644fa4605b3139220850a7de1524e2a978120945_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17290956/pexels-photo-17290956.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -946,7 +946,7 @@
       "cities": [
         {
           "name": "Toronto",
-          "photo": "https://pixabay.com/get/g6b23bf6516252f1ac15d611c314d12e359953ca58e200085d4886bada4e222dc2e73cf2168409a3020036586f5ce988193b058171ede18f31481e44773067c5c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32203131/pexels-photo-32203131.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -957,7 +957,7 @@
         },
         {
           "name": "Vancouver",
-          "photo": "https://pixabay.com/get/g65bbfe4c51a6676d776b02ef8c9b834060c17f0ab03c8e93628fbc5d86694ad199c8150a5ac778e75ac1200d9612258ab3db21a3b188ff4b9f7bf243cee3bde5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29072584/pexels-photo-29072584.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Nature",
@@ -968,7 +968,7 @@
         },
         {
           "name": "Montreal",
-          "photo": "https://pixabay.com/get/g8bf762a8b1647deb36e4c2c1300b903cca23a510b6d20742df236dd05e6a6665ab436264b855696b941bc4eb03e68bd72f8b4c19ea7db495c183a7660025aadc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29241118/pexels-photo-29241118.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -980,7 +980,7 @@
         },
         {
           "name": "Quebec City",
-          "photo": "https://pixabay.com/get/g1482547bd8fd4ee04c9c7923f742c629a685232baeb5b8258115583e27410a521c8a643dbdddf8dbe2309d12813bd330b0b8f35f15cfe66dad237d9bbe4eff11_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10482352/pexels-photo-10482352.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -991,7 +991,7 @@
         },
         {
           "name": "Banff",
-          "photo": "https://pixabay.com/get/gec5b5e90aede1cf7dc7c537e9deb38add4cab2482b718d71373e9eac66ba4e1d4058cfdfed8ab6a8ac766d2a4d6197c64b2521d92db1c6f3fe67c34ad0b42a33_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33232060/pexels-photo-33232060.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -1002,7 +1002,7 @@
         },
         {
           "name": "Whistler",
-          "photo": "https://pixabay.com/get/g98693928eb79531f0a67839cb285589265e59ba3a2e50919c45708b434c21538b9a1a07c47ddff35185cc5b54635d735c1098f8dddba6b220982e487be0e1f7e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19013110/pexels-photo-19013110.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Nature",
@@ -1020,7 +1020,7 @@
       "cities": [
         {
           "name": "Mindelo",
-          "photo": "https://pixabay.com/get/g1bd64dffcf00feb09bb8e0b0b3d361ae62e19d8d42862aca4a7cd4d4a844572d047923d947649f6132a1b3f14ad91ea686f7a891af484ba3c2a09696f8fa423d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13636689/pexels-photo-13636689.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -1031,7 +1031,7 @@
         },
         {
           "name": "Santa Maria",
-          "photo": "https://pixabay.com/get/g0e6ceb1938bfde430c8a1c13d7cc19b413dc21fc5deaf1d93ee355763c9e29c58db43c473b05cb850b8cf9b400209027c0add32e3b7a2141a39ce54ba0f87d6a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19908541/pexels-photo-19908541.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -1049,7 +1049,7 @@
       "cities": [
         {
           "name": "Santiago",
-          "photo": "https://pixabay.com/get/g5a01bab6b663dc8d72db6b9a427bd3d7ffa228e298008305cb279d61180d6a12008b6308369831e939e158b801382e2a370218b047fbc1c1093a05b2eb45c595_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37309391/pexels-photo-37309391.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -1060,7 +1060,7 @@
         },
         {
           "name": "Valparaíso",
-          "photo": "https://pixabay.com/get/g99fdf0bd19a774c7914f9252b49e93410713c2dd6850177d718e8502c986f11f7d85de884b8bd162b4ab2b14d3d6426613b4f65e49e301fb3d5efb694d3935a9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10989538/pexels-photo-10989538.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -1071,7 +1071,7 @@
         },
         {
           "name": "San Pedro de Atacama",
-          "photo": "https://pixabay.com/get/g4ca3e2deb09c8bc71d4698d3a3aa1cae89e63242b99198077e0ef30830c8379d80c0682d92da970a892e69755dd0be929da0b0e7b52bc29d56a03815e93f1070_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7204225/pexels-photo-7204225.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -1081,7 +1081,7 @@
         },
         {
           "name": "Puerto Natales",
-          "photo": "https://pixabay.com/get/g9e5e81d6f92802490ddc12d3f8f57f365d47654dd41a28cc69fbaddc526853af8cace08ecc37864e3143694948229a015cbdf702f67bb1b24b47ac81a5e53e3c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33307477/pexels-photo-33307477.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -1098,7 +1098,7 @@
       "cities": [
         {
           "name": "Beijing",
-          "photo": "https://pixabay.com/get/g09a7ae6ee817f41fe519b708f83f0418708170c14643048d7f5f26ecf8a2fdee8657bea1a54ed27c3ebd2ff802e3f241874d14ed824c3f4e3f042cd6e61f2400_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36541875/pexels-photo-36541875.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Metropolis",
@@ -1109,7 +1109,7 @@
         },
         {
           "name": "Shanghai",
-          "photo": "https://pixabay.com/get/g10a317b666a2c4edde195f42cd868de2c7343a540d53a245edd9f3fd6dccd600ce7f6bf78968faa5cecc7587a5ee0c7261c0ae78d7eed02ef529747d42c667d1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34648466/pexels-photo-34648466.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Luxury",
@@ -1121,7 +1121,7 @@
         },
         {
           "name": "Xi'an",
-          "photo": "https://pixabay.com/get/gb825fbc0e21a20dd5b23db7a0ea7d3d8c14e2d5de01be9c45723c2f6a472733c0c672e2b4eccae021e725867db1dbf72c05ccff32fa25759f7b6db9bf98c44df_1280.jpg",
+          "photo": "https://images.pexels.com/photos/1749721/pexels-photo-1749721.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1132,7 +1132,7 @@
         },
         {
           "name": "Guilin",
-          "photo": "https://pixabay.com/get/g3b8e3fca397c51248541e2c19ccabdc8441981d10291fd0e16dd313fcbfe87bb8dcf4aa0853055cfcc3f6f9964eb25099294996eba8784f60f2d8c5d76cd74af_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36535023/pexels-photo-36535023.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Culture",
@@ -1143,7 +1143,7 @@
         },
         {
           "name": "Chengdu",
-          "photo": "https://pixabay.com/get/g494b542ad9258574d9d912692df43d76a1c21faf51744eb0c509a10814fa92b56f546c1c56f0831c162379178a365466a0c96cea704600b78dcd4d090d870460_1280.jpg",
+          "photo": "https://images.pexels.com/photos/3945233/pexels-photo-3945233.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -1154,7 +1154,7 @@
         },
         {
           "name": "Hong Kong",
-          "photo": "https://pixabay.com/get/g3b977659ff5bdb061cd9bec5d14db12eb99f5a65d53d5414644dd3b96c80e5ac67b3180b4565d835a79fe7489e56a140bbfc3cba99e6bf81bf67f65cc441d208_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34254219/pexels-photo-34254219.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Shopping",
@@ -1173,7 +1173,7 @@
       "cities": [
         {
           "name": "Cartagena",
-          "photo": "https://pixabay.com/get/g9f252d9b607a9dbf7bf8b7ec7a471adf8caedeba5aad033cffe61823f9c4ec55bde32494f40a823431b41d636d7650e7f128f00f2df41b7df21a244f79dbe170_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33979920/pexels-photo-33979920.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -1185,7 +1185,7 @@
         },
         {
           "name": "Medellín",
-          "photo": "https://pixabay.com/get/g764b2933d6ce5f315591865ad07de53926bef2d6639a56bf74d4416d4b4d991a978424a876211302e693363d793567a912c3efa3969af99b67568b7684f999f9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27825960/pexels-photo-27825960.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1196,7 +1196,7 @@
         },
         {
           "name": "Bogotá",
-          "photo": "https://pixabay.com/get/g287bb22738691db29331296b169014c78976a5436a6794cf49accba9b1f6c4e55cc87f50371521fabd0480f8cece06f4eb33bf8b9282805c052445562186e03b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13581758/pexels-photo-13581758.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -1208,7 +1208,7 @@
         },
         {
           "name": "San Andrés",
-          "photo": "https://pixabay.com/get/gf7fe6bfaf2ec51c581345a05dca63035aedb8c04db44eed2d681dbb8fc22344602c29925fc027ebc3e26baec64f703bd556f6018c9ea54909f7aff9cdace9d5f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13836268/pexels-photo-13836268.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -1226,7 +1226,7 @@
       "cities": [
         {
           "name": "San José",
-          "photo": "https://pixabay.com/get/g2fd03fa80d359da585189a25ef25a5b364a43703fc202775a4ceed9a24cde5704c327f66f08754c2cee7721596a0b34cf3063c7d8dafdf10b1ca16a81ddc99f2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29901202/pexels-photo-29901202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1237,7 +1237,7 @@
         },
         {
           "name": "La Fortuna",
-          "photo": "https://pixabay.com/get/ge045ff323e3b3623d032c4ead409a5eb0424f607f9f93fbfca8c14d94a3ae84ca63387175fd2cff42069461911291992d842683095f22b6959519d07dc46c1a3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34438185/pexels-photo-34438185.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -1247,7 +1247,7 @@
         },
         {
           "name": "Manuel Antonio",
-          "photo": "https://pixabay.com/get/g65c0375248d9a632d85070f82a1cb0718ff42ab16e48d34465b8ef431ba6650fb2c434bd3f4f1751562c1419d3b79ec3d58912267aa9c39b44ab2107a2ee3c63_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11181983/pexels-photo-11181983.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -1265,7 +1265,7 @@
       "cities": [
         {
           "name": "Dubrovnik",
-          "photo": "https://pixabay.com/get/g651cc5a7d7cf52f38fb90e1eec99237697208b00f767194928de12c1a22140da36117e8c1d5747981712ea9b69bcd9db0d6dde7a0b50b025e64e922a386b87e5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/9038880/pexels-photo-9038880.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -1277,7 +1277,7 @@
         },
         {
           "name": "Split",
-          "photo": "https://pixabay.com/get/gd36884bcdb87a054a6760d01a8f63615dfc3f0ca1ed91cc165631b2e8beb9b71330ac6f5cf85e9fd007b7413d171fc3eb71cee24f5e10ca42b7f7977efd5def8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5984682/pexels-photo-5984682.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -1289,7 +1289,7 @@
         },
         {
           "name": "Zagreb",
-          "photo": "https://pixabay.com/get/gcd911950bd51ec4358132f4275a841bc45baa77a3b20106621c4bb969b5cafa0824b3f56e2957bcb559b08ab5147b31df35780cd1a2c57cdf3cd1dc1efee461e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/23469024/pexels-photo-23469024.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1300,7 +1300,7 @@
         },
         {
           "name": "Hvar",
-          "photo": "https://pixabay.com/get/g1ca9dad92f35ecdd6afae4b0f4c9f4b3707bbd06641e94e086bc3b6519c955e6b572a587d91e6bc275c1541d4f190a7f73c725e0677f8a82fd75d902b44c8d0a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13736149/pexels-photo-13736149.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -1319,7 +1319,7 @@
       "cities": [
         {
           "name": "Havana",
-          "photo": "https://pixabay.com/get/g740eec8b5c0e0e916f31f7383e504479aaa346a5766e71a01c06882174942265cb88a2fe6464b06329356122fb0198d5e97f1701d2806ea4a09819d1008972c3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16011117/pexels-photo-16011117.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1330,7 +1330,7 @@
         },
         {
           "name": "Trinidad",
-          "photo": "https://pixabay.com/get/g8a324b0961f6349a9ae84986e8212a7c39e270b294c0bd2e0919ac7a637b6ebf89fddce9eede01285d9eaac0f086032e1fa62b49d7898ef1c1770c697e2b7762_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30871803/pexels-photo-30871803.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1341,7 +1341,7 @@
         },
         {
           "name": "Varadero",
-          "photo": "https://pixabay.com/get/g19c61c7368082a4a1e51c2074294de8f03c6860cd5cf3d14c25b3e9a58871de106b36b99581d7820ce91ef7c14c9a117d8021d3b6d97311687524e6afb4732f8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/1637117/pexels-photo-1637117.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -1359,7 +1359,7 @@
       "cities": [
         {
           "name": "Paphos",
-          "photo": "https://pixabay.com/get/g64a21ad1e047a74fa0870a9410cf611118977de756c7d85980035428f51b0279b038ec761b812b13f6b2189d62665c528674f418d2d8cc44b116375ab0fa4bc9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30563627/pexels-photo-30563627.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -1370,7 +1370,7 @@
         },
         {
           "name": "Limassol",
-          "photo": "https://pixabay.com/get/gae1081be3fcf2e53116daf1ee284f1f6d1a9d4e4b600fa8f7adaafbdc8e0a15889ac59479fe7f97823dc5a042a916ee00fdec1e4917b81b70fe5da5ce47215e6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32056715/pexels-photo-32056715.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Gastronomy",
@@ -1389,7 +1389,7 @@
       "cities": [
         {
           "name": "Prague",
-          "photo": "https://pixabay.com/get/gc55fdc2b659db600d2d03d6c6656b67ed9ab703d0cead7f1b4e5af190373615c5fc7c82fbb773aae528560004de9a9912a9eb0b1f7c77153ef8d2d71a985b754_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17866176/pexels-photo-17866176.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1401,7 +1401,7 @@
         },
         {
           "name": "Český Krumlov",
-          "photo": "https://pixabay.com/get/ge9350f8754b4736ac0698a1e5b13046ba13d215b00461db7ea2e84dd98359f7a04813614fb6ec7020fed9257b88ade4bb4a311b21cdef27e19661e2f99070f8b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15259725/pexels-photo-15259725.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Romantic",
@@ -1412,7 +1412,7 @@
         },
         {
           "name": "Brno",
-          "photo": "https://pixabay.com/get/g91889bc4537f57316a3b76dcda4ffc00bd638b0b1f58b89285dcb2426ce49cf9dc153adda47bf5e4a381ce6a7cf384c51cfe01e2b27ba5f55d488a09558c1847_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12290930/pexels-photo-12290930.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -1430,7 +1430,7 @@
       "cities": [
         {
           "name": "Copenhagen",
-          "photo": "https://pixabay.com/get/gf52a2c5a25a7fb5ae4ccb109583b21e757e0e3d3f76a7314bf92ae3054b0c87de588d7584864de9d45bfb56a09355cae3863baf4fdcdad7cbb12a7c53595f3cf_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36164493/pexels-photo-36164493.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1441,7 +1441,7 @@
         },
         {
           "name": "Aarhus",
-          "photo": "https://pixabay.com/get/g31ea369426d66f727e5c73f79601b9eda81173ff537d5316d8677315627452123ed55fcfba5372e6bebff4cba227c54736a9d6f3b74a8dfde054042a52ffd003_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16375882/pexels-photo-16375882.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -1459,7 +1459,7 @@
       "cities": [
         {
           "name": "Punta Cana",
-          "photo": "https://pixabay.com/get/g1a4fdd6c89ea1d3222deb2d424d3c4773ccf45c767ac565de40c6a1a6f4c803b9be9aa8d1a93f3456a782fbb59ad40a7027484156451dc8663af279f015824a2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/2646849/pexels-photo-2646849.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Luxury",
@@ -1471,7 +1471,7 @@
         },
         {
           "name": "Santo Domingo",
-          "photo": "https://pixabay.com/get/g4c0bd206a569ea4869f7d6f9742e3ccac87255f93e351284da2b684753355bb840280ac7f2d674d4bb59058d4a4681e741322afb1d674fa9640361786ff0bd83_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12927599/pexels-photo-12927599.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1489,7 +1489,7 @@
       "cities": [
         {
           "name": "Quito",
-          "photo": "https://pixabay.com/get/gdaffee766f4b8a5bdb490746304023a11cea3e594368bcb645411251851a315bf1c096ca7920bd12fed831dc3e348e5661f34a60b3e64214e99048a54a92726a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18309486/pexels-photo-18309486.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1500,7 +1500,7 @@
         },
         {
           "name": "Galápagos Islands",
-          "photo": "https://pixabay.com/get/g16ab505f6949015c1cd8f1a586add23d67227e54b04fa778bfc8b2744999526b195bbcefebb3eec2a67aa2a8d6a7ce08d8c515fb90c3893439f2e1864c0bebd2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37069287/pexels-photo-37069287.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -1511,7 +1511,7 @@
         },
         {
           "name": "Cuenca",
-          "photo": "https://pixabay.com/get/g0bdce1484d91b3bf4088aeefa03933c6ce95ff17aa9c6f02cda7e9b1c4f48f6871491b8704407d25e20cfefe56fc05d97b5a3fc46cdbcee34f2aace4351a6fc3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10824057/pexels-photo-10824057.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1529,7 +1529,7 @@
       "cities": [
         {
           "name": "Cairo",
-          "photo": "https://pixabay.com/get/gd2927e1ad87d10ee0b641ff55c62bb4d848cbef996b90d5272c5d3969b0e63acf71c0f375f5df4009f35bf2371aed6251234a537739a6dafcaa2a0107e7df546_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5609738/pexels-photo-5609738.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1540,7 +1540,7 @@
         },
         {
           "name": "Luxor",
-          "photo": "https://pixabay.com/get/g33561226eb740a4803d642264b811ea9aab05973815a784069fdde7af4a33e3d03462481f1607a61914735e0bc482f9c266cc33c51a9be6600443483402e32a2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15131542/pexels-photo-15131542.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1551,7 +1551,7 @@
         },
         {
           "name": "Hurghada",
-          "photo": "https://pixabay.com/get/g09d9779e233796fc1a452feef02c9e70f18ba2250340da0d7703aea7a7525477ebedba3b52ef97cf6bea85c78bff13123de7ec9318b2e552a9aa1a165c469cf9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/22643850/pexels-photo-22643850.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -1562,7 +1562,7 @@
         },
         {
           "name": "Sharm el-Sheikh",
-          "photo": "https://pixabay.com/get/g00515eb8905872b5afa3c56e02544416ae26e0a671c2d52a2d29705f462c344c0f50014355148c8d1ab758e454ace3e003649b8718e835f47b83e6bb0db7ae5c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18886767/pexels-photo-18886767.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -1573,7 +1573,7 @@
         },
         {
           "name": "Aswan",
-          "photo": "https://pixabay.com/get/g911f2d3d22e1131b9d36dae363db8178ad81857f9481a341f27abbd455196d4b4c204968f1f03a9d320df5762c446f50ed44314aa7a95a5f25e9634fe7352a0d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/25070513/pexels-photo-25070513.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1591,7 +1591,7 @@
       "cities": [
         {
           "name": "Tallinn",
-          "photo": "https://pixabay.com/get/g76785c0337bce7174a40b68a0e54bedba765e7b2137c96856894c66e399541917ad75726096105dae76ff17e942af13c6fdfc45aba08d2cee38faf0a61417f02_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35838020/pexels-photo-35838020.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1602,7 +1602,7 @@
         },
         {
           "name": "Tartu",
-          "photo": "https://pixabay.com/get/g4abc2f31eaef7d274a2b2fe5d6d598aacd14b140ac63a06c03fbb8a0a5a6281b72c8729a85b3b4e21b8eb76437b879d6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34951425/pexels-photo-34951425.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City"
@@ -1619,7 +1619,7 @@
       "cities": [
         {
           "name": "Addis Ababa",
-          "photo": "https://pixabay.com/get/g8213ccc018a7f9af96235938dfb969b82647be9a821a2ba7a086f7fbb29c17ac5fecfa87df1aa48921b94620cdd3bb788df3b96b935b1eca46bcd7a251d557e8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35368884/pexels-photo-35368884.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1630,7 +1630,7 @@
         },
         {
           "name": "Lalibela",
-          "photo": "https://pixabay.com/get/gd8e2b18cb27d932872e6eae1bb7490e5c6ff9f9f797fc621d437a12fc992eae292d6bd360f91b98ea0f7cd6c1378712f264588f4a80fe8fb3d626eb9852f1869_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7438884/pexels-photo-7438884.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Historical City",
@@ -1641,7 +1641,7 @@
         },
         {
           "name": "Gondar",
-          "photo": "https://pixabay.com/get/gf8b264a14dbaf4a70ec853248919e9f8b64d927304ec7cbc2b2a8748114bf48a96545b0333408c8c6106894811e15a426424dbce01a9035eb673ffee6b6ef2d3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36713799/pexels-photo-36713799.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -1658,7 +1658,7 @@
       "cities": [
         {
           "name": "Nadi",
-          "photo": "https://pixabay.com/get/gc5804f58e5fb84b8a16de85d451c77d25f805a990a2aed32cd9d116a7dc5b83d53cec7138b76d9dffa4719185e1ecb206331e2138e0658828c49d9c5e242f31e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/26087992/pexels-photo-26087992.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -1669,7 +1669,7 @@
         },
         {
           "name": "Suva",
-          "photo": "https://pixabay.com/get/g451adabe8ac180d1cadbaa918442a388e60e43fb8cc2808eaaae3e7f74a5fda393240a93d03cf82000444778953a234a7c717c1e6cb33bc747442b3dfb9401e4_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29350889/pexels-photo-29350889.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis"
@@ -1686,7 +1686,7 @@
       "cities": [
         {
           "name": "Helsinki",
-          "photo": "https://pixabay.com/get/g14d465ffe1cdc0bbb8e41ea409a658bd4b25c5d35d8d9716a3048bd5d106caf82a83b4dc8e460aafa306765134f82df99a344be542a2b625346b77774be3486d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11929487/pexels-photo-11929487.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1698,7 +1698,7 @@
         },
         {
           "name": "Rovaniemi",
-          "photo": "https://pixabay.com/get/ga8a059e7da3ede27b75fb802b6e3b4d6e802d1a9ae722ab02c536f6cabafb84a4aad214fead0f272374a80cff3ce46a18f5fc50f18e7b171033ec4cc1cff15fb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28277446/pexels-photo-28277446.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -1716,7 +1716,7 @@
       "cities": [
         {
           "name": "Paris",
-          "photo": "https://pixabay.com/get/g659d9da0a5c8fa10408f14738d044ebce07a1c973c5121805269c35f86755fdebfc5dcb7a10ab59504e7744762ab4271e4813b8af075c6b6921caf8696660bdb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32785065/pexels-photo-32785065.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Romantic",
@@ -1729,7 +1729,7 @@
         },
         {
           "name": "Nice",
-          "photo": "https://pixabay.com/get/g7dedeb931be9b36852dfc1cc9d075db01b3aeff301ec4c57f59b1bd32b8568d5053862b069d4d749cb3aaf0cd3fb7eb19c9f778d543359e3c28cbee4bef159c4_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12287210/pexels-photo-12287210.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -1740,7 +1740,7 @@
         },
         {
           "name": "Lyon",
-          "photo": "https://pixabay.com/get/g5946efa152c416b1d9c1eb87bbd2cccd165e7cf8618af8a7a3de3c3390e416753ead7c9c6c3d1bc12d51200ebc680b5668c8f214e056208b6f6128bb7be9017c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32711016/pexels-photo-32711016.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Gastronomy",
             "Historical City",
@@ -1751,7 +1751,7 @@
         },
         {
           "name": "Bordeaux",
-          "photo": "https://pixabay.com/get/ge634ab911190e754a99ac55b2479b23616c10f698a45aff07395e379b1398492530f4f7533b903b851ea65f1a1d72169b0429a7223b0b64e5d6f1af0b5d6716f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30732706/pexels-photo-30732706.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Gastronomy",
             "Culture",
@@ -1762,7 +1762,7 @@
         },
         {
           "name": "Marseille",
-          "photo": "https://pixabay.com/get/g034922eeffd3dcb7ce1af8b0598f421ca743cbef1af98213593482dceaaf59eff0ec4501c24418d38603b854ecf3dcb9ac16d8e07c50d329729736e0d331f1cf_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33693874/pexels-photo-33693874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -1773,7 +1773,7 @@
         },
         {
           "name": "Chamonix",
-          "photo": "https://pixabay.com/get/g0256b2e5b65c0cc3e22a9497a47c00b2838e176fda14d76b8af7a4bf328fd10578bf64158c15bb24bea40621b2e332ee9968364b55710abdb4f49051f0ea78ee_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35604450/pexels-photo-35604450.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Nature",
@@ -1791,7 +1791,7 @@
       "cities": [
         {
           "name": "Libreville",
-          "photo": "https://pixabay.com/get/ga47cc01d3548c1364bb47c3d9f3b031720116b4a572164b1dcc3836d65bbca3f1432516d33e0f95ede9cda9e18e6b99b24d163425219155d49460cd17e7d1a54_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15390189/pexels-photo-15390189.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis",
@@ -1809,7 +1809,7 @@
       "cities": [
         {
           "name": "Tbilisi",
-          "photo": "https://pixabay.com/get/g8437b20f598c54769b87af9d55cef629c18c47a6ad8d9b47d4d8677460ff8431943a91923a0d3aeba5a8311267a75c13cabe07f7fde6226bb73413253b224c9e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31701709/pexels-photo-31701709.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Gastronomy",
@@ -1821,7 +1821,7 @@
         },
         {
           "name": "Kazbegi",
-          "photo": "https://pixabay.com/get/gcfd6dca61c954df88d82bb32a0ec3e9169b453b8a3de362759b4bb1b58ebfc6721ebdc679bf46884717820fbc49d7191e078d9b76d90ac83ba03b3635c38f7dc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33991793/pexels-photo-33991793.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -1839,7 +1839,7 @@
       "cities": [
         {
           "name": "Berlin",
-          "photo": "https://pixabay.com/get/gd14d22787be76739549a3abbbf9591de3fe3b9832cfce20328d51229eca75caada68936daccf260dccd7b2a21b2e3ac5a637b1e594348c1097c38865f41b9315_1280.jpg",
+          "photo": "https://images.pexels.com/photos/1268127/pexels-photo-1268127.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1851,7 +1851,7 @@
         },
         {
           "name": "Munich",
-          "photo": "https://pixabay.com/get/gdfb43f68fcd47fd6ce54c998a537e62de58d3f7278428acde0b7eb03f46adafb983e4ab7d0a07f136c59d1d3deaae1bd2e625cdf4cb37a0830a94a425ce405f5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/22702101/pexels-photo-22702101.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -1863,7 +1863,7 @@
         },
         {
           "name": "Hamburg",
-          "photo": "https://pixabay.com/get/g9d7d4b16a9f8d0ac37139bc707911a7a166499ed9a106fa93cd184f50807e9cfd15d14cb3d0321a68ffd071f46178673a07ab6326a50d5b8d745f18abd2e5583_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33693338/pexels-photo-33693338.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1875,7 +1875,7 @@
         },
         {
           "name": "Neuschwanstein",
-          "photo": "https://pixabay.com/get/g66db0b7705e7a1a0d2828204f9a5f3356e1d1e1fdf0832c29f40b1d1fdd7e7db2b4207ed1ad98e5dcda78742f89c81580d15161d7faabdc95f049e288f21f072_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19323960/pexels-photo-19323960.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Historical City",
@@ -1886,7 +1886,7 @@
         },
         {
           "name": "Cologne",
-          "photo": "https://pixabay.com/get/g2f74f9a86407fb069193acbc3a5ae04449af9f68cd00b38abc9d382f22fca999060a288dbb71019adab7ed9cd7472064e2cb78cd6052e249e36c9e6931b99de6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15999576/pexels-photo-15999576.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1897,7 +1897,7 @@
         },
         {
           "name": "Frankfurt",
-          "photo": "https://pixabay.com/get/g671c14070389c10426f3109ff94266b21068a243d685f9d063c75781992632f1b5b09ff0abc6617cc7773f6709075f86472614a086a732dd01193da90ba454df_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20101853/pexels-photo-20101853.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1915,7 +1915,7 @@
       "cities": [
         {
           "name": "Accra",
-          "photo": "https://pixabay.com/get/g5c12809467a8f110805ff1431464248726623ed5122d5aff7f2501e233b54fa3f40d1314380b467c39599d6f1c1a9b9579da20faa7ee0ceb0f95a794c16a83d4_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35175022/pexels-photo-35175022.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -1926,7 +1926,7 @@
         },
         {
           "name": "Cape Coast",
-          "photo": "https://pixabay.com/get/ged1e87c1295df40c44f47fe378861977b47d19b4a5022ccd848242d7e4eefeb88e7db204b01cc499743bf6c5b357f53e424f40ddd0fdb5a2523961ff8e54ecf7_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33658298/pexels-photo-33658298.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1944,7 +1944,7 @@
       "cities": [
         {
           "name": "Athens",
-          "photo": "https://pixabay.com/get/g479d734fa8a19f50df37bc6d27db239503d972743961d85fc2ca07d7540bf16c96a87f21014da7485ddd5b8a2919a4f3391f3c6c7731dea56ba01b5bad19cd7b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37187279/pexels-photo-37187279.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -1955,7 +1955,7 @@
         },
         {
           "name": "Santorini",
-          "photo": "https://pixabay.com/get/g46156b787be612d4cca90a60e2c9db2de84a34641a33eacf9385b1aae33878886a10d9af9498dec67b971015093527e32eaaf917c54f18b170669565e7987073_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15238390/pexels-photo-15238390.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Beach",
@@ -1966,7 +1966,7 @@
         },
         {
           "name": "Mykonos",
-          "photo": "https://pixabay.com/get/g988597a4cef1bdbcc6185c7d59489edbaec3b2e38a0fa3d7c507068ae02adcbc517525cb3cc1b772aabe387c067b2f3584ca3eb988aae04b5da616c86b9e94db_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13650561/pexels-photo-13650561.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Party",
             "Beach",
@@ -1978,7 +1978,7 @@
         },
         {
           "name": "Crete",
-          "photo": "https://pixabay.com/get/gceab9c0f061d407aa2411aa53d65f162545d08252f779852d3e28ab0ec6a4c0862530f2ae5f1be76b5162c742944fb9e7adcf1007491d71807a00d5f90e138b3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13059620/pexels-photo-13059620.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -1990,7 +1990,7 @@
         },
         {
           "name": "Rhodes",
-          "photo": "https://pixabay.com/get/gf68bb154694e9cfcec76cc0c360c934b72866135a1270c24bdc570133591262c681237225116f4792e75ed0657744800c3890ebc45776561a4441c0cb7a87665_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33151488/pexels-photo-33151488.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -2008,7 +2008,7 @@
       "cities": [
         {
           "name": "Antigua",
-          "photo": "https://pixabay.com/get/gae5208eb686352e7e2247044229d6e052cd11ef7506b2ccb3270675363b3856d23f274b4261b11f68ebbd55bba9abe8273f248298dee8104ea36efb2186a2877_1280.jpg",
+          "photo": "https://images.pexels.com/photos/335887/pexels-photo-335887.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2019,7 +2019,7 @@
         },
         {
           "name": "Flores",
-          "photo": "https://pixabay.com/get/g024b4abda9a0b096209b4d3ebcb699f078bfb138b48e75199763980f406e89ee4bf8cca68fd39885647fa8c724cbf144ead901d24971bd3dd7bad5013ebc077f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29765229/pexels-photo-29765229.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Nature",
@@ -2037,7 +2037,7 @@
       "cities": [
         {
           "name": "Roatán",
-          "photo": "https://pixabay.com/get/g38c12738dbdbdfb3e3efd1a3eea0c0406a12feb74b25eb6d5fe95d0241fc8519671e2e6169bcc47c51ee6df8f74f040106521b41544b2dc248b599d3ae7c5aef_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33355364/pexels-photo-33355364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -2048,7 +2048,7 @@
         },
         {
           "name": "Copán",
-          "photo": "https://pixabay.com/get/g4ab16612a2ab67bc1f7f4f292da9c961823e2888dc1229f6212f17c09ab9f9acc04bbbfcffab77d32dcef76f5e0d210dcd8acbc1ad1066454c27ea32556eeb5e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7950745/pexels-photo-7950745.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2066,7 +2066,7 @@
       "cities": [
         {
           "name": "Budapest",
-          "photo": "https://pixabay.com/get/g07ccf9c62d36db974673ffb3c4f12cfd2abce277468a9d4ba449e2e9848ca7ca13c1f7b994212e183f9cd6e6345a676ddc5834d960e7133b9b66b4b6431f7600_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20898345/pexels-photo-20898345.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2078,7 +2078,7 @@
         },
         {
           "name": "Eger",
-          "photo": "https://pixabay.com/get/g74278060670538321745c03287ae8537f93eec3025a934345a5d4805c830264ba2b596fbca88399b6407b2c0cb900e05ab6c24020fa4b1135acd7a7dac6d6d45_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33943992/pexels-photo-33943992.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Gastronomy",
@@ -2096,7 +2096,7 @@
       "cities": [
         {
           "name": "Reykjavik",
-          "photo": "https://pixabay.com/get/g819e415d6f0222c3dc2235cb662083b0df36d59b7bf6320853f8578818e4a248049832befcecb6c6faa31327cf00be53d7049237705398090908efa8da3b5565_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29877239/pexels-photo-29877239.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Nature",
@@ -2108,7 +2108,7 @@
         },
         {
           "name": "Akureyri",
-          "photo": "https://pixabay.com/get/g83254902786b8d975900a64d0af4b52a6788aa71a3e132adfa208d79414ba37dd43a5e6712e28e847b7bede44d41cee824f9ee79c69bcdce46a9902ca46ab6cd_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32636533/pexels-photo-32636533.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -2126,7 +2126,7 @@
       "cities": [
         {
           "name": "Delhi",
-          "photo": "https://pixabay.com/get/g48913b09ce8ccd3757baf44dada5b21eb29d375188ff83c858556b00c31d9846a267574a95a720b32ea9b5ee18e2aeeae6037d2db59dbcb5146ba123552bc3d0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5380870/pexels-photo-5380870.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -2138,7 +2138,7 @@
         },
         {
           "name": "Agra",
-          "photo": "https://pixabay.com/get/g46f17013600508d01f9e68c3e365ed39de0120ef96da849de540aac365659518ba8c7d7c91d752407e59bdce68e5fa1fc3ed891a311c2b004dbd594e6d1e3447_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28678164/pexels-photo-28678164.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Romantic",
@@ -2149,7 +2149,7 @@
         },
         {
           "name": "Jaipur",
-          "photo": "https://pixabay.com/get/g9a0f011173cd5713d7950b865696ad48b14b3d58bd3d2d02b6f439b8523531126633c696e3eb528948862252810d54268f68d2080d728e60c09297e6f7387688_1280.jpg",
+          "photo": "https://images.pexels.com/photos/3581694/pexels-photo-3581694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2160,7 +2160,7 @@
         },
         {
           "name": "Mumbai",
-          "photo": "https://pixabay.com/get/gdbe9aeab405e2407ede4cb0a56963d5516f692cffaba808ecfe0e27c54e1e41c00ff0704d64eedae6379c14530a912bef297734dbd772370309d6f74f75868f0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30471067/pexels-photo-30471067.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -2172,7 +2172,7 @@
         },
         {
           "name": "Varanasi",
-          "photo": "https://pixabay.com/get/g28efa74d94c10f2681d5acebc5c7c71ea7ed0275751ae6f9461703e7ee42f2e30be144dd1a022e9a1ca62d597e34aa9515236b506cfa369cc5daabdebe35871a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31498388/pexels-photo-31498388.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Historical City",
@@ -2183,7 +2183,7 @@
         },
         {
           "name": "Goa",
-          "photo": "https://pixabay.com/get/g6d2ccc76c9b591b1ed435d741a373d56e95b860f9dfcd6fea7caf486537ba7822847dba44008970ca9a7c5cd405efcaf80ea1b7e5e793ccb3e1a82f91d9f5cec_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28368721/pexels-photo-28368721.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -2195,7 +2195,7 @@
         },
         {
           "name": "Kerala",
-          "photo": "https://pixabay.com/get/gd5792b22dad512a3bc8bf782cbfe982dd9059e44734cb13a46d08216cf14fa6eaea9d9bd254ccc198091472bb3f3204b4d216ed63bf7f77a7e2a055e7cc7c9fc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15308719/pexels-photo-15308719.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Spiritual",
@@ -2214,7 +2214,7 @@
       "cities": [
         {
           "name": "Bali",
-          "photo": "https://pixabay.com/get/gdf17537bd782364742109ea39571b37fc83fcc97eed160a3864ea84b082246e57b5c71e11ccaa0f378d298bc4fbb7fee6119c3bbe6fa654a4bce3fec43291291_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14475016/pexels-photo-14475016.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -2226,7 +2226,7 @@
         },
         {
           "name": "Jakarta",
-          "photo": "https://pixabay.com/get/g15775cf35692fc93f344ba27f4af22c5704eeb66facaf6a99ab552fd211e072631c4035d1741c832b30a15fb10df36f1f85335737b542fb3e8892576cfe93812_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35498205/pexels-photo-35498205.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -2238,7 +2238,7 @@
         },
         {
           "name": "Yogyakarta",
-          "photo": "https://pixabay.com/get/g01e3346b0d9b3c8f10b82463c21d5b3455d394ff8becac0c0782b4681f81e27f85d58b2139cde3476acb4970cc68e016c9fcdd89b9fa1823e66f32db91cdab03_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12910427/pexels-photo-12910427.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2249,7 +2249,7 @@
         },
         {
           "name": "Lombok",
-          "photo": "https://pixabay.com/get/gaf4bcb12342b90a3a64ac1915a3ed8a7c817145e473bc73ee410549b446ed6678801c16611503efbbdb2e6934ff64ab59759f014416a69ec3e08ca07bf8ef9b8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30013786/pexels-photo-30013786.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -2261,7 +2261,7 @@
         },
         {
           "name": "Komodo",
-          "photo": "https://pixabay.com/get/g69bb38aef6d5ec7f46f042bf0906971de86aea140b4a28cdf68220e5eb0b2a9850d72b6061651208be7c22045ea2bde4594fbdfc195df1a2e18c6e62eb60210f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12843344/pexels-photo-12843344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -2279,7 +2279,7 @@
       "cities": [
         {
           "name": "Tehran",
-          "photo": "https://pixabay.com/get/g796dbfce6aa68824efe74e0b46021eccba43aa825774d5bfbd51ca38902db1145357e7ed9d39d262f9641afd094a4aecdc11b735f45a16e7e73e9d7c316a11c2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31468386/pexels-photo-31468386.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -2290,7 +2290,7 @@
         },
         {
           "name": "Isfahan",
-          "photo": "https://pixabay.com/get/g232114eb3f0f800e70a5a80ecf33ff0d734cc143ed984017fe1d200dc150557b94ccd99b155d182fdf1673ccfbc071c19831b91b08a3da1dd17961841df64a48_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30508650/pexels-photo-30508650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2301,7 +2301,7 @@
         },
         {
           "name": "Shiraz",
-          "photo": "https://pixabay.com/get/gcc99b01f667613035939410b2fc9fbc4356f1f50d39af7e6821524b2a940c2fa2b6a028414f203e8c2e17f8710a6301dedb27c419b445dc28b934d4ebe8c048f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33132544/pexels-photo-33132544.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2319,7 +2319,7 @@
       "cities": [
         {
           "name": "Dublin",
-          "photo": "https://pixabay.com/get/g0f3595dccaa38273971d14ebe0e2f311fe6a03a3bd0967b651b2b9549edc8e5676c125de2b26e15221b7901d3fc2c84ee9eea737a828354a44252a61a34a5615_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4467/city-houses-skyline-view.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -2331,7 +2331,7 @@
         },
         {
           "name": "Galway",
-          "photo": "https://pixabay.com/get/gafdd500d2b497b14d509112edd5fc786e43605c2f9274041a875cf873644c913ae9909986fb0747b571de924e1bdfc82edebda4dc31bc9d115f46e77d2667ed2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33846136/pexels-photo-33846136.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -2349,7 +2349,7 @@
       "cities": [
         {
           "name": "Jerusalem",
-          "photo": "https://pixabay.com/get/gfd704100387a829073577c4dbcc3004e9840acf782b661ac1ac4ef7cdaf0b79a2d122ab0f43c90a84c1cf3b2f550499f4140efcbc733d574b9ea1ad8ad0c41dc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30284228/pexels-photo-30284228.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Historical City",
@@ -2360,7 +2360,7 @@
         },
         {
           "name": "Tel Aviv",
-          "photo": "https://pixabay.com/get/g63f82e2ca7c7581de31233305a99d8f5e2c28fd1afa3af84bc19ebfdcb3119eb5c9a375a4a81d2d88720a85fd6f100d135972e232a39732c820cb560b9f47ce2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17291319/pexels-photo-17291319.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -2372,7 +2372,7 @@
         },
         {
           "name": "Eilat",
-          "photo": "https://pixabay.com/get/g1e51aa6f4dc5a139218cdb7f6fdc2365f9f800b810df9a8f06d6920e585954992ce7c7588ca92986490c0e4e68f6e81f1b6c0fe2320c16c8b5971c93982d0615_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17581900/pexels-photo-17581900.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -2390,7 +2390,7 @@
       "cities": [
         {
           "name": "Rome",
-          "photo": "https://pixabay.com/get/g7ea28cfda59e3c167c1980eed3c46bf17c86e7fa09a48d81b57393560ad054b6d92de17be5a48893417d03dfa1cabdddb047b5dd79a05750dc2df8c979fb7e77_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33008925/pexels-photo-33008925.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2402,7 +2402,7 @@
         },
         {
           "name": "Venice",
-          "photo": "https://pixabay.com/get/g3274c28f4a3bab0b01d908bdb9d26b6a818fd6ed5c8a6a1b0430442e04227ad9152d73d1932d602453bf7e8c0ae0b704595aa1f83514e9b8a8b10497b778a441_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30835463/pexels-photo-30835463.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Historical City",
@@ -2413,7 +2413,7 @@
         },
         {
           "name": "Florence",
-          "photo": "https://pixabay.com/get/g417da4174ff8994d0b0ebb63e6b529908fe22b14ffe830b9460d620501a4e5680a883a62c318721c9bcffbeab9879a484e395537ce239ca86f4506c7cb6e4cf8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36471258/pexels-photo-36471258.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2425,7 +2425,7 @@
         },
         {
           "name": "Milan",
-          "photo": "https://pixabay.com/get/g6647aa2c1d6365e81eb5b960e9969087469842099ed1d662c46b8174394cdbe086b5bf8836ef7913e8fb0ca3f975c4f5a31b6d81556f971d44f816e56b1d3e3e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35707644/pexels-photo-35707644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Shopping",
@@ -2437,7 +2437,7 @@
         },
         {
           "name": "Amalfi Coast",
-          "photo": "https://pixabay.com/get/g860ed7bbd58a012e71c84e23f4045e47bb5377411ca1911c4b13a2ee801d8fde5f210424b4f4bedf70cfeb50e51cabcb040b61e75c1eda57421db0a3e2b442e4_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18771876/pexels-photo-18771876.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Romantic",
@@ -2449,7 +2449,7 @@
         },
         {
           "name": "Sicily",
-          "photo": "https://pixabay.com/get/g283eb603e4f3f33da96f1453906d53bb257643e992c22ffd36f6db4e6fea95f2db759e97e24e1d475e5367518b00622cae1ae988983df8dca8b02f70ece58508_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35644624/pexels-photo-35644624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -2468,7 +2468,7 @@
       "cities": [
         {
           "name": "Montego Bay",
-          "photo": "https://pixabay.com/get/g7722c00fca641f2be725e61ca1669ae55c4a0f9af93ff537398abacdc0a0eba5a078bdc8d40bafb25fbb41a229432ad065c9e0a6e4207a22a397bb0d650aaf2d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30116539/pexels-photo-30116539.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -2480,7 +2480,7 @@
         },
         {
           "name": "Kingston",
-          "photo": "https://pixabay.com/get/g48d5f920f4390ee6ff724d8c0822fbdde0f283e4bb1005097248915ac18d7723bd8260e9bb7c01831b9999113a656b6e9909840dc025a20bf17af63b8fd6e9a6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33995847/pexels-photo-33995847.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis",
@@ -2498,7 +2498,7 @@
       "cities": [
         {
           "name": "Tokyo",
-          "photo": "https://pixabay.com/get/g5ea2b2213a15123a76761fa45d845542f765879825a309762a2940b9a9696008df779c04a4cc31f9b8384947b8c7d4ca0a4bb0226919a647466c17014acea836_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29761016/pexels-photo-29761016.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -2510,7 +2510,7 @@
         },
         {
           "name": "Kyoto",
-          "photo": "https://pixabay.com/get/gfc0fc40241f781338e93160c834b5b7f5a0e7ec6da9cb2fbdf80f7f8311ade80e968fec353dab74fe4cd5a91ce384c4a6ca233de8f6d443ab502891145497f12_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31223319/pexels-photo-31223319.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2522,7 +2522,7 @@
         },
         {
           "name": "Osaka",
-          "photo": "https://pixabay.com/get/g753c4d25ab377d3c084671f8e5fa00e80a0a6f3b8ee94a17557fff882a1dbb6a8c199d653f5db2d8c3694282a49b26b186916b4129781a4a0d248ab82140de55_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20892205/pexels-photo-20892205.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -2534,7 +2534,7 @@
         },
         {
           "name": "Hiroshima",
-          "photo": "https://pixabay.com/get/g899a5ca2331e2ab2eff775353a9e194e02cdff19796803b597bd95e4a4be4902426f5537a5ae32824124b0b2825294771e4edd8998c3f664ff5a65c6769ed474_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30841504/pexels-photo-30841504.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2545,7 +2545,7 @@
         },
         {
           "name": "Sapporo",
-          "photo": "https://pixabay.com/get/g99c468f2826526e3185b7b2390586761f1ac8c179f1de87f1a67c27d5702517fb0cc64fb92cd51fcf6bd0fe455fe932481582f8cb8764f082a37a4978f688c9b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32970318/pexels-photo-32970318.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Gastronomy",
@@ -2556,7 +2556,7 @@
         },
         {
           "name": "Nara",
-          "photo": "https://pixabay.com/get/g86765e4c87a4d3d7a996c36bb0cef2f7395c67eae7fb9af5239a30313079743b97cfa517918ac23eaf639f80e9a0dd1ceaf5b5d60ed8a8307d9cf7b423f7f17c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32475942/pexels-photo-32475942.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Spiritual",
@@ -2574,7 +2574,7 @@
       "cities": [
         {
           "name": "Petra",
-          "photo": "https://pixabay.com/get/g5c59894059494c2a69325795d46243143b89a73d4d0006eb4fd5a3a782726ffb81ae975329a4771a5fc00fd8787ea4a48a8bd975674b47b7cdcac911b9aa9b96_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36283918/pexels-photo-36283918.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Adventure",
@@ -2585,7 +2585,7 @@
         },
         {
           "name": "Amman",
-          "photo": "https://pixabay.com/get/g596d189241ac70686fa1a14fe3c87ef35cdf39ba1ddb2e7b07c2dd98395366dd4d1ba7efca00ceda1c21c822dae99f960a229180955116769ead2c11c895434c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37064245/pexels-photo-37064245.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -2596,7 +2596,7 @@
         },
         {
           "name": "Wadi Rum",
-          "photo": "https://pixabay.com/get/g0126b8ffbaed174467456fb1702ae8c406683b80c6cd6ad0154529782fa0d5cc1aa227f18af2d423d76811035cfae51b359e3cae06268652eab9436eb20c7b3f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18717316/pexels-photo-18717316.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Adventure",
             "Nature"
@@ -2606,7 +2606,7 @@
         },
         {
           "name": "Aqaba",
-          "photo": "https://pixabay.com/get/g629fbecd3cb2f907ba5ca7ef95bb30d72bd4476c7dd28c75d7c8251ea3f0f58013aa9301c8f1ee3619d69e6594bdb8bd7c939035cb45f23b3ae39fe10addb26a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16012244/pexels-photo-16012244.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -2624,7 +2624,7 @@
       "cities": [
         {
           "name": "Almaty",
-          "photo": "https://pixabay.com/get/gbaa2ebf94071735ccefd8780c325931ceb8900dffcd200ac599d4d20df6cc8b49bf6a46fb2ffccda7aa0960c362ab57c33f02607b0563c4ff3857dc3cc030a68_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27706773/pexels-photo-27706773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Nature",
@@ -2635,7 +2635,7 @@
         },
         {
           "name": "Astana",
-          "photo": "https://pixabay.com/get/g38a1dd5fe47809e7cc1d9f127a1ca693b956c67c2c621129476f13986d64eb19aac0c32232b7b69acc1c0c635c19bbe019aeba100ac8fbd4d8393977e5ae53b9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18549878/pexels-photo-18549878.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture"
@@ -2652,7 +2652,7 @@
       "cities": [
         {
           "name": "Nairobi",
-          "photo": "https://pixabay.com/get/g3466343dae19cc98269faddbe15918f7c08b0e11470089f4006c977876f7be3305f50031e3795121fc9467143fe7c2304e5ac719f42b512177c6c0ad8f3f5922_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29069344/pexels-photo-29069344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -2663,7 +2663,7 @@
         },
         {
           "name": "Mombasa",
-          "photo": "https://pixabay.com/get/g79493aa82d657153196cba3d798b7ad2e27ca833e1781f42a7e08b58f3f04bf28c607e630db4a9e78a2ed8f6042928c5ae6adaf676f1b753846b88eff777435d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13418220/pexels-photo-13418220.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -2674,7 +2674,7 @@
         },
         {
           "name": "Masai Mara",
-          "photo": "https://pixabay.com/get/ga44d703d9f002550b5b394271f13e8f5f8aae891258da345be84412bf075a4e2ffd81ccdc5bbd58369bad555165e27e3f1dfe60c1db9bacc5b43f29b0601fb61_1280.jpg",
+          "photo": "https://images.pexels.com/photos/23886628/pexels-photo-23886628.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -2691,7 +2691,7 @@
       "cities": [
         {
           "name": "Seoul",
-          "photo": "https://pixabay.com/get/gb2da26ccb77dd9b5089aaaacb454bf898155227792f269448f017bd1d33646b3607858e024aff24c1e4040dca89609a96129df2bf2b7baf39c3faf29aaab24c5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11266071/pexels-photo-11266071.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -2703,7 +2703,7 @@
         },
         {
           "name": "Busan",
-          "photo": "https://pixabay.com/get/g0c3a00ba3cad6209aee2ed95fe5df5b0889af71135545640b5b9508f60ae4c067fe94406579d783a244e3359ad9c1604e2d67fb72afbb6f1ca0c8b5c23c95805_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30907125/pexels-photo-30907125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Gastronomy",
@@ -2714,7 +2714,7 @@
         },
         {
           "name": "Jeju Island",
-          "photo": "https://pixabay.com/get/g83c23dec21689089e630c89051b917a16ce2e2382e16384b93c59dc69a9ffc842dadef0a4f1f54805b17c5ae16ea49efc5387b787b46849806ad78272ad31612_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30966635/pexels-photo-30966635.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Beach",
@@ -2732,7 +2732,7 @@
       "cities": [
         {
           "name": "Kuwait City",
-          "photo": "https://pixabay.com/get/g08c15d1bdf624968ef7fdc36c82e7381923660c56369286208d316984b8018f10bb6e1a46b173490e11c1096eb0afad4f165239ef5711db665f8057205e318a9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/3414922/pexels-photo-3414922.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Luxury",
@@ -2751,7 +2751,7 @@
       "cities": [
         {
           "name": "Bishkek",
-          "photo": "https://pixabay.com/get/g273b4806930aee9e3a239ea09ca2cb519a6fcb917600380457d0659a30b2b1b1da77fc6d99a43a582f37b5681cc43e63f972a147396a0237e6f02851e4829ba8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/8624852/pexels-photo-8624852.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Nature",
@@ -2762,7 +2762,7 @@
         },
         {
           "name": "Karakol",
-          "photo": "https://pixabay.com/get/g932bf9e556a03cb36b4fa453909eefce3fdf71fcbf1982972738ed3ca3f26fa8b0fd91abe0ae22c6d69bd22fe1c888d5d0f18c733c047069948aae2263612ad5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31833313/pexels-photo-31833313.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -2780,7 +2780,7 @@
       "cities": [
         {
           "name": "Luang Prabang",
-          "photo": "https://pixabay.com/get/g35d7966e70b2d0fe46c9274e183f31a150c81605dd44af9cab74508ac3728ce3bc202ded8dd601c51e1591d1506014add7e7009d8350d5b84b0c80fb2f7f6763_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27087103/pexels-photo-27087103.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Historical City",
@@ -2792,7 +2792,7 @@
         },
         {
           "name": "Vientiane",
-          "photo": "https://pixabay.com/get/g058daa138c9f18055faeff9f7c7640e5b9ba00d734710f11c89c5ad8629d50bd41779506a5f1c18b2c73433177384a5c9f234238939c10be6a1686f51cbb4a32_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12568963/pexels-photo-12568963.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Culture",
@@ -2810,7 +2810,7 @@
       "cities": [
         {
           "name": "Riga",
-          "photo": "https://pixabay.com/get/geb6a4a3c0178e22fff89cfc42dde074eb9e96982b233bc82a3ce1396a01cb3db0f883cfa84ac9e9c5567994a854842f10db1a6382bc174679785b027a72f61b8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20265417/pexels-photo-20265417.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2829,7 +2829,7 @@
       "cities": [
         {
           "name": "Beirut",
-          "photo": "https://pixabay.com/get/g85b9992bb2660126985a09470ccee02bfd9cee73b2f088aa9c633a2f2fc74359da0023831d238b2368cf95a58d1c0c8ad3dcd1799435896d6a2359b1d879e295_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5054951/pexels-photo-5054951.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -2841,7 +2841,7 @@
         },
         {
           "name": "Baalbek",
-          "photo": "https://pixabay.com/get/g420d8929231e6ed43627983eba1d1248513db9edecddc786b55924176705e875bc4b61871a11e5db8cd3b3e88c2a319708842337a6009e3ead351e2d3ef03a4e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16414732/pexels-photo-16414732.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -2858,7 +2858,7 @@
       "cities": [
         {
           "name": "Vilnius",
-          "photo": "https://pixabay.com/get/g210e641c3c90e930012ff5ab496e85d54eb15c16bacc2fa834fe35103d243d85023c9c4cf523b78d8df89e3e5f899249_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20303298/pexels-photo-20303298.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2876,7 +2876,7 @@
       "cities": [
         {
           "name": "Luxembourg City",
-          "photo": "https://pixabay.com/get/g80a80c0a04d52a8e42a91a63f47aad7f973826a2fc7c43957ab7fba8c18337c6502771861c5c7fad801561738f57ee6c015f0f04f2485de91a5ff0fffcc1ce78_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29853751/pexels-photo-29853751.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -2894,7 +2894,7 @@
       "cities": [
         {
           "name": "Antananarivo",
-          "photo": "https://pixabay.com/get/gd9abab1bad8cb596eeebf1630a413e2734f1063c1cf51d8ce9e0ef6f48607410417b4c941ef3d954978df9d14087b74b78ac83faec70b90dfb94832669817c10_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36139779/pexels-photo-36139779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis"
@@ -2904,7 +2904,7 @@
         },
         {
           "name": "Nosy Be",
-          "photo": "https://pixabay.com/get/g9f98b2d7160bc278adb48dae81ced764e9c08a657d1ac674f5e2ef6ab988e7968583fd9b34e2e6e5391c63a937315522ed231f5cd860e3211ebb49d1c31b28ae_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4560543/pexels-photo-4560543.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -2922,7 +2922,7 @@
       "cities": [
         {
           "name": "Kuala Lumpur",
-          "photo": "https://pixabay.com/get/g5494dac0efea6b4986906f28c3f94ae0c102707fa48cb532c3d45e8d0bc491c57c8f4315078d182bfa000bbd0bed55e6f9b55592198ebc684f0d7a7ec19c248f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/26108669/pexels-photo-26108669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -2934,7 +2934,7 @@
         },
         {
           "name": "Penang",
-          "photo": "https://pixabay.com/get/gc93541e298e085de845f983c7e8d93252f65950090a22ed6659f5d6299121a29928f56fbaac594765544fac4f10326c432b70294db9ae4202fab740d72aed927_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33985412/pexels-photo-33985412.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Gastronomy",
             "Culture",
@@ -2945,7 +2945,7 @@
         },
         {
           "name": "Langkawi",
-          "photo": "https://pixabay.com/get/gb99e3d02ea77e2023b98b8d7038ad3e4867c3daa5033ab6ccc683e90e8cf3766d21d77d45dc84bf247205b39b1d2ad5052ac97daf3ed5122fda6b11f734d9fe6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11099854/pexels-photo-11099854.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -2956,7 +2956,7 @@
         },
         {
           "name": "Kota Kinabalu",
-          "photo": "https://pixabay.com/get/g0779ae89d70cdbd8dc38a5b18480ab8d9b1ed52fe36cb5f8469d3178069d0db80e6b55212530ee037445940c7b6410708d1cb02043041c56bf924b3802a24001_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12348717/pexels-photo-12348717.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -2974,7 +2974,7 @@
       "cities": [
         {
           "name": "Malé",
-          "photo": "https://pixabay.com/get/g4d3cbcdb24d30205ce176f1d8461eb9e43ecad0e14d58d823495d30aba6a29026ed10d5cec9ab56d27d3a057372229f1e5ffc5909940f0767a234fb615c2c947_1280.jpg",
+          "photo": "https://images.pexels.com/photos/8356109/pexels-photo-8356109.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Luxury",
@@ -2985,7 +2985,7 @@
         },
         {
           "name": "Maafushi",
-          "photo": "https://pixabay.com/get/gfcf7c35c287998b4e6d7ecf4cc0a562b1defcd2e76820c1d3ef7dbe2e84cbaef16fe65d9e976e5908c632a25f197c6581614bc82ddd74bc8f1dfb6242f72e0b5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36386696/pexels-photo-36386696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -3003,7 +3003,7 @@
       "cities": [
         {
           "name": "Valletta",
-          "photo": "https://pixabay.com/get/ga48245977186a8c5c0baa8e09937fc34e780162168d458fb7b1c97aa2a120151bbf47361c15006fd8d83b0f06e1905fdb1086eedbf5383b6f204cdd4d891e184_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31148589/pexels-photo-31148589.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3014,7 +3014,7 @@
         },
         {
           "name": "Mdina",
-          "photo": "https://pixabay.com/get/g9754a3b0aff86c46023afa71f7240bea859d5668de7a10484ad38dd14fcc7aaad2ecb71c084987aa0ae4d7d5f0191574eaa7c35a5d93d0df8db322f68942ef6e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7681934/pexels-photo-7681934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Romantic",
@@ -3032,7 +3032,7 @@
       "cities": [
         {
           "name": "Nouakchott",
-          "photo": "https://pixabay.com/get/gd5030079cb91e716f3896fcc1806dafd3a09559e02eabfa78e4eb32305befaac93217181c048816e98c7f6bc952328739ee49f143a3b048b79a7ec7e0ee7dd61_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33952949/pexels-photo-33952949.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis"
@@ -3049,7 +3049,7 @@
       "cities": [
         {
           "name": "Port Louis",
-          "photo": "https://pixabay.com/get/g44cc8e0c3b5f3033e5c51cf80831434d783000c12d8bbc426113f8e450d6d3f5bbbb9c98fe4e00a68de48bc0c4aa6afaa9f5d08a29239110e4b52c24d4cee649_1280.jpg",
+          "photo": "https://images.pexels.com/photos/24194226/pexels-photo-24194226.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -3061,7 +3061,7 @@
         },
         {
           "name": "Trou aux Biches",
-          "photo": "https://pixabay.com/get/g93289e4ff4026cc87574999af6361031b1263c29b6a74827ca5390907f2c129a073ec4da2274b649ef8eb90cb617fbe5a12bf90ade2c159bced503e030f642e9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11043357/pexels-photo-11043357.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Luxury",
@@ -3079,7 +3079,7 @@
       "cities": [
         {
           "name": "Mexico City",
-          "photo": "https://pixabay.com/get/gdd28ae47fcd0ae0de57d62b1f79a7ebc09888451e3c3af2db5b5f1faf59f807aea678e3aac92deb61dfbf57bb6e7e06d9d84994c156e538adb5a097baed6d28f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19907557/pexels-photo-19907557.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -3091,7 +3091,7 @@
         },
         {
           "name": "Cancún",
-          "photo": "https://pixabay.com/get/ge9429f5f12c327c07f45d0f5c08274bc3fc54cdcc1ba508930f29bf0a77754682289e574b3e9078de7f50c010e81150c02bd257a94958306c0d948b97dd45121_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19943495/pexels-photo-19943495.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -3103,7 +3103,7 @@
         },
         {
           "name": "Tulum",
-          "photo": "https://pixabay.com/get/ga62415c9652e48e4529e997357d3f20e4f4e4784c172831077d3b6e5ae785e2fb866890fe0cc2d9bd902f63a306ae40a03d09d77f5b7a9dc921d13c1bd2a92e0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6048624/pexels-photo-6048624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -3115,7 +3115,7 @@
         },
         {
           "name": "Oaxaca",
-          "photo": "https://pixabay.com/get/geb337b5e6334a6dba7073ff7b5f96e38127089f6f806564d18e47b168767af377d072af81d7e569e691a5592c0ea833711939e57a5e09f06275e2f1c5cb483c7_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12494903/pexels-photo-12494903.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Gastronomy",
@@ -3126,7 +3126,7 @@
         },
         {
           "name": "Guadalajara",
-          "photo": "https://pixabay.com/get/gf021ed5bf535ae5eff11cf0927bacd8dde41a56d0c729f9123ee47878e3a3fadfaeeb6c2b6550c8d1093e2e06f4144c1451562f4439d07dad2d49d7ea02b6e7a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4673308/pexels-photo-4673308.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -3137,7 +3137,7 @@
         },
         {
           "name": "San Cristóbal de las Casas",
-          "photo": "https://pixabay.com/get/g5f6f79f92a7a7251166210b04e9c70f2227307832e552c047ef25d33fcc504a68978beb6db2d4fe2ee3673d101cac98d0493e8cfab678dfe1d00fc552d29194d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33524501/pexels-photo-33524501.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3155,7 +3155,7 @@
       "cities": [
         {
           "name": "Chișinău",
-          "photo": "https://pixabay.com/get/g5d3d2b124561f3ffb1e77e35d57b0affbf5edec425c5139e2ebb490eb6d325380268a0855efeb5b865924c0563d1cdd17d523ab5124925f7fa40568862e68f82_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14465110/pexels-photo-14465110.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy"
@@ -3172,7 +3172,7 @@
       "cities": [
         {
           "name": "Monaco-Ville",
-          "photo": "https://pixabay.com/get/g3a82d0f7fd9cb9ea7d31df5fd901f46606774e25a3f399a3531976a083deaab18792f2bbad8e803dd7767f7e4da89ecd98415c0b030493ec3f4226da11c23920_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14079666/pexels-photo-14079666.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Luxury",
             "Culture",
@@ -3190,7 +3190,7 @@
       "cities": [
         {
           "name": "Ulaanbaatar",
-          "photo": "https://pixabay.com/get/g0e4526973ea0eca13f11e21184893bd176ffc8fea83d10efc2c758d8d6b438ef1d66a0d54fbc364d0d371654aeb82634d81216dcce645b27d4f4ecea40ba431e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32616068/pexels-photo-32616068.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis",
@@ -3201,7 +3201,7 @@
         },
         {
           "name": "Kharkhorin",
-          "photo": "https://pixabay.com/get/g439f387c1cca9758255cdb13179b51771c4fccd3897bf5958870e0f12588d2ef0d3cbd7de26a0813edcfe5015185acd49a9d8af04bda6318d9f398c8d46b6a71_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4326007/pexels-photo-4326007.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3219,7 +3219,7 @@
       "cities": [
         {
           "name": "Kotor",
-          "photo": "https://pixabay.com/get/gd6edd3bfbdfd94b69d82e406621a861057cf87611c56cfafb5e577ee293f83d2e097414e01d4f9874d2c1d657b77e3fe9de22a4bd9b91262b8e0d82a94949f98_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18924402/pexels-photo-18924402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Romantic",
@@ -3230,7 +3230,7 @@
         },
         {
           "name": "Budva",
-          "photo": "https://pixabay.com/get/g44ec2a651074d5ea7583e7ccbe87239506e9278e251341cc34b4528c8151f3e9b89979510f02f291224344e46f1477850de24f4cc6612e7d972946287de6a233_1280.jpg",
+          "photo": "https://images.pexels.com/photos/26161072/pexels-photo-26161072.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -3248,7 +3248,7 @@
       "cities": [
         {
           "name": "Marrakech",
-          "photo": "https://pixabay.com/get/geeb6eaace0e1fb8745b6e8cd517f0e6a506d148176031206e421cf5c356ce0105c952e5acb7f5c0af641268305b8459928b7d5e7ebe85b9433856e75b61257f8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17050566/pexels-photo-17050566.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3260,7 +3260,7 @@
         },
         {
           "name": "Fes",
-          "photo": "https://pixabay.com/get/g0410c6edbd292919f074f8bc0c20e20eb73c23ef8c2ce21efdde451687751687be3aa51bb0633ba135d5d1fa60e7c1eea319246f9d9913e8dea97e4936f7b93f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18348620/pexels-photo-18348620.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3271,7 +3271,7 @@
         },
         {
           "name": "Chefchaouen",
-          "photo": "https://pixabay.com/get/g236362aa5c5b86fd648de63dfc2831c75e606094f761784b7fd1d57f5ba081756fa8d5c80b78c7df89812f6810a419886d09e53a4745d1657446c410f631b857_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31377796/pexels-photo-31377796.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Romantic",
@@ -3282,7 +3282,7 @@
         },
         {
           "name": "Essaouira",
-          "photo": "https://pixabay.com/get/g9a3d7ddfe30b9be74d017dd38a66fa893e7980dbe62085932b6d229a5f4874fdfd77642d40bc1c33eae25a5ae65ee308d15f830a630bafe1d36d582207ba9857_1280.jpg",
+          "photo": "https://images.pexels.com/photos/8428020/pexels-photo-8428020.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -3300,7 +3300,7 @@
       "cities": [
         {
           "name": "Maputo",
-          "photo": "https://pixabay.com/get/g1694fcedc5950d9140e5f3268018cbebaf6caa3cc6ea4bd9f36b0e1a0f09001dd6db72ddd70c7d4837d324b71d2cf60598d2ee7770fdf8cc9e647d9b0204c4c8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30188147/pexels-photo-30188147.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis",
@@ -3311,7 +3311,7 @@
         },
         {
           "name": "Vilankulo",
-          "photo": "https://pixabay.com/get/g7ea9e9e9193cfe4b70f3effd861ff60346a0a187bba1ef78dd1e73d4759c9051ca5de7549580a2cfb804c1227fd9b6d57b3b294e35762d7d5af9e5ba6946db72_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33355364/pexels-photo-33355364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -3329,7 +3329,7 @@
       "cities": [
         {
           "name": "Bagan",
-          "photo": "https://pixabay.com/get/g29270baac8eff9bc571462478a932b14ba517bf0e38d4daa6037da5dbde6b428398908db89689bc8fa4e5ad3ce4fb0f702255fdbc1ae5f3fb9b35641bf3e76ca_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11185516/pexels-photo-11185516.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Spiritual",
@@ -3340,7 +3340,7 @@
         },
         {
           "name": "Yangon",
-          "photo": "https://pixabay.com/get/g65493221a4afe9476bc50ad636cf45c56e300e46f20e3e489312f3d06842c14cab9714d919526bfda508d0746af4577cf97a4a1df03f366496672179a16a8b4e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5538678/pexels-photo-5538678.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3351,7 +3351,7 @@
         },
         {
           "name": "Inle Lake",
-          "photo": "https://pixabay.com/get/g8dfe14a7fdac6e28d9c0dd1d17d866bba2b3869773591612ca912318be951c3d43bca6475a9debf0d9693575f5a12d76ce113f99f56c04c7e7618575dc39ef1f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36096604/pexels-photo-36096604.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Culture",
@@ -3369,7 +3369,7 @@
       "cities": [
         {
           "name": "Windhoek",
-          "photo": "https://pixabay.com/get/g815153628b4216b16d44f840fa28cc34be39a29878cbf36fc9e619434b6ba22794f0de9d7a155d4107d2e1691bab0fa4cc0605dc2a5fc8cc76d186515470c220_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36506158/pexels-photo-36506158.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis"
@@ -3379,7 +3379,7 @@
         },
         {
           "name": "Swakopmund",
-          "photo": "https://pixabay.com/get/g6c8d10a6e254ffe3f56ccc5059d34b26ff910b7b7d79497a2967d4e4d4ca7c83a62f7ff872f44cab5c871e3caeb3bc339bb5288e6aa3746ed778c5b301bff85c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36038104/pexels-photo-36038104.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Adventure",
             "Nature",
@@ -3397,7 +3397,7 @@
       "cities": [
         {
           "name": "Kathmandu",
-          "photo": "https://pixabay.com/get/g8322dc79d6efad7790df26f80401d99436a2b32b97af4e39a2a0d49b4a9ebb53145aeda375877b4008dd81217c99d41ad05c4558b3d863e0d1014ab06b59367e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31520637/pexels-photo-31520637.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Historical City",
@@ -3409,7 +3409,7 @@
         },
         {
           "name": "Pokhara",
-          "photo": "https://pixabay.com/get/g274372285591fac7dd5aa775d0d6cb04f1a1132b032b2bc67e7bc14c33ac12aa4dc295b0dca6d636c5214f90aade949463e752fa7a4a27d6dd028cf23ceef518_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32778510/pexels-photo-32778510.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -3427,7 +3427,7 @@
       "cities": [
         {
           "name": "Amsterdam",
-          "photo": "https://pixabay.com/get/gdc9e6766563ea7ab6cc32c3b4d83110e699f2e719b54ab7fb7594e4f32149b062b04c23401ebaf0b4d2988e1587ffe03d2d4bf117edd89b81ea8c9b5cb7e5bec_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33442489/pexels-photo-33442489.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -3439,7 +3439,7 @@
         },
         {
           "name": "Rotterdam",
-          "photo": "https://pixabay.com/get/g55f32f58320c3bfd8a8148002d1003fbaaa8927919988225ec03181139124f2f1704ec89d3a8fe4c1f969b7bf6a13f72a816d84d38c0ed98441f3fa1423ede70_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15031759/pexels-photo-15031759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -3450,7 +3450,7 @@
         },
         {
           "name": "The Hague",
-          "photo": "https://pixabay.com/get/g304811b5ba0934715a4e1869d5529dc0215cf86d7f05ea173ee0047f39ed1b5cd000eb1cca37bf504870ae136a728af01906971bf4fce697684707e0078405cc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7191356/pexels-photo-7191356.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -3468,7 +3468,7 @@
       "cities": [
         {
           "name": "Auckland",
-          "photo": "https://pixabay.com/get/ge468ea7ecccb3e5920d02506669e45ee0f8ec0db482d778ef861ca4fe072adf404a7568acafcc66004afbf9125d187b2d94e45cff83c2ba74203c181c7fdf21b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32947327/pexels-photo-32947327.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Nature",
@@ -3479,7 +3479,7 @@
         },
         {
           "name": "Queenstown",
-          "photo": "https://pixabay.com/get/g52a83bd213fed6ed4824e9112144dd73c9131be4130b10d97a26c29c860eaf7dbed74a568fe5d5121c5b6eeda35a15111faf80957c8d6345c53b72c39aa38c22_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7918293/pexels-photo-7918293.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Adventure",
             "Nature",
@@ -3490,7 +3490,7 @@
         },
         {
           "name": "Rotorua",
-          "photo": "https://pixabay.com/get/g3fbf7553173b8afd50b1065a86574f1b4e07fe63f3564d3f26701a6f9bf8dbd34a7b7d71548fd3b5bebf5f120504f58eed27dbbd9cf6027a18f810529f1145af_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15206557/pexels-photo-15206557.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Culture",
@@ -3502,7 +3502,7 @@
         },
         {
           "name": "Milford Sound",
-          "photo": "https://pixabay.com/get/gb1605409bbff02e18831a6631e1f445e231a042a831132e0fc0df042f0585646f07bbef7880108d0b936ab5a2af506a75961cd7813a18f455847ce71882d5e29_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13327947/pexels-photo-13327947.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -3519,7 +3519,7 @@
       "cities": [
         {
           "name": "Granada",
-          "photo": "https://pixabay.com/get/g08784728a59043f8453386b556d97c308ed935d185bb1e396c3121577534a6fe338db6d942be62fff299a8ac69aaad5edd6bf85f4c1b1d0bc74fc4d6305473fd_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36046534/pexels-photo-36046534.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3537,7 +3537,7 @@
       "cities": [
         {
           "name": "Lagos",
-          "photo": "https://pixabay.com/get/gae8a6eb61b17619e63acd0afe10b8ee8eb1f0d11f27cdf63af82c376c66990b357d061fbf9022ded7cc357a8b1bf304cbaae49d11bfc7e1570ca64a3ec84df20_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37405043/pexels-photo-37405043.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -3549,7 +3549,7 @@
         },
         {
           "name": "Abuja",
-          "photo": "https://pixabay.com/get/g478d4bda6e0c4605d7b83264ea5d86e7f9bbf7fb1f68710624a9654d3c7535c597d685ee35f4eb3bd03ddfa93ce388efa942cdf684f460550ba96b9e099a1361_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20453360/pexels-photo-20453360.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture"
@@ -3566,7 +3566,7 @@
       "cities": [
         {
           "name": "Skopje",
-          "photo": "https://pixabay.com/get/g23a2e3bd80f60fc94a9461fb475b0f384f3cbf1212906dc2174bab5d8f17e275060b02ce75de28621ad583bc3f416b8c21f5624d672fcae4ef66bd7e0a25a0ce_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31807265/pexels-photo-31807265.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3577,7 +3577,7 @@
         },
         {
           "name": "Ohrid",
-          "photo": "https://pixabay.com/get/g5956ce61755541f0b1a85bd64ad2c4f678e3be4ec21d543746adf5c1ca22d6d14dfc71ed33aa1e51cf4af30ef59870852d59cdb5e88958f3f0ab36cdc5f56582_1280.jpg",
+          "photo": "https://images.pexels.com/photos/21704859/pexels-photo-21704859.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Nature",
@@ -3596,7 +3596,7 @@
       "cities": [
         {
           "name": "Oslo",
-          "photo": "https://pixabay.com/get/g34bf398a7b4bb71d3ce28b7a056c01cc95434ba4c33f55b1e69aea0bb43392be70ef562be8e90fd3c0ddc7b01d7ef81a66e6d1d150ff761d9980cd14e156c95b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/24024574/pexels-photo-24024574.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -3608,7 +3608,7 @@
         },
         {
           "name": "Bergen",
-          "photo": "https://pixabay.com/get/gd4e863cc2405845850733f34d33064a5f50ffaba442ca73bb2f2987ff3b524ed9267bf02daee3b494b511094bb9c509bd73937107ab425c6f9e22d7bb2964b8c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19443441/pexels-photo-19443441.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Culture",
@@ -3619,7 +3619,7 @@
         },
         {
           "name": "Tromsø",
-          "photo": "https://pixabay.com/get/g7dd774b237868db74b408724f70e720cedfdfa21985e23f0c1c85ebb3dc908854a04750f2b0cbdf80db759c0ee7c722689d0811da490f349ea537392c55ea521_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31305759/pexels-photo-31305759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -3637,7 +3637,7 @@
       "cities": [
         {
           "name": "Muscat",
-          "photo": "https://pixabay.com/get/gfc1b241d7ac89b6a02aaf7362c0cdce87a77d543db92c815fdf65c91955861e2b87f3297c81a7622af8d93226acdc38342865ce98e7ab2cf6dad43b8ae634f77_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35738331/pexels-photo-35738331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -3649,7 +3649,7 @@
         },
         {
           "name": "Nizwa",
-          "photo": "https://pixabay.com/get/gd25e3bf29259e954dd74eb72479c4b6c2643f7f86afd97d42bf39c737280cb96b43baa0d5880f10c1c14260ab67c430f19cb0737ec669dc83dcb6f389134cf6a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35332037/pexels-photo-35332037.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -3666,7 +3666,7 @@
       "cities": [
         {
           "name": "Lahore",
-          "photo": "https://pixabay.com/get/g8d77a8af52f1c09a2f8674c2882eccb1e5ef89a7fb7ec4b498dac0dd20e86e3aa64d977a89dd05d667d23a5e2ab9900eaf5beabfe5cd83e640fd79515134d06e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16021536/pexels-photo-16021536.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3677,7 +3677,7 @@
         },
         {
           "name": "Karachi",
-          "photo": "https://pixabay.com/get/g44f90488fb416c8e9a426d75f215d997c7a31add9f644ae541cb09a0cd7ebe5107e7ccf8471f0f6d563ed1db2b828f27d358c87801a4913de43b566e9e1bdabf_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34096453/pexels-photo-34096453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -3689,7 +3689,7 @@
         },
         {
           "name": "Hunza Valley",
-          "photo": "https://pixabay.com/get/gf778ee70a126f68fc5575bc897b0af28fb61f8f053eb411eb93af852c654be3816b5d868fdced04c6c647ed0282d7b8963ceb45319bf4de5681b44cbe34a9dc5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28319618/pexels-photo-28319618.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -3706,7 +3706,7 @@
       "cities": [
         {
           "name": "Panama City",
-          "photo": "https://pixabay.com/get/g05367fa0a94647ba471c7a1b98cef0d558309f92fc29ce5570ac308d4b42b1614ab8d4679bf2f0ee8403c42de14baf1494aca1fa6eaefe49c5f550470159852c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33803472/pexels-photo-33803472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -3717,7 +3717,7 @@
         },
         {
           "name": "Bocas del Toro",
-          "photo": "https://pixabay.com/get/ga02da6198b73c6041b0a31b07c0f8b752e392f21cced1e252628ae66fec15b07a20c71ccb83b8b3d533693eec246b8696b32d158d59a3f935a99c51a0f00f5f0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15072766/pexels-photo-15072766.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -3736,7 +3736,7 @@
       "cities": [
         {
           "name": "Port Moresby",
-          "photo": "https://pixabay.com/get/ge10b8bcbaf664237ac0ad507b3f26f2076cbbac344619c479c643c92bb17740568550e3ec07ccd78b44e34dab0328cfbf42641d1158d8dda10132ee676b7f603_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35489334/pexels-photo-35489334.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Nature"
@@ -3753,7 +3753,7 @@
       "cities": [
         {
           "name": "Asunción",
-          "photo": "https://pixabay.com/get/ga072151c0fdb75e3615ec4cf761bc046564d5b3da75ab46df0bd7214a9269ea1e5b68acb5047fa21abcc2819481ac074ad1787ba679da9347356c6626620a2d7_1280.jpg",
+          "photo": "https://images.pexels.com/photos/3919513/pexels-photo-3919513.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3771,7 +3771,7 @@
       "cities": [
         {
           "name": "Cusco",
-          "photo": "https://pixabay.com/get/gccfe88d4e29b8033a5befa4fe6c3af73ea518aca54890eb0e23e0bda1326178577371fab3d6a12528704483fcd75fd682ec31bc9673bec04f4c4aa2b32fcd8d8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37299012/pexels-photo-37299012.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3783,7 +3783,7 @@
         },
         {
           "name": "Machu Picchu",
-          "photo": "https://pixabay.com/get/g76d0ceb12decf440ca75c27e418ee2f43e6b820a844cf9b4076aedfe5ff29c25378391d1d08eef6710ca433d11d2fa53_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18662534/pexels-photo-18662534.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Nature",
@@ -3795,7 +3795,7 @@
         },
         {
           "name": "Lima",
-          "photo": "https://pixabay.com/get/ge5886289e801a5858d464b342f714e9d448abc2c1be2bd1cc1d6addac848f9997730de5f8317c2bb92558bf0f334fef7be13ef2afd1751a3125c9e7965b3c35e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13708160/pexels-photo-13708160.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -3807,7 +3807,7 @@
         },
         {
           "name": "Arequipa",
-          "photo": "https://pixabay.com/get/g01a021aab8f32e397c9b88eae6310f0cf65939fe175c3797b0fe881aacb14cf8f1c645bd6a20f5b47063f90ffd6b1c9e7ee705026f991789fa8eb3f2b1a5199e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20853144/pexels-photo-20853144.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3825,7 +3825,7 @@
       "cities": [
         {
           "name": "Manila",
-          "photo": "https://pixabay.com/get/ge808285997894849e49f1a456c987e51ba67b5df0fe6a904e5e4a58cb0fbfd119020781df90823a3a35332a6fd69c9483481e191f14a17ef2aae61d2666551cc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4944109/pexels-photo-4944109.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -3837,7 +3837,7 @@
         },
         {
           "name": "Palawan",
-          "photo": "https://pixabay.com/get/g0c4fbf3a9e87add7d363aa9d26d27325f07837f9c0006b72bed84a8ad6e2d2f7e438feb219e7377e3cd5654038a71983cc04dd127acc4fa20db2faadc4cdf923_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31533423/pexels-photo-31533423.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -3849,7 +3849,7 @@
         },
         {
           "name": "Cebu",
-          "photo": "https://pixabay.com/get/g158053e95f17bb8462c8b70edefdea97ec34fd6d63ae8c09cbd806dc10f08f6f36320a99bf20f7f2ca4b48058b2a869d0e59de2c5c1a6676532ff798dd955f5e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36703366/pexels-photo-36703366.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -3861,7 +3861,7 @@
         },
         {
           "name": "Boracay",
-          "photo": "https://pixabay.com/get/gcaf502c53540966beadaa58f10f4e59f6ca2aad008b47a1ef559f04d3e3d2ca386d59c18e7ffb0d898e53b94eb1a10e3033200d784c7e3255b4ed97c949f0fa4_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31773255/pexels-photo-31773255.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -3879,7 +3879,7 @@
       "cities": [
         {
           "name": "Krakow",
-          "photo": "https://pixabay.com/get/gfeac5e1115cbe0313faa75c3d039f58fa8e84b1fd7c2f64eabcf7d6bc086c6f84cca3204ba84f23b6da24211646e71d36e648a6bd37e2d16601efd221fdbca4b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37383045/pexels-photo-37383045.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3891,7 +3891,7 @@
         },
         {
           "name": "Warsaw",
-          "photo": "https://pixabay.com/get/g53ba9b6376ae00dc225bff13a54ba271dd261991ec5d0d6cd3237c731b7c5265a8f72140157b9a34e6ee4198ad5af3378cadf0ce6d0471cc99a187580ded1f57_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19957325/pexels-photo-19957325.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -3902,7 +3902,7 @@
         },
         {
           "name": "Gdańsk",
-          "photo": "https://pixabay.com/get/g5361ae77012fa238dbf835d34fdbd5b059b07b36ae11f36b000a8ef4f770cba0f6a0a66360af3bf0b70319f8b0ed753f40e7cf84c6e12ede930d58e156940b09_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37302562/pexels-photo-37302562.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -3920,7 +3920,7 @@
       "cities": [
         {
           "name": "Lisbon",
-          "photo": "https://pixabay.com/get/g82afe1d4268830299d1068739e7ea1b264d352a6a0e95ef61040a06cf7b37ffe4386c09cd826107cdaeb06097172ae9084f71188363d5196035f5c30bbc782cb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33202908/pexels-photo-33202908.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -3932,7 +3932,7 @@
         },
         {
           "name": "Porto",
-          "photo": "https://pixabay.com/get/g156126d3e66467a3ff1350ebfab43709cd32207cf898d7ceb435936bc1b9a853a431f0151a3ff10875c45519cbf26320bef15c454a007bfcbb99dd27f3317562_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35568555/pexels-photo-35568555.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Gastronomy",
@@ -3944,7 +3944,7 @@
         },
         {
           "name": "Algarve",
-          "photo": "https://pixabay.com/get/gb050ae0adfc4499ca9be0927a7d268e5e2d277d389a5e454dd867bee1382f3ce777a94a2054c065e737e940fd361d887d5dd1f32bf89645ebcf1b30bbbf38314_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17910087/pexels-photo-17910087.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Nature",
@@ -3955,7 +3955,7 @@
         },
         {
           "name": "Sintra",
-          "photo": "https://pixabay.com/get/g6db8c9a7707346d38386bcabd46880edd4bad473789d938e12f7d30ec9b71a635077f6d1e618e632c9a99eae72f1d7bf101d8cf67395f6a6ec707bb588a3ef9b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10762601/pexels-photo-10762601.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Historical City",
@@ -3973,7 +3973,7 @@
       "cities": [
         {
           "name": "Doha",
-          "photo": "https://pixabay.com/get/ge7938e1a972fa641730d06aa252c71a2577d4e71c1530eefcafa1a41c2c9d412e72c24aa001ad2c3a8376a1a57f89ed165c149b04847d18bc2d2e1c2f50fec0f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31583097/pexels-photo-31583097.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Luxury",
@@ -3992,7 +3992,7 @@
       "cities": [
         {
           "name": "Bucharest",
-          "photo": "https://pixabay.com/get/g64551716d75652c27dec71481e4cf9e272268596108bec7bc0d1a4d43f3662fa144bc222fbc06202a6adbd0b6175a6d94a5a3ee0f0b2a4b26d8b641c477a229e_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10560194/pexels-photo-10560194.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -4004,7 +4004,7 @@
         },
         {
           "name": "Brasov",
-          "photo": "https://pixabay.com/get/g2ff537844fae2fb7e9fcbb89f2421a686166d8412fb556584b2b2e23859d1cf507fe27704cccd48e432804ddc074f9c46a858ef22f4ba1de3811273368a4ad1f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11534893/pexels-photo-11534893.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Nature",
@@ -4016,7 +4016,7 @@
         },
         {
           "name": "Sibiu",
-          "photo": "https://pixabay.com/get/gdf9b19274e3d429d47455d3c47b811311fcbb346f434ab82eb628928e5e5752923dddf34e3188df291c527499715c379fdafd46d5681378ed44d47640ad74999_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30621318/pexels-photo-30621318.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4034,7 +4034,7 @@
       "cities": [
         {
           "name": "Moscow",
-          "photo": "https://pixabay.com/get/g942fd0773fdc6dd8b6f5bf9dfbbace9f6bb6c8427543c1c9073c02c75a6137688491d57d42a038e27ee5fa2c722c84d39f9b08da9259277730d39abee07181fd_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7923029/pexels-photo-7923029.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -4045,7 +4045,7 @@
         },
         {
           "name": "Saint Petersburg",
-          "photo": "https://pixabay.com/get/gb13b0f5f2eee4a091f1e61a038ba34cedfe6fedc04b4ec45328cff9911a361846898d87564c3527f51d0da081f88549f33ec112a27701c9089fa4cb8b81d4b1f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/23522683/pexels-photo-23522683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Romantic",
@@ -4056,7 +4056,7 @@
         },
         {
           "name": "Irkutsk",
-          "photo": "https://pixabay.com/get/g424e6b86de56591fb30a16db2f3f82cf7a6d60ef7c43846a2ad461ae23f4fa88654962b9b1632fc691133631f8836585609774190ce4ba5d66eccefee70f0f0d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33952557/pexels-photo-33952557.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Adventure",
@@ -4074,7 +4074,7 @@
       "cities": [
         {
           "name": "Kigali",
-          "photo": "https://pixabay.com/get/gd609e04bbc6f4a3a48a6947d6a041b429f5873ff3d52f82e2c26337a2e9ed4907bd1b8305f07515474575f96cec3d0f6a83db49ada22b6897e2c63addf6bb450_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36470601/pexels-photo-36470601.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture"
@@ -4084,7 +4084,7 @@
         },
         {
           "name": "Volcanoes National Park",
-          "photo": "https://pixabay.com/get/g2f181d468e87bc0f23a9f3dff9b5410003ecfaf886dea8d23dc565e648fb39cd15a6716767fbe327fc89fe130b10126133d43d5df828219360d64cd4acafb2f9_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35613494/pexels-photo-35613494.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -4101,7 +4101,7 @@
       "cities": [
         {
           "name": "Riyadh",
-          "photo": "https://pixabay.com/get/gba25e9faa8b97cbd3d4fe496efde4fbd890ea878126c857de55175765bac882e6683701a39d56114286d46d7308a008c658ff93d970f38d07e923b96a06df9fc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/2830507/pexels-photo-2830507.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4113,7 +4113,7 @@
         },
         {
           "name": "AlUla",
-          "photo": "https://pixabay.com/get/gde61e4fab7133d2537e3213ecab7e7266ab8e8bcfd34f9f9a02737a97a148b2a978dcf971661e64aea7f1ce82cc31ac3f859fcf1acdd14063038b5fc42be4d7d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17186686/pexels-photo-17186686.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Adventure",
@@ -4131,7 +4131,7 @@
       "cities": [
         {
           "name": "Dakar",
-          "photo": "https://pixabay.com/get/g6091b5515b7daa7aaa5a63d2712fd2deea8feb5ecd3e3d6b663b0df563d22e7e6d97466ce37c2f3271edea1f06ba191c8c516a301e1bca12de2800ba3a548d0f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12014859/pexels-photo-12014859.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4143,7 +4143,7 @@
         },
         {
           "name": "Saint-Louis",
-          "photo": "https://pixabay.com/get/g45e9bc52f8628223a311683d62fee3fd7e5508ace7ab18f94c656a99ec9cf2cc254c74744941fc4a6b364bb3ab42b58ea530800ed04579a584ef51bdf1381cbf_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16920369/pexels-photo-16920369.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4161,7 +4161,7 @@
       "cities": [
         {
           "name": "Belgrade",
-          "photo": "https://pixabay.com/get/g52c2c6d122c422f48537ecfe0ccd07f28ce0d7323ff32abdffb6329060bbce8fb9b5e69061772fcc92b880be25498d70c00c91c60ff5a41766736a8dfc935f09_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18705584/pexels-photo-18705584.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Party",
@@ -4173,7 +4173,7 @@
         },
         {
           "name": "Novi Sad",
-          "photo": "https://pixabay.com/get/g05b7659b16c0ea43efcba69422c8d79e8e0a326ffd56d77072d14a0829131c7ad19aada8e5ae3394f7d443555a6aed3290120d45222aa978c299d3945d10ce6d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31501422/pexels-photo-31501422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -4191,7 +4191,7 @@
       "cities": [
         {
           "name": "Singapore",
-          "photo": "https://pixabay.com/get/gc51ab16227e0fc199c2496456ee42ab1451af00a69af0434eaf826c45f9be72ded0555f379fae2ec364ff9344dbcc427399f286fa340a7fd35bf7f953d4e74cb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15480508/pexels-photo-15480508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -4211,7 +4211,7 @@
       "cities": [
         {
           "name": "Bratislava",
-          "photo": "https://pixabay.com/get/gd5fb78e2e7527233284693c20b0ffcbd4a5c4af36c0298172c32384fa7d0c54c9c9fc38f0d604c5b9a219bb3937770040e112a6a5d011f74bdd5dbf2a549556c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34979350/pexels-photo-34979350.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4222,7 +4222,7 @@
         },
         {
           "name": "Tatry",
-          "photo": "https://pixabay.com/get/g6691751a62233fa6f7600f51a2d4dce2b3ffc916b770a10da90781e75b1b53f5e0d0b849b8fa53d1ce767f33653e507990237f5c71c48ed9a8ee26161c436738_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7764191/pexels-photo-7764191.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Winter Sports",
@@ -4240,7 +4240,7 @@
       "cities": [
         {
           "name": "Ljubljana",
-          "photo": "https://pixabay.com/get/g5a22eafe9dd129b0255d8517e2206ceae0111d30a22b76c3c5dddb94f7740ea8fad5b2121f57c7f58617407b80a416c347cca51558041a87247290fc41faf2ce_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11487638/pexels-photo-11487638.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -4252,7 +4252,7 @@
         },
         {
           "name": "Lake Bled",
-          "photo": "https://pixabay.com/get/gbb122829e54fbad47d242d420b626b3bac1105cca05fe237e89ff1c1a5b867f7c0846fb5d14001eb12a6e95df0cd5ae10da3e2c8b6ed5db56af855d86bde9f7c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/9244260/pexels-photo-9244260.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Nature",
@@ -4270,7 +4270,7 @@
       "cities": [
         {
           "name": "Cape Town",
-          "photo": "https://pixabay.com/get/g9bb075dbaba416ce18e15494b189d660f41acb89f93368ed2f8d4c946d1614e30eb02849eca4b171b0dd46bee3e1a793cf6feba770f97dbf6bc61826fcb5253a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33622083/pexels-photo-33622083.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Beach",
@@ -4282,7 +4282,7 @@
         },
         {
           "name": "Johannesburg",
-          "photo": "https://pixabay.com/get/g66b0289c49ab7b3739e1beb9ac490d6f4c7f8f376d742c6ed7af98fb638b87c3651f613d44b4dfd2fb360aec1e070b7b4e0803f700ef7769d8f6b7af59765c28_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33622126/pexels-photo-33622126.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4293,7 +4293,7 @@
         },
         {
           "name": "Kruger National Park",
-          "photo": "https://pixabay.com/get/g940733fd1dc2790a98bd460902056da8e33ed6400496dc8e07841cc05f2794066894ab2624d4babc1beb573e3b19e58a61581cf7062ef0cd765ff28206d24b28_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34408757/pexels-photo-34408757.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -4304,7 +4304,7 @@
         },
         {
           "name": "Garden Route",
-          "photo": "https://pixabay.com/get/gf71d7344293d1e155aea0682f1c557edbc780681fde42878037ac175e83fcbd663968ac15a5bb3f56c0ec7568d3140eea2eb0927581ca52fba11aebcec67a572_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5492548/pexels-photo-5492548.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -4322,7 +4322,7 @@
       "cities": [
         {
           "name": "Barcelona",
-          "photo": "https://pixabay.com/get/ga6f92252e3994a0619a8e9ad4e3be61b1f82c008fe8924c99e77fa71965d9948608af0b5b42ada22d3b25fa0347ddb2fa01e0c4b8616636e634d0c2030bcf6f4_1280.jpg",
+          "photo": "https://images.pexels.com/photos/1388030/pexels-photo-1388030.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Beach",
@@ -4335,7 +4335,7 @@
         },
         {
           "name": "Madrid",
-          "photo": "https://pixabay.com/get/g761ddd22bc8f384acfcbead631b2472338bdf08525103f54e1c0241b484799be4702556bdb7edb6f43e3c518ddbcd4afab35df6f36629d51afdc2a1a9e0fb607_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11807412/pexels-photo-11807412.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4347,7 +4347,7 @@
         },
         {
           "name": "Seville",
-          "photo": "https://pixabay.com/get/g79123248a159b0b4a89286735e52395a9850b877d04af3314ad297f6ad457824fcf16f1433fa478f3dbef38c9ee328e36f2cbb41d0a3aa7946041f14d21ec0d3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34615934/pexels-photo-34615934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4359,7 +4359,7 @@
         },
         {
           "name": "Granada",
-          "photo": "https://pixabay.com/get/g321f09007e113c7aebf719ddbc0659bf12f5b138eb3927029d6e9035d13e2075bc02758fd6dbb54c66dbc74bd3da1cc78a5be184de6f7f83377eacc2ec50ce27_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36046534/pexels-photo-36046534.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4370,7 +4370,7 @@
         },
         {
           "name": "Ibiza",
-          "photo": "https://pixabay.com/get/gd2baf3a6c42f29a68499f327ec363c1b912d45a878edf0f11da2bb6284e62371734863ab441d0ce47605345e07534f5edb0ff9a315a568a0f35f61ec7fb9519f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11631647/pexels-photo-11631647.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Party",
             "Beach",
@@ -4381,7 +4381,7 @@
         },
         {
           "name": "San Sebastián",
-          "photo": "https://pixabay.com/get/g0ecbd43eca6ba1c7e3b1b1f832be0778f8153733db5ec7fe42ad81dc6d008b241baed1e1cd6ffc7a387c661989ad2747b6e917c3ad45cb512daa92c148a7edd8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/9348087/pexels-photo-9348087.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Gastronomy",
             "Beach",
@@ -4399,7 +4399,7 @@
       "cities": [
         {
           "name": "Colombo",
-          "photo": "https://pixabay.com/get/g1d9de2b3cc4b4630723ef49b86eef5f4c39a5205952db76246f4cdc638f0a904fd01f4165e104d53de5c5d38b0f6e1fd44a3e5777b43eb4e3c4904895cf20ab0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36701050/pexels-photo-36701050.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4410,7 +4410,7 @@
         },
         {
           "name": "Kandy",
-          "photo": "https://pixabay.com/get/g276d463f3f5d92c1bdec1f77c9824d4c59520fdfe821f88fb102efbbbad07cbc0265ac04295a44253900332943592d37c68b9b6fbfc2ba9d26d90ffdb99d8aa2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32795550/pexels-photo-32795550.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Spiritual",
             "Culture",
@@ -4422,7 +4422,7 @@
         },
         {
           "name": "Galle",
-          "photo": "https://pixabay.com/get/g34f30201f89c5731332f202d1c01910fcee230230ef4f579b56bd8c3f2c474b9228815dd87eb99b633519152a1e07156ba1dac3af418c2da83f937006c6ccfad_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11116033/pexels-photo-11116033.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Beach",
@@ -4434,7 +4434,7 @@
         },
         {
           "name": "Sigiriya",
-          "photo": "https://pixabay.com/get/g210747ff1ff80544bc8e48a23a583d14baa458b90cf65aea427c04a97031437f836c274493508d5ca547252ead686353e9be1c059a68c82bfcc7368c7cb63f4f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34128246/pexels-photo-34128246.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Adventure",
@@ -4452,7 +4452,7 @@
       "cities": [
         {
           "name": "Khartoum",
-          "photo": "https://pixabay.com/get/gdaf4db84e4189183da158d38fee8922f66b0a67a4be464a83ded4228d87f97fe7689568a608f318423e8e519c943a67d8ce70bbdd3098f4ea41e98d5ea66e047_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13342329/pexels-photo-13342329.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -4469,7 +4469,7 @@
       "cities": [
         {
           "name": "Stockholm",
-          "photo": "https://pixabay.com/get/gd236422bb448810ab06ca30067bcf8cd37ef1a4b67cb2bca31844c8119a1c110ac18e20e6a7851d385808fad15273d5278dbd8b1c4503d513084a664b8f631d1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30753519/pexels-photo-30753519.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -4481,7 +4481,7 @@
         },
         {
           "name": "Gothenburg",
-          "photo": "https://pixabay.com/get/g3463a15e5c6d532cfebfc2658da2740623c3c8c989e946706d7893e98df85c6691c68d90547cdff2a581203afe05553595f7fea79088d158851533e17c5c16fb_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35982787/pexels-photo-35982787.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -4492,7 +4492,7 @@
         },
         {
           "name": "Kiruna",
-          "photo": "https://pixabay.com/get/gfcafd98b3fa8f31d23f3acfb1402fee594412354aa221634136c570c4ee88401de3f4529231a2e3ff8abeef0db695b3a5d41a05efeeba0a5f29ef40522070997_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7975116/pexels-photo-7975116.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -4510,7 +4510,7 @@
       "cities": [
         {
           "name": "Zurich",
-          "photo": "https://pixabay.com/get/g5c6c676245af4b2046c22b591f2547815543024117ee0a78870cecb4695216e77c02286a67b9b6efba49197cf5fa693aa2f619cf3a250a4d020296a7f73d1cbf_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15214034/pexels-photo-15214034.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4521,7 +4521,7 @@
         },
         {
           "name": "Zermatt",
-          "photo": "https://pixabay.com/get/g5683b6660124d6c5991c4be4a9aa93e3967157742a146d971ca802ad407084d171a4cb29b965888f191d10f2df9e81cb7f9c651fe25d6d60d4168105fc167baa_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6344695/pexels-photo-6344695.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Winter Sports",
             "Nature",
@@ -4533,7 +4533,7 @@
         },
         {
           "name": "Interlaken",
-          "photo": "https://pixabay.com/get/gdead5983aa39568f25da707a834f78a2974f7b6428b2957cc35d3233cc2dd2cbd4c5ae9468f271f9a6b2eaf7b8e052df722239cff110596be474dd72780bda4f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30951473/pexels-photo-30951473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -4544,7 +4544,7 @@
         },
         {
           "name": "Lucerne",
-          "photo": "https://pixabay.com/get/gee285942e09e8b4e62995bd4e5aa2af5d097e8d373a11009c72cd9a24c360c2a1c320056f632797fe521e179e675af05bc4ef724bee1ee2307ae3395ebcf3b08_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30987467/pexels-photo-30987467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4556,7 +4556,7 @@
         },
         {
           "name": "Geneva",
-          "photo": "https://pixabay.com/get/gd7353a7e9df0f1930a8c4e4dc06dffffe4d49fcfdf38cea4935997e67acaa12a53dbcb5e196994e1a3c3d1919efc7b55caae98ca1e7d18a01201f8200ddf72f7_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36343876/pexels-photo-36343876.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4575,7 +4575,7 @@
       "cities": [
         {
           "name": "Damascus",
-          "photo": "https://pixabay.com/get/g79bcc759a61fc5dde7df036a37c2d1bc8f048ecdb7247ec55e604856cca54c5ecde86180983f4f6f6c634755daa849bea85af263e8d46f35df03feebbdec6642_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36731889/pexels-photo-36731889.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4593,7 +4593,7 @@
       "cities": [
         {
           "name": "Taipei",
-          "photo": "https://pixabay.com/get/g3ff2053cb82bf0013a92a58a9ec62a8a7675bbbdaebbcee3adcd039515489284f53d0ae8c6ba8d90f30a721bf37f50b7c4d8240dbb2ac539c149c06bd78ae583_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11720365/pexels-photo-11720365.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -4605,7 +4605,7 @@
         },
         {
           "name": "Tainan",
-          "photo": "https://pixabay.com/get/ga4e388746c52a7209ddfadce4fd91e97a801d89039bbe526e3533df5542a27dfeb857ee5214a05d35ed81715692a9f8dd664ac5aa2c5f98b1c0efd6c7f937f53_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31833776/pexels-photo-31833776.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Gastronomy",
@@ -4623,7 +4623,7 @@
       "cities": [
         {
           "name": "Zanzibar",
-          "photo": "https://pixabay.com/get/gd67abb17c849fcfa5da6922e2ff8bc54ce2c8c9bd22f8d1baf9e5b92fd62849c33b9b6ec248cc478d86e1e15448f0e75564498708ba17e5bd30f9340b9aadade_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17732623/pexels-photo-17732623.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -4635,7 +4635,7 @@
         },
         {
           "name": "Arusha",
-          "photo": "https://pixabay.com/get/g3bc5ae79ca9fa400d7bc0053b341bd0e3dd5765bbce18ff1ad45d5deee741a94dd48003087308592bb3c6e638fa3f2cf9f158b59d1f5ccec1aee1a281eaad8ee_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16157042/pexels-photo-16157042.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Adventure",
             "Nature",
@@ -4653,7 +4653,7 @@
       "cities": [
         {
           "name": "Bangkok",
-          "photo": "https://pixabay.com/get/g2642cc5540e3b77f76106f79e697fd5f42dcecf304a6d88c6c6d4a835213b34fff5dbdd3e00e6d27891c8f26f90bb941a6e0be613bd186ea82f2fbe4c47384ab_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32105270/pexels-photo-32105270.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -4665,7 +4665,7 @@
         },
         {
           "name": "Chiang Mai",
-          "photo": "https://pixabay.com/get/ga01fc4379c7e2e0cf801bca0fcfc781233d87bfe683c6e2a8aebaf578448492645d5d84504a767a52d2939d2dc59295257eeffc03865e95784a6929264348f41_1280.jpg",
+          "photo": "https://images.pexels.com/photos/2956618/pexels-photo-2956618.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4677,7 +4677,7 @@
         },
         {
           "name": "Phuket",
-          "photo": "https://pixabay.com/get/g47f8da5e224d488c2186b7cfb1233ad4c5b873b718f72483e7ca9862cb341fab44bc093f39212c96766337672b8648bf839e974b1837b2c85aa10fd2d2b37cff_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11967520/pexels-photo-11967520.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -4689,7 +4689,7 @@
         },
         {
           "name": "Koh Samui",
-          "photo": "https://pixabay.com/get/gdd76b57d23f89db911cba749372b25d7a5e4f7a4c97678a3d1ac4bc4d4279ec81f92affb032d6855ca647b68e2a7fbae393cf00c271b4c771b641ff94c50972c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/1004584/pexels-photo-1004584.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Luxury",
@@ -4701,7 +4701,7 @@
         },
         {
           "name": "Koh Phi Phi",
-          "photo": "https://pixabay.com/get/g5dad62e9914df75b9a471a647e479e3f56b9dfbe9ea821dac64a1a7c2b8b6643ae616cb37c79ae0b203e4e9c28c40e7150f274a29b08021d7b90dc9bcf5b6a1f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14573822/pexels-photo-14573822.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Water Sports",
@@ -4720,7 +4720,7 @@
       "cities": [
         {
           "name": "Lomé",
-          "photo": "https://pixabay.com/get/g39e9434b5a68c19847114e9bfb22aaf915308a84ba753b91436d06d25e6ddae9e73e28ceb19d3d224250bcb9112a186d5561885d2bd3fdfd7217de7285cef935_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6029530/pexels-photo-6029530.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Beach",
@@ -4738,7 +4738,7 @@
       "cities": [
         {
           "name": "Port of Spain",
-          "photo": "https://pixabay.com/get/g0e2bf90466a22762bdcab4070b527960d27ca7d97e0a58ed750f96c6c6f1d18a8dde3a5beac9767d494391af65ae56a6345f5b4c2558e29c02270e6643e02b7d_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6635621/pexels-photo-6635621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Party",
@@ -4756,7 +4756,7 @@
       "cities": [
         {
           "name": "Tunis",
-          "photo": "https://pixabay.com/get/gbb04dffc95169a70164d6c6fcf3f35f24d41771ba0cdb99b9cc3788efaaf1279559dc0db5fb4651cfe55d8e8ef6bca3cbf5d5a9f35f003b08928279ffdf7fd39_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29787870/pexels-photo-29787870.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4767,7 +4767,7 @@
         },
         {
           "name": "Djerba",
-          "photo": "https://pixabay.com/get/g8a4302f586bc4b54f4b46697cd9ddd94fc090c5ef92ad8726d7514345c3dc8738d9c26fbdcd66df068ba960e81a65d9e0b3c9dcbc6fbedccb6325caf6ad258ab_1280.jpg",
+          "photo": "https://images.pexels.com/photos/6460890/pexels-photo-6460890.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -4778,7 +4778,7 @@
         },
         {
           "name": "Sousse",
-          "photo": "https://pixabay.com/get/ge39c4c8c88025c2d2432ed441ea63c28a7103f776edabb85249415bc353249bd4f35425e23a55bddabc0f35f9a2247024a467f2f9ce04b0b26d3ca1934d173af_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27592744/pexels-photo-27592744.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -4796,7 +4796,7 @@
       "cities": [
         {
           "name": "Istanbul",
-          "photo": "https://pixabay.com/get/g2d43c3efa774d1aaf3b8ccc46c8588bcf44307cbb2bd22e602ec690cd1e3798d61f656bff08ef998f9dfdbc07610aada9921efeacdce73666a83e1664b7ef674_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18813132/pexels-photo-18813132.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -4808,7 +4808,7 @@
         },
         {
           "name": "Cappadocia",
-          "photo": "https://pixabay.com/get/gf95e775d6173bbad640ab92c18225d07039ab3c61f408ffce1220f76fe00c2c86bcb23c637d2dabb91c48e2c919721f600fe7d6f6e8ef543a399cdd619061af1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10480150/pexels-photo-10480150.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -4820,7 +4820,7 @@
         },
         {
           "name": "Antalya",
-          "photo": "https://pixabay.com/get/gbf039444958f0194d69717b966546fb32b24ced3af6d610a06c169ae1089646cd0408addeae35cbd3ecaaf55986cc7a6824cb50f9ac467d6d3fb448d70bfb54b_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30690755/pexels-photo-30690755.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Historical City",
@@ -4832,7 +4832,7 @@
         },
         {
           "name": "Pamukkale",
-          "photo": "https://pixabay.com/get/g696e945e452b77c06dd57ced0a6060ceb22fe93d068c9b0441e2136111a86bd81b3da5bbdae33175b3a506cf5a600e11b35e500059fd8328e5a25c29248cb156_1280.jpg",
+          "photo": "https://images.pexels.com/photos/5319469/pexels-photo-5319469.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Historical City",
@@ -4843,7 +4843,7 @@
         },
         {
           "name": "Ephesus",
-          "photo": "https://pixabay.com/get/g8c5e09ac8a1957fe31c2e1cfa999badd69e591b02cfe83c786786fdb382c44563caaca9dc241422c142a514eb4b1beeb2a0409d16c847a5632ad1b4b88b307c1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/17127270/pexels-photo-17127270.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -4860,7 +4860,7 @@
       "cities": [
         {
           "name": "Ashgabat",
-          "photo": "https://pixabay.com/get/g2b8f6a94e125531c45079c5484f5d2c0baa897fa3c5af99469e93915d8ea9007ff6a05a7c23dce7ab2065744cefe3100ca866994043b682b7ca7a810a1896d20_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7031502/pexels-photo-7031502.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Metropolis"
@@ -4877,7 +4877,7 @@
       "cities": [
         {
           "name": "Kampala",
-          "photo": "https://pixabay.com/get/g6493c4c506d7795d0feebee31559c65418107b915a10df2a29bbbbae1b010d407739b577b3861b0ee3c18e541190fcb4370893cbdb9468606cdda917a16169b7_1280.jpg",
+          "photo": "https://images.pexels.com/photos/35603022/pexels-photo-35603022.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -4888,7 +4888,7 @@
         },
         {
           "name": "Bwindi",
-          "photo": "https://pixabay.com/get/gd7f5c364c9d928abf1e6561f4a3d371b8b0160c55714881fe8c75a687f549707210f59d629f56652fa2e53f37399d26602ed064c135e75d0caf4ad7f44554a89_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34185200/pexels-photo-34185200.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -4905,7 +4905,7 @@
       "cities": [
         {
           "name": "Kyiv",
-          "photo": "https://pixabay.com/get/g38646f5e81ba9c8a66cf7296e8e0aa0c1436d8cf9c775d17a1b459bf3c1ff5699ba905da12935dc7808a49584c975586d5c10622fe87fad2675aa7b7bfd9d535_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37437501/pexels-photo-37437501.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4917,7 +4917,7 @@
         },
         {
           "name": "Lviv",
-          "photo": "https://pixabay.com/get/g97acebced5d312d03b4ef584c816af72ad800c4632501d70ae8e81dcda19e81611a031310b79913ee0e5b5b8307910b18928f98c0610b945f82e519424c9e6d3_1280.jpg",
+          "photo": "https://images.pexels.com/photos/34884411/pexels-photo-34884411.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4935,7 +4935,7 @@
       "cities": [
         {
           "name": "Dubai",
-          "photo": "https://pixabay.com/get/g181f946c4611c1fd0c5792e147cfb48b9cefd6433560dac052e5f5c7b36a5b4d90acbdcfa089235a4a4a3d9d7e05707de6b75e7ee40d1afaa55d7001173a0d4a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/31566720/pexels-photo-31566720.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Luxury",
@@ -4948,7 +4948,7 @@
         },
         {
           "name": "Abu Dhabi",
-          "photo": "https://pixabay.com/get/gbbe1ea84a419b027e5d326c1c27c1c789f9b0329cc8a7d3d4f308d66cacf6d403bcb5095bf71a15c8ee3b7f37d532d40ad6e77b39bee249c2702dc5bc15104f2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/28406813/pexels-photo-28406813.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Luxury",
@@ -4967,7 +4967,7 @@
       "cities": [
         {
           "name": "London",
-          "photo": "https://pixabay.com/get/g4fd0a852fd30cfdc57b84e387ebc63835cbebe7b9b2b7772d9a63fb227935c02b3b58ee304f66adbd5e2f7dc2c2df6a6b8af2f99e4e1598a82e1b6fd58a60508_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30754172/pexels-photo-30754172.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -4980,7 +4980,7 @@
         },
         {
           "name": "Edinburgh",
-          "photo": "https://pixabay.com/get/gcace9c8fbb570bfeda557c614087ed9292ebd0a7ce14a792c1ed3b16aee14557715961c4328ee0113afa93b5407cb56f2211b399b1423e954bf46edca9b89404_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30341467/pexels-photo-30341467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -4992,7 +4992,7 @@
         },
         {
           "name": "Cotswolds",
-          "photo": "https://pixabay.com/get/g9570fcd7fd6ab2d92c04524aa184908a53c6ba6609c8c6032c95f6bf2f0fadec47f84a60d922cc086b1347a282e3ef421bafd7acec94985c622bcfed27a2c005_1280.jpg",
+          "photo": "https://images.pexels.com/photos/29854402/pexels-photo-29854402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Romantic",
             "Nature",
@@ -5004,7 +5004,7 @@
         },
         {
           "name": "Bath",
-          "photo": "https://pixabay.com/get/gba28ff392990917dfcb0ecc936da4a69bef0b1f7e4fce954918c00d2dcdb84c8032c54210f91218ca2853414c226298ef6947ec8a18349bb3c9caf2f9e3584a6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15799053/pexels-photo-15799053.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Romantic",
@@ -5016,7 +5016,7 @@
         },
         {
           "name": "Liverpool",
-          "photo": "https://pixabay.com/get/ge228c6df2163dee0d3d954012e62ccfc45e850e19deb6a2673b4abb19b82e93d19077e432ba40d5984da0c802a6f42b4c58f4b845e9682f69c7859dc04a0e3b0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/13517892/pexels-photo-13517892.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Historical City",
@@ -5034,7 +5034,7 @@
       "cities": [
         {
           "name": "New York",
-          "photo": "https://pixabay.com/get/gb4270bde8847a6607ceb3448ed76d935fe5885e630c110db835acae4fa2161dc422d8b170799666a33485154ec33bcad9169dadc5cdd32e89d68d5a906002dcc_1280.jpg",
+          "photo": "https://images.pexels.com/photos/9304863/pexels-photo-9304863.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -5046,7 +5046,7 @@
         },
         {
           "name": "Los Angeles",
-          "photo": "https://pixabay.com/get/g569bee81dbeb375db376a2b076401b1399d9dc6949f8512aa61cfec83ec11687a9d29828692671a7c53c04a481df04b22fdf0e0ec41070e376b19b646c786d91_1280.jpg",
+          "photo": "https://images.pexels.com/photos/30197525/pexels-photo-30197525.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Beach",
@@ -5058,7 +5058,7 @@
         },
         {
           "name": "Las Vegas",
-          "photo": "https://pixabay.com/get/g980279f679d5f2dc36d24d22b6479b92c7a4b1843c5d5f3acedcbcd61a0b900dad2380872c19127eb02d9371564a98b91d8be81f257f2d12a35fc754efcbebe0_1280.jpg",
+          "photo": "https://images.pexels.com/photos/37058999/pexels-photo-37058999.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Party",
             "Luxury",
@@ -5070,7 +5070,7 @@
         },
         {
           "name": "San Francisco",
-          "photo": "https://pixabay.com/get/g0804676c6fec9786d64cde1ecd5714e587ad9ae0f633ff3162c5c28aedd02c5f4a82082855dc24bee8b90b8938dacb06e27f72e6a8c25ef8dfd1f4cf120289f5_1280.jpg",
+          "photo": "https://images.pexels.com/photos/14724462/pexels-photo-14724462.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -5082,7 +5082,7 @@
         },
         {
           "name": "Miami",
-          "photo": "https://pixabay.com/get/g69b7be79fbf56bcbcd2434eb50cef04d6f43648afc7bd88f6e467b0c33be9c3ce4a1a5bf9b1377734187743b67f545ecc30a7aecae8a33f49036b578639c1d8c_1280.jpg",
+          "photo": "https://images.pexels.com/photos/9768488/pexels-photo-9768488.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Party",
@@ -5094,7 +5094,7 @@
         },
         {
           "name": "New Orleans",
-          "photo": "https://pixabay.com/get/gd9e110c09ae9e96686ddfdba2873384053d8e9cd4930c9401bb6f4482df0760c9559004172515b82323fab62755646179a21bd3be3669496087d7d0c5cae18c2_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32744125/pexels-photo-32744125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Culture",
             "Gastronomy",
@@ -5106,7 +5106,7 @@
         },
         {
           "name": "Honolulu",
-          "photo": "https://pixabay.com/get/g368f9315137fac04a2b756cc2324769d3ba40835a2ba7ced551331e66cc662a22fdceb4fc702d7e1af267322f2f1c85e06c1f65af37afb88714be370732441c8_1280.jpg",
+          "photo": "https://images.pexels.com/photos/15527149/pexels-photo-15527149.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -5118,7 +5118,7 @@
         },
         {
           "name": "Grand Canyon",
-          "photo": "https://pixabay.com/get/gfa1689e3862f6468509907f93703c70abaabbe2562edd1a46f13e5b6be1d2cc6a2a2e18eb5d3216019c328b8fc465ee528d389c1c1831247e4f19889c3516f7f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/11756984/pexels-photo-11756984.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -5128,7 +5128,7 @@
         },
         {
           "name": "Chicago",
-          "photo": "https://pixabay.com/get/ge3b32d47d3c0bdc8a1257fb03cd756c023261186752b6413d8eae667b19a47e5cb7a97b6baf66d4f71decbe4e7da9cd28bcbcd53d31619eefcfdb09cca119b15_1280.jpg",
+          "photo": "https://images.pexels.com/photos/26821665/pexels-photo-26821665.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -5147,7 +5147,7 @@
       "cities": [
         {
           "name": "Montevideo",
-          "photo": "https://pixabay.com/get/g3528d80681c223818ecd734e8b63d93c3e49a0488d44af93edeb31491981832b840782dce6195e9d564367a20c118d7d394ee7055b59e0e6ea7b980ad546bd39_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12161968/pexels-photo-12161968.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Gastronomy",
@@ -5159,7 +5159,7 @@
         },
         {
           "name": "Punta del Este",
-          "photo": "https://pixabay.com/get/g6ad54ec7611e1751709d794690c330d2777a2c6857687d41339f87d83b12f40be74e331fd2b344f8721d89b53fe7ad54ece4fea761f724245fc1bfdacd988533_1280.jpg",
+          "photo": "https://images.pexels.com/photos/10917277/pexels-photo-10917277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Luxury",
@@ -5177,7 +5177,7 @@
       "cities": [
         {
           "name": "Samarkand",
-          "photo": "https://pixabay.com/get/g9ffc2a9f40c590fae64c5ce7fd55829b1cfa1ee2d500f1601ea1a49e40f258e03fb51501b15dac3f308caad1947ae45cd0e1b721e2677d37468b588b7897a5ed_1280.jpg",
+          "photo": "https://images.pexels.com/photos/32653752/pexels-photo-32653752.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -5188,7 +5188,7 @@
         },
         {
           "name": "Bukhara",
-          "photo": "https://pixabay.com/get/gea3cc8eaafa21729d670ea0bbcb4dd00388c209760b0d27e6d867eb71fe859deb2297f178f2e0f0b99791c20bbcbc43788eede5ac3bba124d599383d5dc7aa11_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36771067/pexels-photo-36771067.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -5199,7 +5199,7 @@
         },
         {
           "name": "Khiva",
-          "photo": "https://pixabay.com/get/g90fcf34290ccf99651cb620827d928f0c881ef7f7e4f64e88659d506f3bcde7e9edeac6409492032a4504fb27d1cc12b3d0ca11f8e3db85e940f6f42028cbc59_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19473625/pexels-photo-19473625.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture"
@@ -5216,7 +5216,7 @@
       "cities": [
         {
           "name": "Port Vila",
-          "photo": "https://pixabay.com/get/g46a34dabd4d1a8a2ae2d7812a6c11aba46d6744ffb8c42b08aa6275bf741e2a44f3bbf66f145fc3a0e2dd8d41446bdef8274b4d5f2842ef39b589fa5a3e02563_1280.jpg",
+          "photo": "https://images.pexels.com/photos/19736759/pexels-photo-19736759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Culture",
@@ -5235,7 +5235,7 @@
       "cities": [
         {
           "name": "Caracas",
-          "photo": "https://pixabay.com/get/g11672a26013fc9e3ee6475280c6e676dc9141a7b09692f328f6e6415f764b9098d8616e94689f8aa9599b0c6fdc8f731ac5feb333965da704cf26a83ddd03d3a_1280.jpg",
+          "photo": "https://images.pexels.com/photos/4148192/pexels-photo-4148192.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",
@@ -5246,7 +5246,7 @@
         },
         {
           "name": "Canaima",
-          "photo": "https://pixabay.com/get/g720372f21f5e044aa0a0f186eb9f0979176f4f0b0490f0be724fb109c45997252768b0313b0e1e1b3ea044d0c31012c56f3ec201750fd50041de71d2d4ccea91_1280.jpg",
+          "photo": "https://images.pexels.com/photos/7360544/pexels-photo-7360544.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -5263,7 +5263,7 @@
       "cities": [
         {
           "name": "Hanoi",
-          "photo": "https://pixabay.com/get/gf71313d30237a9ecfa2d64a9b449426c5bbefe94621c74e7189ec69893937bf37c5935c9ffdc704ae38d68282fbc0ae534b7c0dc441466b123861572cba01ed6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18836392/pexels-photo-18836392.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Gastronomy",
@@ -5274,7 +5274,7 @@
         },
         {
           "name": "Ho Chi Minh City",
-          "photo": "https://pixabay.com/get/g7c802b613d4359312602262576a7faef3ab13eead0107df44517c2b410d96bf96713713b352b73533a8d6d8c478811314adb18d386553a625064342d870a1906_1280.png",
+          "photo": "https://images.pexels.com/photos/30853558/pexels-photo-30853558.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Historical City",
@@ -5286,7 +5286,7 @@
         },
         {
           "name": "Hội An",
-          "photo": "https://pixabay.com/get/g9329a3110dd299219107b48ee4fc3dfc1e04c839abbc0c4d2d99a3ca6d03270531556f26b5da7470ea656da80b379b4d5855cc81159d20d0321ac3a7fb30e7df_1280.jpg",
+          "photo": "https://images.pexels.com/photos/12354626/pexels-photo-12354626.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -5298,7 +5298,7 @@
         },
         {
           "name": "Hạ Long Bay",
-          "photo": "https://pixabay.com/get/gdb77c71f636e615f30134a6f82bd5cf45b3832ce1c2191dafde1390da2a7ac9acea1e1b007612d736697b165cd9106a1334622b2159584b738f666e2e19bedf1_1280.jpg",
+          "photo": "https://images.pexels.com/photos/27454425/pexels-photo-27454425.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure",
@@ -5309,7 +5309,7 @@
         },
         {
           "name": "Da Nang",
-          "photo": "https://pixabay.com/get/g3aca493e0e411fbdd9a08013b700409f3e0b0a0f4f0b0b79335158ab48fa7f1614f734e9cbb423693017580910c21cf1f86cad17aaaf1abb2d61f4b8061835d6_1280.jpg",
+          "photo": "https://images.pexels.com/photos/20563033/pexels-photo-20563033.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Beach",
             "Metropolis",
@@ -5327,7 +5327,7 @@
       "cities": [
         {
           "name": "Sana'a",
-          "photo": "https://pixabay.com/get/g87fa2d3ebf0b17f17336fe22d49aae02acb36d137a9b4ade50c95d14f74c257b44f2977ae6db2d396366774095b9929d055639a32af3a365e40e7ad629a865ff_1280.jpg",
+          "photo": "https://images.pexels.com/photos/16907640/pexels-photo-16907640.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Historical City",
             "Culture",
@@ -5345,7 +5345,7 @@
       "cities": [
         {
           "name": "Livingstone",
-          "photo": "https://pixabay.com/get/g7f5aa755397bc87fd239033ca7181bd4983a011c687b6de60c1486553bb72398580101696289539a651c5b5095f005402846c502e96d179f9a0e3262d230a2ce_1280.jpg",
+          "photo": "https://images.pexels.com/photos/18132617/pexels-photo-18132617.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Adventure",
             "Nature"
@@ -5355,7 +5355,7 @@
         },
         {
           "name": "Lusaka",
-          "photo": "https://pixabay.com/get/gaed787df43102e9b823ee127f26b22b41f31332a5d8a43f6e8c2831bb8213a1ccf0854754627d7bc4b776862ca5d17c69caa75a578892bffaa34d7827068c213_1280.jpg",
+          "photo": "https://images.pexels.com/photos/33107387/pexels-photo-33107387.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture"
@@ -5372,7 +5372,7 @@
       "cities": [
         {
           "name": "Victoria Falls",
-          "photo": "https://pixabay.com/get/g6c5997cedf1e928e8fda293986af9177c5066254c5dd9f8d6e02a59981436d9aae8b3d8f51e398258d8dcef589ed673c3d875b7b4a4419428eaf6c9e927a0846_1280.jpg",
+          "photo": "https://images.pexels.com/photos/3378996/pexels-photo-3378996.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Nature",
             "Adventure"
@@ -5382,7 +5382,7 @@
         },
         {
           "name": "Harare",
-          "photo": "https://pixabay.com/get/g76539006970847dcfad9bf72931fb896c3e9e463e44634bf28384d4e52fcdec2f4ce3e681c349a4d88714c19a10062ab27f726c05dfeffa9f367305757cda92f_1280.jpg",
+          "photo": "https://images.pexels.com/photos/36000439/pexels-photo-36000439.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "category": [
             "Metropolis",
             "Culture",

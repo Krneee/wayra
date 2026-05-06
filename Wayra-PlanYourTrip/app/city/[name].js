@@ -10,7 +10,7 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/Header";
 import { Ionicons } from "@expo/vector-icons";
-import citiesData from "../../data/Countrie's_Cities.json";
+import citiesData from "../../data/Countries_Cities.json";
 
 const WMO_CODES = {
   0: { label: "Clear sky", icon: "sunny-outline" },
