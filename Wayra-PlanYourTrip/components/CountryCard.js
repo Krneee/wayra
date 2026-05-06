@@ -75,8 +75,6 @@ export default function CountryCard() {
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.name.common}
-        numColumns={2}
-        columnWrapperStyle={styles.row}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -162,16 +160,12 @@ const styles = StyleSheet.create({
     paddingTop: 4,
     paddingBottom: 32,
   },
-  row: {
-    gap: 12,
-    marginBottom: 12,
-  },
   pressable: {
-    flex: 1,
+    marginBottom: 12,
   },
   card: {
     width: "100%",
-    height: 170,
+    height: 200,
     borderRadius: 16,
     overflow: "hidden",
     justifyContent: "flex-end",
