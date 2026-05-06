@@ -18,7 +18,7 @@ export default function TabsLayout() {
             headerShown: false,
             tabBarStyle: {
               backgroundColor: "#B6D0E2",
-              paddingTop: 15,
+              paddingTop: 20,
             },
           }}
         >
