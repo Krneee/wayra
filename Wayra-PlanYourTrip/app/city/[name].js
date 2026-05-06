@@ -6,6 +6,8 @@ import {
   ScrollView,
   StyleSheet,
   ActivityIndicator,
+  Pressable,
+  Linking,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/Header";
@@ -144,6 +146,25 @@ export default function CityDetail() {
         <Text style={styles.cityName}>{name}</Text>
         <Text style={styles.countryLabel}>{country}</Text>
 
+        {city?.googleMaps ? (
+          <Pressable
+            style={({ pressed }) => [styles.mapBtn, pressed && styles.mapBtnPressed]}
+            android_ripple={{ color: "#e6eefc" }}
+            onPress={() => {
+              try {
+                Linking.openURL(city.googleMaps);
+              } catch (e) {
+                console.warn("Unable to open map URL", e);
+              }
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={`Open ${name} in Google Maps`}
+          >
+            <Ionicons name="map-outline" size={18} color="#1a73e8" style={styles.mapBtnIcon} />
+            <Text style={styles.mapBtnText}>Auf Google Maps öffnen</Text>
+          </Pressable>
+        ) : null}
+
         {city?.category?.length > 0 && (
           <View style={styles.tags}>
             {city.category.map((cat) => (
@@ -267,4 +288,25 @@ const styles = StyleSheet.create({
   errorText: { fontSize: 12, color: "#b00", marginTop: 4 },
 
   description: { fontSize: 15, color: "#374151", lineHeight: 24 },
+  mapBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 12,
+    marginBottom: 16,
+    backgroundColor: "#fff",
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 12,
+    alignSelf: "stretch",
+    borderWidth: 1,
+    borderColor: "#e6eefc",
+    elevation: 2,
+    shadowColor: "#1a73e8",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+  },
+  mapBtnIcon: { marginRight: 8 },
+  mapBtnText: { color: "#1a73e8", fontWeight: "700", marginLeft: 0, fontSize: 14 },
+  mapBtnPressed: { opacity: 0.85 },
 });
