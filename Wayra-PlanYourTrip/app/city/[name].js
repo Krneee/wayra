@@ -7,6 +7,8 @@ import {
   StyleSheet,
   ActivityIndicator,
   TouchableOpacity,
+  Pressable,
+  Linking,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/Header";
@@ -65,6 +67,7 @@ export default function CityDetail() {
   useEffect(() => {
     if (!name) return;
 
+    // Fetching weather and timezone data from Open-Meteo API
     async function fetchWeatherData() {
       setWeatherLoading(true);
       setWeatherError(null);
@@ -115,7 +118,7 @@ export default function CityDetail() {
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 60000);
+    const interval = setInterval(updateTime, 60000); // Update every minute
     return () => clearInterval(interval);
   }, [timezone]);
 
@@ -134,6 +137,8 @@ export default function CityDetail() {
         title={name}
         leftButton={{ icon: "arrow-back", onPress: () => router.push(`/home/${encodeURIComponent(country)}`) }}
       />
+
+      {/* Photo, description, map link, tags, weather & time info */}
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {city?.photo ? (
         <View>
@@ -160,6 +165,27 @@ export default function CityDetail() {
         <Text style={styles.cityName}>{name}</Text>
         <Text style={styles.countryLabel}>{country}</Text>
 
+      // Map link
+        {city?.googleMaps ? (
+          <Pressable
+            style={({ pressed }) => [styles.mapBtn, pressed && styles.mapBtnPressed]}
+            android_ripple={{ color: "#e6eefc" }}
+            onPress={() => {
+              try {
+                Linking.openURL(city.googleMaps);
+              } catch (e) {
+                console.warn("Unable to open map URL", e);
+              }
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={`Open ${name} in Google Maps`}
+          >
+            <Ionicons name="map-outline" size={18} color="#1a73e8" style={styles.mapBtnIcon} />
+            <Text style={styles.mapBtnText}>Auf Google Maps öffnen</Text>
+          </Pressable>
+        ) : null}
+
+      // Category tags
         {city?.category?.length > 0 && (
           <View style={styles.tags}>
             {city.category.map((cat) => (
@@ -216,7 +242,8 @@ export default function CityDetail() {
             )}
           </View>
         </View>
-
+        
+        // Description
         {city?.description ? (
           <Text style={styles.description}>{city.description}</Text>
         ) : null}
@@ -291,4 +318,25 @@ const styles = StyleSheet.create({
   errorText: { fontSize: 12, color: "#b00", marginTop: 4 },
 
   description: { fontSize: 15, color: "#374151", lineHeight: 24 },
+  mapBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 12,
+    marginBottom: 16,
+    backgroundColor: "#fff",
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 12,
+    alignSelf: "stretch",
+    borderWidth: 1,
+    borderColor: "#e6eefc",
+    elevation: 2,
+    shadowColor: "#1a73e8",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+  },
+  mapBtnIcon: { marginRight: 8 },
+  mapBtnText: { color: "#1a73e8", fontWeight: "700", marginLeft: 0, fontSize: 14 },
+  mapBtnPressed: { opacity: 0.85 },
 });

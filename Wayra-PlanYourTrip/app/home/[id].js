@@ -22,11 +22,13 @@ export default function CountryDetail() {
   const [country, setCountry] = useState(null);
   const [loading, setLoading] = useState(true);
 
+
   useEffect(() => {
     if (!id) return;
     const q = encodeURIComponent(id);
     setLoading(true);
     fetch(
+      // Fetching the country data by name so we can get all the details, including cca2 for better city matching
       `https://restcountries.com/v3.1/name/${q}?fullText=true&fields=name,capital,flags,currencies,languages,region,population,cca2,cca3`,
     )
       .then((res) => res.json())
@@ -122,6 +124,7 @@ export default function CountryDetail() {
 
         {/* Cities section */}
         <CitiesSection countryName={country.name.common} cca2={country.cca2} router={router} />
+
       </ScrollView>
     </View>
   );
@@ -234,6 +237,8 @@ const styles = StyleSheet.create({
   },
   noCitiesText: { fontSize: 14, color: "#9ca3af", textAlign: "center" },
 });
+
+
 
 // Component for the cities section in the country detail screen
 function CitiesSection({ countryName, cca2, router }) {
