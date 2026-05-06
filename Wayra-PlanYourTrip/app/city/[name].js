@@ -165,7 +165,7 @@ export default function CityDetail() {
         <Text style={styles.cityName}>{name}</Text>
         <Text style={styles.countryLabel}>{country}</Text>
 
-      // Map link
+      {/* Map link */}
         {city?.googleMaps ? (
           <Pressable
             style={({ pressed }) => [styles.mapBtn, pressed && styles.mapBtnPressed]}
@@ -185,7 +185,7 @@ export default function CityDetail() {
           </Pressable>
         ) : null}
 
-      // Category tags
+      {/* Category tags */}
         {city?.category?.length > 0 && (
           <View style={styles.tags}>
             {city.category.map((cat) => (
@@ -243,7 +243,7 @@ export default function CityDetail() {
           </View>
         </View>
         
-        // Description
+        {/* Description */}
         {city?.description ? (
           <Text style={styles.description}>{city.description}</Text>
         ) : null}
