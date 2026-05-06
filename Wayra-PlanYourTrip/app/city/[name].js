@@ -14,6 +14,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/Header";
 import { Ionicons } from "@expo/vector-icons";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
+import { useVisited } from "../../Context/VisitedContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 const WMO_CODES = {
@@ -47,6 +48,7 @@ export default function CityDetail() {
   const { name, country, from } = useLocalSearchParams();
   const router = useRouter();
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
+  const { toggleVisitedCity, isVisitedCity } = useVisited();
 
   const [city, setCity] = useState(null);
   const [weather, setWeather] = useState(null);
@@ -156,6 +158,17 @@ export default function CityDetail() {
               name={isCityWishlisted(name, country) ? "heart" : "heart-outline"}
               size={22}
               color={isCityWishlisted(name, country) ? "#e53935" : "#fff"}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.photoHeartBtn, { right: 56 }]}
+            onPress={() => toggleVisitedCity(name, country)}
+            activeOpacity={0.8}
+          >
+            <Ionicons
+              name={isVisitedCity(name, country) ? "checkmark-circle" : "checkmark-circle-outline"}
+              size={22}
+              color={isVisitedCity(name, country) ? "#22c55e" : "#fff"}
             />
           </TouchableOpacity>
         </View>

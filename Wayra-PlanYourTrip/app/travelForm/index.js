@@ -14,6 +14,10 @@ import { TextInput, Button } from "react-native-paper";
 import { useEffect, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { useTrips } from "../../Context/TripsContext";
+import { useWishlist } from "../../Context/WishlistContext";
+import { useCityWishlist } from "../../Context/CityWishlistContext";
+import { useVisited } from "../../Context/VisitedContext";
+import { Modal, FlatList } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 
 export default function TravelForm() {
@@ -23,6 +27,14 @@ export default function TravelForm() {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [description, setDescription] = useState("");
+  const [favModalVisible, setFavModalVisible] = useState(false);
+  const [favTab, setFavTab] = useState("countries");
+  const { wishlist, toggleWishlist } = useWishlist();
+  const { cityWishlist, toggleCityWishlist } = useCityWishlist();
+  const { addVisitedCountry, addVisitedCity, removeVisitedCountry, removeVisitedCity } = useVisited();
+  const [postSaveModalVisible, setPostSaveModalVisible] = useState(false);
+  const [postMarkVisited, setPostMarkVisited] = useState(false);
+  const [savedWhere, setSavedWhere] = useState("");
   const [pickerVisible, setPickerVisible] = useState(false);
   const [pickerTarget, setPickerTarget] = useState(null); // "from" | "to"
   const [tempDate, setTempDate] = useState(new Date());
@@ -77,18 +89,74 @@ export default function TravelForm() {
       return;
     }
     if (id) {
+      // Editing an existing trip: just update and navigate back
       updateTrip(id, { where, fromDate, toDate, description });
       router.push("/travel");
-    } else {
-      addTrip({
-        id: Date.now().toString(),
-        where,
-        fromDate,
-        toDate,
-        description,
-      });
-      router.push("/travel");
+      return;
     }
+
+    // Creating a new trip: add then show post-save modal
+    addTrip({
+      id: Date.now().toString(),
+      where,
+      fromDate,
+      toDate,
+      description,
+    });
+    setSavedWhere(where);
+    setPostSaveModalVisible(true);
+  }
+
+  function finishAndNavigate() {
+    setPostSaveModalVisible(false);
+    setPostMarkVisited(false);
+    router.push("/travel");
+    // reset form
+    setWhere("");
+    setFromDate("");
+    setToDate("");
+    setDescription("");
+  }
+
+  function handleRemoveFromFavourites() {
+    if (!savedWhere) return;
+    // detect city vs country
+    if (savedWhere.includes(", ")) {
+      const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+      // remove city from cityWishlist if present
+      const exists = cityWishlist.some((c) => c.name === cityName && c.country === countryName);
+      if (exists) toggleCityWishlist({ name: cityName, country: countryName });
+    } else {
+      const exists = wishlist.some((c) => c.name && c.name.common === savedWhere);
+      if (exists) toggleWishlist({ name: { common: savedWhere } });
+    }
+    finishAndNavigate();
+  }
+
+  function handleRemoveAndMarkVisited() {
+    if (!savedWhere) return;
+    if (savedWhere.includes(", ")) {
+      const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+      const exists = cityWishlist.some((c) => c.name === cityName && c.country === countryName);
+      if (exists) toggleCityWishlist({ name: cityName, country: countryName });
+      addVisitedCity(cityName, countryName);
+    } else {
+      const exists = wishlist.some((c) => c.name && c.name.common === savedWhere);
+      if (exists) toggleWishlist({ name: { common: savedWhere } });
+      addVisitedCountry(savedWhere);
+    }
+    finishAndNavigate();
+  }
+
+  function handleMarkVisitedKeep() {
+    if (!savedWhere) return finishAndNavigate();
+    if (savedWhere.includes(", ")) {
+      const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+      addVisitedCity(cityName, countryName);
+    } else {
+      addVisitedCountry(savedWhere);
+    }
+    finishAndNavigate();
   }
 
   useEffect(() => {
@@ -140,15 +208,16 @@ export default function TravelForm() {
           <View style={styles.ticketBody}>
             <View style={styles.ticketRow}>
               <Text style={styles.ticketLabel}>Where</Text>
-              <TextInput
-                mode="flat"
-                value={where}
-                onChangeText={setWhere}
-                placeholder="e.g. Munich"
-                placeholderTextColor="#c5bdb6"
-                style={[styles.input, styles.inputTicket]}
-                underlineColor="transparent"
-              />
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => setFavModalVisible(true)}
+              >
+                <View style={[styles.input, styles.inputTicket, styles.whereField]}>
+                  <Text style={where ? styles.whereText : styles.wherePlaceholder}>
+                    {where || "Choose from favourites..."}
+                  </Text>
+                </View>
+              </TouchableOpacity>
             </View>
 
             <View style={styles.ticketRow}>
@@ -260,6 +329,132 @@ export default function TravelForm() {
           </View>
         </View>
       </ScrollView>
+      {/* Post-save modal: ask to remove from favourites or mark as visited */}
+      <Modal
+        visible={postSaveModalVisible}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setPostSaveModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalCard, { padding: 16 }]}>
+            <Text style={{ fontWeight: "700", fontSize: 16, marginBottom: 8 }}>
+              Weiteres Verhalten nach dem Erstellen
+            </Text>
+            <Text style={{ color: "#555", marginBottom: 12 }}>
+              Möchtest du {savedWhere} aus deinen Favoriten entfernen oder als besucht markieren?
+            </Text>
+
+            <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 12 }}>
+              <TouchableOpacity
+                onPress={() => {
+                  const newVal = !postMarkVisited;
+                  setPostMarkVisited(newVal);
+                  // apply immediately so the UI (checkmark in city detail) updates
+                  if (!savedWhere) return;
+                  if (savedWhere.includes(", ")) {
+                    const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+                    if (newVal) addVisitedCity(cityName, countryName);
+                    else removeVisitedCity(cityName, countryName);
+                  } else {
+                    if (newVal) addVisitedCountry(savedWhere);
+                    else removeVisitedCountry(savedWhere);
+                  }
+                }}
+                style={{ marginRight: 10 }}
+              >
+                <View
+                  style={{
+                    width: 20,
+                    height: 20,
+                    borderRadius: 4,
+                    borderWidth: 1,
+                    borderColor: "#ccc",
+                    backgroundColor: postMarkVisited ? "#023047" : "#fff",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                />
+              </TouchableOpacity>
+              <Text>Als besucht markieren (behalten)</Text>
+            </View>
+
+            <View style={styles.modalButtonsRow}>
+              <TouchableOpacity
+                onPress={handleRemoveFromFavourites}
+                style={[styles.modalButton, styles.destructiveButton]}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.modalButtonText}>Aus Favoriten entfernen</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={handleRemoveAndMarkVisited}
+                style={[styles.modalButton, styles.warningButton]}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.modalButtonText}>Als besucht markieren & entfernen</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => {
+                  if (postMarkVisited) handleMarkVisitedKeep();
+                  else finishAndNavigate();
+                }}
+                style={[styles.modalButton, styles.primaryButton]}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.modalButtonText}>Fertig</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      
+      {/* Favorites modal */}
+      <Modal
+        visible={favModalVisible}
+        animationType="slide"
+        transparent={true}
+        onRequestClose={() => setFavModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalHeader}>
+              <TouchableOpacity onPress={() => setFavTab("countries")}> 
+                <Text style={[styles.modalTab, favTab === "countries" && styles.modalTabActive]}>Countries</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setFavTab("cities")}> 
+                <Text style={[styles.modalTab, favTab === "cities" && styles.modalTabActive]}>Cities</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => setFavModalVisible(false)}>
+                <Text style={styles.modalClose}>Close</Text>
+              </TouchableOpacity>
+            </View>
+
+            <FlatList
+              data={favTab === "countries" ? wishlist : cityWishlist}
+              keyExtractor={(item, idx) => (favTab === "countries" ? item.name.common : `${item.name}-${item.country}`)}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.favRow}
+                  activeOpacity={0.8}
+                  onPress={() => {
+                    const val = favTab === "countries" ? item.name.common : `${item.name}, ${item.country}`;
+                    setWhere(val);
+                    setFavModalVisible(false);
+                  }}
+                >
+                  <Text style={styles.favText} numberOfLines={1}>
+                    {favTab === "countries" ? item.name.common : `${item.name}, ${item.country}`}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -404,4 +599,57 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     alignItems: "center",
   },
+  whereField: {
+    justifyContent: "center",
+    height: 44,
+  },
+  whereText: { fontSize: 15, color: "#1a1a2e", paddingHorizontal: 6 },
+  wherePlaceholder: { fontSize: 15, color: "#aaa", paddingHorizontal: 6 },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.4)",
+    justifyContent: "flex-end",
+  },
+  modalCard: {
+    height: "50%",
+    backgroundColor: "#fff",
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    padding: 12,
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  modalTab: { fontSize: 16, color: "#6b7280", fontWeight: "700" },
+  modalTabActive: { color: "#023047" },
+  modalClose: { color: "#ef4444", fontWeight: "700" },
+  favRow: {
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "#f0edea",
+  },
+  favText: { fontSize: 15, color: "#111" },
+  modalPostCard: {
+    padding: 12,
+  },
+  modalButtonsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 8,
+  },
+  modalButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    marginHorizontal: 6,
+  },
+  destructiveButton: { backgroundColor: "#ef4444" },
+  warningButton: { backgroundColor: "#f59e0b" },
+  primaryButton: { backgroundColor: "#023047" },
+  modalButtonText: { color: "#fff", fontWeight: "700", fontSize: 13 },
 });

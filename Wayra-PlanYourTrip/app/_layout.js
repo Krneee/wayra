@@ -2,6 +2,7 @@ import { Tabs } from "expo-router";
 import { useTheme } from "../Context/ThemeContext";
 import { WishlistProvider } from "../Context/WishlistContext";
 import { CityWishlistProvider } from "../Context/CityWishlistContext";
+import { VisitedProvider } from "../Context/VisitedContext";
 import { Ionicons } from "@expo/vector-icons";
 import { TripsProvider } from "../Context/TripsContext";
 
@@ -10,6 +11,7 @@ export default function TabsLayout() {
   return (
     <WishlistProvider>
       <CityWishlistProvider>
+      <VisitedProvider>
       <TripsProvider>
         <Tabs
           screenOptions={{
@@ -69,6 +71,7 @@ export default function TabsLayout() {
           <Tabs.Screen name="city/[name]" options={{ href: null }} />
         </Tabs>
       </TripsProvider>
+      </VisitedProvider>
       </CityWishlistProvider>
     </WishlistProvider>
   );
