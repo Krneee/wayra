@@ -6,14 +6,17 @@ import {
   ActivityIndicator,
   TextInput,
   Pressable,
+  ImageBackground,
+  Dimensions,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import TitleHeader from "./Titel";
-import Flag from "./Flag"; // PNG-first flag renderer; falls back to SVG when PNG fails
 import { Link } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useWishlist } from "../Context/WishlistContext";
 import { TouchableOpacity } from "react-native";
+
+const CARD_WIDTH = (Dimensions.get("window").width - 48) / 2;
 
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
@@ -40,14 +43,13 @@ export default function CountryCard() {
     );
   }
 
-  // filter and sort: exact matches first, then partial matches
-  // also matches ISO codes: "US" → United States, "USA" → United States
   const q = search.trim().toLowerCase();
   const filtered = data
-    .filter((country) =>
-      country.name.common.toLowerCase().includes(q) ||
-      country.cca2?.toLowerCase() === q ||
-      country.cca3?.toLowerCase() === q
+    .filter(
+      (country) =>
+        country.name.common.toLowerCase().includes(q) ||
+        country.cca2?.toLowerCase() === q ||
+        country.cca3?.toLowerCase() === q,
     )
     .sort((a, b) => {
       const aExact = a.name.common.toLowerCase() === q ? 0 : 1;
@@ -84,32 +86,44 @@ export default function CountryCard() {
         renderItem={({ item }) => (
           <Link href={`/home/${item.name.common}`} asChild>
             <Pressable>
-              <View style={styles.card}>
-                {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
-                <Flag
-                  pngUrl={item.flags?.png}
-                  svgUrl={item.flags?.svg}
-                  style={styles.flag}
-                />
+              <ImageBackground
+                source={{ uri: item.flags?.png }}
+                style={[styles.card, { width: CARD_WIDTH }]}
+                imageStyle={styles.cardImage}
+                resizeMode="cover"
+              >
                 <TouchableOpacity
                   style={styles.heartBtn}
                   onPress={() => toggleWishlist(item)}
+                  activeOpacity={0.8}
                 >
                   <Ionicons
-                    name={
-                      isWishlisted(item.name.common) ? "heart" : "heart-outline"
-                    }
-                    size={20}
-                    color={isWishlisted(item.name.common) ? "#e53935" : "#ccc"}
+                    name={isWishlisted(item.name.common) ? "heart" : "heart-outline"}
+                    size={18}
+                    color={isWishlisted(item.name.common) ? "#e53935" : "#fff"}
                   />
                 </TouchableOpacity>
-                <View style={styles.cardBody}>
-                  <Text style={styles.name}>{item.name.common}</Text>
+
+                <View style={styles.bottom}>
                   {item.region ? (
-                    <Text style={styles.region}>{item.region}</Text>
+                    <View style={styles.regionPill}>
+                      <Text style={styles.regionText} numberOfLines={1}>
+                        {item.region}
+                      </Text>
+                    </View>
                   ) : null}
+                  <View style={styles.overlay}>
+                    <Text style={styles.name} numberOfLines={1}>
+                      {item.name.common}
+                    </Text>
+                    {item.capital?.[0] ? (
+                      <Text style={styles.capital} numberOfLines={1}>
+                        {item.capital[0]}
+                      </Text>
+                    ) : null}
+                  </View>
                 </View>
-              </View>
+              </ImageBackground>
             </Pressable>
           </Link>
         )}
@@ -140,15 +154,6 @@ const styles = StyleSheet.create({
     marginRight: 8,
     color: "#aaa",
   },
-  heartBtn: {
-    position: "absolute",
-    top: 8,
-    right: 8,
-    backgroundColor: "rgba(255,255,255,0.85)",
-    borderRadius: 20,
-    padding: 4,
-    zIndex: 10,
-  },
   searchInput: {
     flex: 1,
     fontSize: 15,
@@ -162,39 +167,62 @@ const styles = StyleSheet.create({
   },
   row: {
     justifyContent: "space-between",
-    marginBottom: 16,
-    gap: 16,
+    marginBottom: 12,
   },
   card: {
-    width: "100%",
-    borderRadius: 14,
+    height: 170,
+    borderRadius: 16,
     overflow: "hidden",
-    backgroundColor: "#ffffff",
-    elevation: 3,
+    justifyContent: "flex-end",
+    elevation: 4,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.14,
     shadowRadius: 8,
   },
-  flag: {
-    width: "100%",
-    aspectRatio: 3 / 2,
+  cardImage: {
+    borderRadius: 16,
   },
-  cardBody: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+  heartBtn: {
+    position: "absolute",
+    top: 10,
+    right: 10,
+    backgroundColor: "rgba(0,0,0,0.35)",
+    borderRadius: 20,
+    padding: 6,
+    zIndex: 10,
+  },
+  bottom: {},
+  regionPill: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255,255,255,0.88)",
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginLeft: 8,
+    marginBottom: 5,
+  },
+  regionText: {
+    fontSize: 9,
+    fontWeight: "700",
+    color: "#444",
+    letterSpacing: 0.2,
+  },
+  overlay: {
+    backgroundColor: "rgba(0,0,0,0.42)",
+    paddingHorizontal: 10,
+    paddingVertical: 8,
   },
   name: {
     fontSize: 13,
     fontWeight: "700",
-    color: "#1a1a2e",
-    letterSpacing: 0.2,
+    color: "#fff",
+    letterSpacing: 0.1,
   },
-  region: {
+  capital: {
     fontSize: 11,
-    color: "#888",
+    color: "rgba(255,255,255,0.78)",
     marginTop: 2,
-    fontWeight: "400",
   },
   loadingContainer: {
     flex: 1,

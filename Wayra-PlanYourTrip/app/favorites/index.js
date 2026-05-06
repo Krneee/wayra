@@ -12,7 +12,6 @@ import { useState } from "react";
 import { Link } from "expo-router";
 import { Pressable } from "react-native";
 import Header from "../../components/Header";
-import Flag from "../../components/Flag";
 import { useWishlist } from "../../Context/WishlistContext";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { Ionicons } from "@expo/vector-icons";
@@ -72,24 +71,41 @@ export default function Favorites() {
             showsVerticalScrollIndicator={false}
             renderItem={({ item }) => (
               <Link href={`/home/${item.name.common}`} asChild>
-                <Pressable style={[styles.countryCard, { width: CARD_WIDTH }]}>
-                  <Flag
-                    pngUrl={item.flags?.png}
-                    svgUrl={item.flags?.svg}
-                    style={styles.flag}
-                  />
-                  <TouchableOpacity
-                    style={styles.heartBtn}
-                    onPress={() => toggleWishlist(item)}
+                <Pressable>
+                  <ImageBackground
+                    source={{ uri: item.flags?.png }}
+                    style={[styles.countryCard, { width: CARD_WIDTH }]}
+                    imageStyle={styles.countryCardImage}
+                    resizeMode="cover"
                   >
-                    <Ionicons name="heart" size={20} color="#e53935" />
-                  </TouchableOpacity>
-                  <View style={styles.cardBody}>
-                    <Text style={styles.countryName}>{item.name.common}</Text>
-                    {item.region ? (
-                      <Text style={styles.region}>{item.region}</Text>
-                    ) : null}
-                  </View>
+                    <TouchableOpacity
+                      style={styles.heartBtn}
+                      onPress={() => toggleWishlist(item)}
+                      activeOpacity={0.8}
+                    >
+                      <Ionicons name="heart" size={16} color="#e53935" />
+                    </TouchableOpacity>
+
+                    <View style={styles.cityBottom}>
+                      {item.region ? (
+                        <View style={styles.categoryPill}>
+                          <Text style={styles.categoryText} numberOfLines={1}>
+                            {item.region}
+                          </Text>
+                        </View>
+                      ) : null}
+                      <View style={styles.cityOverlay}>
+                        <Text style={styles.cityName} numberOfLines={1}>
+                          {item.name.common}
+                        </Text>
+                        {item.capital?.[0] ? (
+                          <Text style={styles.cityCountry} numberOfLines={1}>
+                            {item.capital[0]}
+                          </Text>
+                        ) : null}
+                      </View>
+                    </View>
+                  </ImageBackground>
                 </Pressable>
               </Link>
             )}
@@ -221,33 +237,18 @@ const styles = StyleSheet.create({
 
   // Country cards
   countryCard: {
-    borderRadius: 14,
+    height: 190,
+    borderRadius: 16,
     overflow: "hidden",
-    backgroundColor: "#fff",
-    elevation: 3,
+    justifyContent: "flex-end",
+    elevation: 4,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.14,
     shadowRadius: 8,
   },
-  flag: {
-    width: "100%",
-    height: 110,
-  },
-  cardBody: {
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-  },
-  countryName: {
-    fontSize: 13,
-    fontWeight: "700",
-    color: "#1a1a2e",
-    letterSpacing: 0.2,
-  },
-  region: {
-    fontSize: 11,
-    color: "#888",
-    marginTop: 2,
+  countryCardImage: {
+    borderRadius: 16,
   },
 
   // City cards
