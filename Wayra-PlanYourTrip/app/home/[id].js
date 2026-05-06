@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
+import { useVisited } from "../../Context/VisitedContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 export default function CountryDetail() {
@@ -21,6 +22,7 @@ export default function CountryDetail() {
   const router = useRouter();
   const [country, setCountry] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { toggleVisitedCountry, isVisitedCountry } = useVisited();
 
 
   useEffect(() => {
@@ -76,6 +78,17 @@ export default function CountryDetail() {
             svgUrl={country.flags?.svg}
             style={styles.flag}
           />
+          <TouchableOpacity
+            style={styles.flagCheckBtn}
+            onPress={() => toggleVisitedCountry(country.name.common)}
+            activeOpacity={0.8}
+          >
+            <Ionicons
+              name={isVisitedCountry(country.name.common) ? "checkmark-circle" : "checkmark-circle-outline"}
+              size={26}
+              color={isVisitedCountry(country.name.common) ? "#22c55e" : "#fff"}
+            />
+          </TouchableOpacity>
         </View>
 
         <View style={styles.info}>
@@ -147,6 +160,15 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
   },
   flag: { width: "100%", height: 220, borderRadius: 14 },
+
+  flagCheckBtn: {
+    position: "absolute",
+    top: 12,
+    right: 12,
+    backgroundColor: "rgba(0,0,0,0.35)",
+    borderRadius: 20,
+    padding: 6,
+  },
 
   info: { paddingHorizontal: 16, paddingTop: 12 },
   title: { fontSize: 24, fontWeight: "800", color: "#0f1724" },
@@ -223,6 +245,7 @@ const styles = StyleSheet.create({
   cityName: { fontSize: 15, fontWeight: "700", color: "#0f1724" },
   cityCategory: { fontSize: 12, color: "#6b7280", marginTop: 3 },
   cityHeartBtn: { alignSelf: "center", paddingHorizontal: 12 },
+  cityVisitedBtn: { alignSelf: "center", paddingHorizontal: 8, marginRight: 6 },
 
   noCitiesBox: {
     backgroundColor: "#fff",
@@ -243,6 +266,7 @@ const styles = StyleSheet.create({
 // Component for the cities section in the country detail screen
 function CitiesSection({ countryName, cca2, router }) {
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
+  const { toggleVisitedCity, isVisitedCity } = useVisited();
   const countryEntry = citiesData.data.find(
     (c) => (cca2 && c.iso2 === cca2) || c.country === countryName
   );
@@ -289,20 +313,37 @@ function CitiesSection({ countryName, cca2, router }) {
                 </Text>
               )}
             </View>
-            <TouchableOpacity
-              style={styles.cityHeartBtn}
-              onPress={(e) => {
-                e.stopPropagation();
-                toggleCityWishlist({ ...city, country: countryName });
-              }}
-              activeOpacity={0.7}
-            >
-              <Ionicons
-                name={wishlisted ? "heart" : "heart-outline"}
-                size={20}
-                color={wishlisted ? "#e53935" : "#9ca3af"}
-              />
-            </TouchableOpacity>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <TouchableOpacity
+                style={styles.cityVisitedBtn}
+                onPress={(e) => {
+                  e.stopPropagation();
+                  toggleVisitedCity(city.name, countryName);
+                }}
+                activeOpacity={0.7}
+              >
+                <Ionicons
+                  name={isVisitedCity(city.name, countryName) ? "checkmark-circle" : "checkmark-circle-outline"}
+                  size={20}
+                  color={isVisitedCity(city.name, countryName) ? "#22c55e" : "#9ca3af"}
+                />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.cityHeartBtn}
+                onPress={(e) => {
+                  e.stopPropagation();
+                  toggleCityWishlist({ ...city, country: countryName });
+                }}
+                activeOpacity={0.7}
+              >
+                <Ionicons
+                  name={wishlisted ? "heart" : "heart-outline"}
+                  size={20}
+                  color={wishlisted ? "#e53935" : "#9ca3af"}
+                />
+              </TouchableOpacity>
+            </View>
           </Pressable>
         );
       })}
