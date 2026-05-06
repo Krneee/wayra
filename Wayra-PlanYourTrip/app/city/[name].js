@@ -64,6 +64,7 @@ export default function CityDetail() {
   useEffect(() => {
     if (!name) return;
 
+    // Fetching weather and timezone data from Open-Meteo API
     async function fetchWeatherData() {
       setWeatherLoading(true);
       setWeatherError(null);
@@ -114,7 +115,7 @@ export default function CityDetail() {
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 60000);
+    const interval = setInterval(updateTime, 60000); // Update every minute
     return () => clearInterval(interval);
   }, [timezone]);
 
@@ -133,6 +134,8 @@ export default function CityDetail() {
         title={name}
         leftButton={{ icon: "arrow-back", onPress: () => router.push(`/home/${encodeURIComponent(country)}`) }}
       />
+
+      {/* Photo, description, map link, tags, weather & time info */}
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {city?.photo ? (
         <Image
@@ -146,6 +149,7 @@ export default function CityDetail() {
         <Text style={styles.cityName}>{name}</Text>
         <Text style={styles.countryLabel}>{country}</Text>
 
+      // Map link
         {city?.googleMaps ? (
           <Pressable
             style={({ pressed }) => [styles.mapBtn, pressed && styles.mapBtnPressed]}
@@ -165,6 +169,7 @@ export default function CityDetail() {
           </Pressable>
         ) : null}
 
+      // Category tags
         {city?.category?.length > 0 && (
           <View style={styles.tags}>
             {city.category.map((cat) => (
@@ -221,7 +226,8 @@ export default function CityDetail() {
             )}
           </View>
         </View>
-
+        
+        // Description
         {city?.description ? (
           <Text style={styles.description}>{city.description}</Text>
         ) : null}

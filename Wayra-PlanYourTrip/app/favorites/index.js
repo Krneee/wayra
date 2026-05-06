@@ -41,7 +41,6 @@ export default function Favorites() {
             <Link href={`/home/${item.name.common}`} asChild>
               <Pressable>
                 <View style={styles.card}>
-                  {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
                   <Flag
                     pngUrl={item.flags?.png}
                     svgUrl={item.flags?.svg}
