@@ -64,6 +64,7 @@ export default function TabsLayout() {
           />
           <Tabs.Screen name="index" options={{ href: null }} />
           <Tabs.Screen name="travelForm/index" options={{ href: null }} />
+          <Tabs.Screen name="city/[name]" options={{ href: null }} />
         </Tabs>
       </TripsProvider>
     </WishlistProvider>

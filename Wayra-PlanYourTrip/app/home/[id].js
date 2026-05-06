@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import Flag from "../../components/Flag";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Pressable, TouchableOpacity } from "react-native";
+import { useLocalSearchParams, useRouter, Link } from "expo-router";
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Pressable, TouchableOpacity, Image } from "react-native";
+import citiesData from "../../data/Countrie's_Cities.json";
 
 export default function CountryDetail() {
 	const { id } = useLocalSearchParams();
@@ -85,6 +86,9 @@ export default function CountryDetail() {
 					</View>
 				</View>
 			</View>
+
+			{/* Cities section */}
+			<CitiesSection countryName={country.name.common} router={router} />
 		</ScrollView>
 	);
 }
@@ -137,4 +141,60 @@ const styles = StyleSheet.create({
 	notFound: { padding: 16, fontSize: 16, color: '#b00' },
 	backButton: { padding: 10, backgroundColor: '#ddd', borderRadius: 5, margin: 10 },
 	backText: { fontSize: 16, color: '#000' },
+
+	// Cities section
+	citiesSection: { paddingHorizontal: 16, marginTop: 20 },
+	citiesSectionTitle: { fontSize: 18, fontWeight: '700', color: '#0f1724', marginBottom: 12 },
+	cityCard: {
+		flexDirection: 'row',
+		backgroundColor: '#fff',
+		borderRadius: 14,
+		marginBottom: 10,
+		overflow: 'hidden',
+		elevation: 2,
+		shadowColor: '#000',
+		shadowOffset: { width: 0, height: 1 },
+		shadowOpacity: 0.07,
+		shadowRadius: 6,
+	},
+	cityThumb: { width: 90, height: 90 },
+	cityInfo: { flex: 1, padding: 10, justifyContent: 'center' },
+	cityName: { fontSize: 15, fontWeight: '700', color: '#0f1724' },
+	cityCategory: { fontSize: 12, color: '#6b7280', marginTop: 3 },
+	cityArrow: { alignSelf: 'center', paddingRight: 10 },
 });
+
+function CitiesSection({ countryName, router }) {
+	const countryEntry = citiesData.data.find((c) => c.country === countryName);
+	const cities = countryEntry?.cities ?? [];
+
+	if (!cities.length) return null;
+
+	return (
+		<View style={styles.citiesSection}>
+			<Text style={styles.citiesSectionTitle}>Cities to Explore</Text>
+			{cities.map((city) => (
+				<Pressable
+					key={city.name}
+					style={styles.cityCard}
+					onPress={() =>
+						router.push(`/city/${encodeURIComponent(city.name)}?country=${encodeURIComponent(countryName)}`)
+					}
+				>
+					{city.photo ? (
+						<Image source={{ uri: city.photo }} style={styles.cityThumb} resizeMode="cover" />
+					) : null}
+					<View style={styles.cityInfo}>
+						<Text style={styles.cityName}>{city.name}</Text>
+						{city.category?.length > 0 && (
+							<Text style={styles.cityCategory}>{city.category.join(' · ')}</Text>
+						)}
+					</View>
+					<View style={styles.cityArrow}>
+						<Text style={{ fontSize: 18, color: '#9ca3af' }}>›</Text>
+					</View>
+				</Pressable>
+			))}
+		</View>
+	);
+}
