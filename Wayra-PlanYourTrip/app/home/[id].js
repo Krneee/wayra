@@ -233,6 +233,8 @@ const styles = StyleSheet.create({
   noCitiesText: { fontSize: 14, color: "#9ca3af", textAlign: "center" },
 });
 
+
+
 // Component for the cities section in the country detail screen
 function CitiesSection({ countryName, cca2, router }) {
   const countryEntry = citiesData.data.find(
