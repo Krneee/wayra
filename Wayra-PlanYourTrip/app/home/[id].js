@@ -17,7 +17,7 @@ import { useCityWishlist } from "../../Context/CityWishlistContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 export default function CountryDetail() {
-  const { id } = useLocalSearchParams();
+  const { id, from } = useLocalSearchParams();
   const router = useRouter();
   const [country, setCountry] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -64,7 +64,7 @@ export default function CountryDetail() {
     <View style={styles.container}>
       <Header
         title="Detail"
-        leftButton={{ icon: "arrow-back", onPress: () => router.push("/home") }}
+        leftButton={{ icon: "arrow-back", onPress: () => from === "favorites" ? router.push("/favorites") : router.back() }}
       />
       <ScrollView
         style={styles.container}

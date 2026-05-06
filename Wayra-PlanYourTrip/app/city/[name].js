@@ -44,7 +44,7 @@ const WMO_CODES = {
 };
 
 export default function CityDetail() {
-  const { name, country } = useLocalSearchParams();
+  const { name, country, from } = useLocalSearchParams();
   const router = useRouter();
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
 
@@ -135,7 +135,7 @@ export default function CityDetail() {
     
       <Header
         title={name}
-        leftButton={{ icon: "arrow-back", onPress: () => router.push(`/home/${encodeURIComponent(country)}`) }}
+        leftButton={{ icon: "arrow-back", onPress: () => from === "favorites" ? router.push("/favorites") : router.back() }}
       />
 
       {/* Photo, description, map link, tags, weather & time info */}

@@ -70,7 +70,7 @@ export default function Favorites() {
             contentContainerStyle={styles.list}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }) => (
-              <Link href={`/home/${item.name.common}`} asChild>
+              <Link href={`/home/${item.name.common}?from=favorites`} asChild>
                 <Pressable>
                   <ImageBackground
                     source={{ uri: item.flags?.png }}
@@ -125,39 +125,47 @@ export default function Favorites() {
           contentContainerStyle={styles.list}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
-            <View style={[styles.cityCard, { width: CARD_WIDTH }]}>
-              <ImageBackground
-                source={{ uri: item.photo }}
-                style={styles.cityPhoto}
-                imageStyle={styles.cityPhotoImage}
-              >
-                <TouchableOpacity
-                  style={styles.heartBtn}
-                  onPress={() => toggleCityWishlist(item)}
-                  activeOpacity={0.8}
+            <Link
+              href={`/city/${encodeURIComponent(item.name)}?country=${encodeURIComponent(item.country)}&from=favorites`}
+              asChild
+            >
+              <Pressable style={styles.cityCard}>
+                <ImageBackground
+                  source={{ uri: item.photo }}
+                  style={[styles.cityPhoto, { width: CARD_WIDTH }]}
+                  imageStyle={styles.cityPhotoImage}
                 >
-                  <Ionicons name="heart" size={16} color="#e53935" />
-                </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.heartBtn}
+                    onPress={(e) => {
+                      e.stopPropagation();
+                      toggleCityWishlist(item);
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Ionicons name="heart" size={16} color="#e53935" />
+                  </TouchableOpacity>
 
-                <View style={styles.cityBottom}>
-                  {item.category?.[0] ? (
-                    <View style={styles.categoryPill}>
-                      <Text style={styles.categoryText} numberOfLines={1}>
-                        {item.category[0]}
+                  <View style={styles.cityBottom}>
+                    {item.category?.[0] ? (
+                      <View style={styles.categoryPill}>
+                        <Text style={styles.categoryText} numberOfLines={1}>
+                          {item.category[0]}
+                        </Text>
+                      </View>
+                    ) : null}
+                    <View style={styles.cityOverlay}>
+                      <Text style={styles.cityName} numberOfLines={1}>
+                        {item.name}
+                      </Text>
+                      <Text style={styles.cityCountry} numberOfLines={1}>
+                        {item.country}
                       </Text>
                     </View>
-                  ) : null}
-                  <View style={styles.cityOverlay}>
-                    <Text style={styles.cityName} numberOfLines={1}>
-                      {item.name}
-                    </Text>
-                    <Text style={styles.cityCountry} numberOfLines={1}>
-                      {item.country}
-                    </Text>
                   </View>
-                </View>
-              </ImageBackground>
-            </View>
+                </ImageBackground>
+              </Pressable>
+            </Link>
           )}
         />
       )}
