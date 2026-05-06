@@ -12,6 +12,8 @@ import {
   TouchableOpacity,
   Image,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useCityWishlist } from "../../Context/CityWishlistContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 export default function CountryDetail() {
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
   cityInfo: { flex: 1, padding: 10, justifyContent: "center" },
   cityName: { fontSize: 15, fontWeight: "700", color: "#0f1724" },
   cityCategory: { fontSize: 12, color: "#6b7280", marginTop: 3 },
-  cityArrow: { alignSelf: "center", paddingRight: 10 },
+  cityHeartBtn: { alignSelf: "center", paddingHorizontal: 12 },
 
   noCitiesBox: {
     backgroundColor: "#fff",
@@ -235,6 +237,7 @@ const styles = StyleSheet.create({
 
 // Component for the cities section in the country detail screen
 function CitiesSection({ countryName, cca2, router }) {
+  const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
   const countryEntry = citiesData.data.find(
     (c) => (cca2 && c.iso2 === cca2) || c.country === countryName
   );
@@ -254,36 +257,50 @@ function CitiesSection({ countryName, cca2, router }) {
   return (
     <View style={styles.citiesSection}>
       <Text style={styles.citiesSectionTitle}>Cities to Explore</Text>
-      {cities.map((city) => (
-        <Pressable
-          key={city.name}
-          style={styles.cityCard}
-          onPress={() =>
-            router.push(
-              `/city/${encodeURIComponent(city.name)}?country=${encodeURIComponent(countryName)}`,
-            )
-          }
-        >
-          {city.photo ? (
-            <Image
-              source={{ uri: city.photo }}
-              style={styles.cityThumb}
-              resizeMode="cover"
-            />
-          ) : null}
-          <View style={styles.cityInfo}>
-            <Text style={styles.cityName}>{city.name}</Text>
-            {city.category?.length > 0 && (
-              <Text style={styles.cityCategory}>
-                {city.category.join(" · ")}
-              </Text>
-            )}
-          </View>
-          <View style={styles.cityArrow}>
-            <Text style={{ fontSize: 18, color: "#9ca3af" }}>›</Text>
-          </View>
-        </Pressable>
-      ))}
+      {cities.map((city) => {
+        const wishlisted = isCityWishlisted(city.name, countryName);
+        return (
+          <Pressable
+            key={city.name}
+            style={styles.cityCard}
+            onPress={() =>
+              router.push(
+                `/city/${encodeURIComponent(city.name)}?country=${encodeURIComponent(countryName)}`,
+              )
+            }
+          >
+            {city.photo ? (
+              <Image
+                source={{ uri: city.photo }}
+                style={styles.cityThumb}
+                resizeMode="cover"
+              />
+            ) : null}
+            <View style={styles.cityInfo}>
+              <Text style={styles.cityName}>{city.name}</Text>
+              {city.category?.length > 0 && (
+                <Text style={styles.cityCategory}>
+                  {city.category.join(" · ")}
+                </Text>
+              )}
+            </View>
+            <TouchableOpacity
+              style={styles.cityHeartBtn}
+              onPress={(e) => {
+                e.stopPropagation();
+                toggleCityWishlist({ ...city, country: countryName });
+              }}
+              activeOpacity={0.7}
+            >
+              <Ionicons
+                name={wishlisted ? "heart" : "heart-outline"}
+                size={20}
+                color={wishlisted ? "#e53935" : "#9ca3af"}
+              />
+            </TouchableOpacity>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

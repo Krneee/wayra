@@ -6,10 +6,12 @@ import {
   ScrollView,
   StyleSheet,
   ActivityIndicator,
+  TouchableOpacity,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/Header";
 import { Ionicons } from "@expo/vector-icons";
+import { useCityWishlist } from "../../Context/CityWishlistContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 const WMO_CODES = {
@@ -42,6 +44,7 @@ const WMO_CODES = {
 export default function CityDetail() {
   const { name, country } = useLocalSearchParams();
   const router = useRouter();
+  const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
 
   const [city, setCity] = useState(null);
   const [weather, setWeather] = useState(null);
@@ -133,11 +136,24 @@ export default function CityDetail() {
       />
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {city?.photo ? (
-        <Image
-          source={{ uri: city.photo }}
-          style={styles.photo}
-          resizeMode="cover"
-        />
+        <View>
+          <Image
+            source={{ uri: city.photo }}
+            style={styles.photo}
+            resizeMode="cover"
+          />
+          <TouchableOpacity
+            style={styles.photoHeartBtn}
+            onPress={() => toggleCityWishlist({ ...city, country })}
+            activeOpacity={0.8}
+          >
+            <Ionicons
+              name={isCityWishlisted(name, country) ? "heart" : "heart-outline"}
+              size={22}
+              color={isCityWishlisted(name, country) ? "#e53935" : "#fff"}
+            />
+          </TouchableOpacity>
+        </View>
       ) : null}
 
       <View style={styles.body}>
@@ -223,6 +239,14 @@ const styles = StyleSheet.create({
   content: { paddingBottom: 40 },
 
   photo: { width: "100%", height: 220 },
+  photoHeartBtn: {
+    position: "absolute",
+    top: 12,
+    right: 12,
+    backgroundColor: "rgba(0,0,0,0.35)",
+    borderRadius: 20,
+    padding: 8,
+  },
 
   body: { padding: 16 },
 

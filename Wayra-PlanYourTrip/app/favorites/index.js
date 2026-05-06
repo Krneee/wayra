@@ -2,46 +2,77 @@ import {
   View,
   Text,
   FlatList,
-  Image,
+  ImageBackground,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
+  Dimensions,
 } from "react-native";
-import Header from "../../components/Header";
-import { useWishlist } from "../../Context/WishlistContext";
-import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
 import { Link } from "expo-router";
-import Flag from "../../components/Flag";
 import { Pressable } from "react-native";
+import Header from "../../components/Header";
+import Flag from "../../components/Flag";
+import { useWishlist } from "../../Context/WishlistContext";
+import { useCityWishlist } from "../../Context/CityWishlistContext";
+import { Ionicons } from "@expo/vector-icons";
+
+const CARD_WIDTH = (Dimensions.get("window").width - 36) / 2;
 
 export default function Favorites() {
-  const { wishlist, toggleWishlist, isLoading } = useWishlist();
+  const [activeTab, setActiveTab] = useState("countries");
+  const { wishlist, toggleWishlist, isLoading: countriesLoading } = useWishlist();
+  const { cityWishlist, toggleCityWishlist, isLoading: citiesLoading } = useCityWishlist();
+
+  const isLoading = activeTab === "countries" ? countriesLoading : citiesLoading;
 
   return (
     <View style={styles.container}>
       <Header title="Wishlist" />
+
+      {/* Tab switcher */}
+      <View style={styles.tabRow}>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === "countries" && styles.tabActive]}
+          onPress={() => setActiveTab("countries")}
+          activeOpacity={0.8}
+        >
+          <Text style={[styles.tabText, activeTab === "countries" && styles.tabTextActive]}>
+            Countries
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === "cities" && styles.tabActive]}
+          onPress={() => setActiveTab("cities")}
+          activeOpacity={0.8}
+        >
+          <Text style={[styles.tabText, activeTab === "cities" && styles.tabTextActive]}>
+            Cities
+          </Text>
+        </TouchableOpacity>
+      </View>
+
       {isLoading ? (
         <View style={styles.empty}>
           <ActivityIndicator size="large" color="#ccc" />
         </View>
-      ) : wishlist.length === 0 ? (
-        <View style={styles.empty}>
-          <Ionicons name="heart-outline" size={48} color="#ccc" />
-          <Text style={styles.emptyText}>No countries saved yet</Text>
-        </View>
-      ) : (
-        <FlatList
-          data={wishlist}
-          keyExtractor={(item) => item.name.common}
-          numColumns={2}
-          columnWrapperStyle={styles.row}
-          contentContainerStyle={styles.list}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <Link href={`/home/${item.name.common}`} asChild>
-              <Pressable>
-                <View style={styles.card}>
-                  {/* Flag tries PNG first; if it fails (e.g. Afghanistan) it loads the SVG instead */}
+      ) : activeTab === "countries" ? (
+        wishlist.length === 0 ? (
+          <View style={styles.empty}>
+            <Ionicons name="heart-outline" size={48} color="#ccc" />
+            <Text style={styles.emptyText}>No countries saved yet</Text>
+          </View>
+        ) : (
+          <FlatList
+            data={wishlist}
+            keyExtractor={(item) => item.name.common}
+            numColumns={2}
+            columnWrapperStyle={styles.row}
+            contentContainerStyle={styles.list}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }) => (
+              <Link href={`/home/${item.name.common}`} asChild>
+                <Pressable style={[styles.countryCard, { width: CARD_WIDTH }]}>
                   <Flag
                     pngUrl={item.flags?.png}
                     svgUrl={item.flags?.svg}
@@ -54,14 +85,63 @@ export default function Favorites() {
                     <Ionicons name="heart" size={20} color="#e53935" />
                   </TouchableOpacity>
                   <View style={styles.cardBody}>
-                    <Text style={styles.name}>{item.name.common}</Text>
+                    <Text style={styles.countryName}>{item.name.common}</Text>
                     {item.region ? (
                       <Text style={styles.region}>{item.region}</Text>
                     ) : null}
                   </View>
+                </Pressable>
+              </Link>
+            )}
+          />
+        )
+      ) : cityWishlist.length === 0 ? (
+        <View style={styles.empty}>
+          <Ionicons name="heart-outline" size={48} color="#ccc" />
+          <Text style={styles.emptyText}>No cities saved yet</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={cityWishlist}
+          keyExtractor={(item) => `${item.name}-${item.country}`}
+          numColumns={2}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item }) => (
+            <View style={[styles.cityCard, { width: CARD_WIDTH }]}>
+              <ImageBackground
+                source={{ uri: item.photo }}
+                style={styles.cityPhoto}
+                imageStyle={styles.cityPhotoImage}
+              >
+                <TouchableOpacity
+                  style={styles.heartBtn}
+                  onPress={() => toggleCityWishlist(item)}
+                  activeOpacity={0.8}
+                >
+                  <Ionicons name="heart" size={16} color="#e53935" />
+                </TouchableOpacity>
+
+                <View style={styles.cityBottom}>
+                  {item.category?.[0] ? (
+                    <View style={styles.categoryPill}>
+                      <Text style={styles.categoryText} numberOfLines={1}>
+                        {item.category[0]}
+                      </Text>
+                    </View>
+                  ) : null}
+                  <View style={styles.cityOverlay}>
+                    <Text style={styles.cityName} numberOfLines={1}>
+                      {item.name}
+                    </Text>
+                    <Text style={styles.cityCountry} numberOfLines={1}>
+                      {item.country}
+                    </Text>
+                  </View>
                 </View>
-              </Pressable>
-            </Link>
+              </ImageBackground>
+            </View>
           )}
         />
       )}
@@ -74,11 +154,46 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#F9FAFB",
   },
+
+  // Tab switcher
+  tabRow: {
+    flexDirection: "row",
+    marginHorizontal: 16,
+    marginTop: 14,
+    marginBottom: 4,
+    backgroundColor: "#e8edf2",
+    borderRadius: 12,
+    padding: 3,
+  },
+  tab: {
+    flex: 1,
+    paddingVertical: 8,
+    borderRadius: 10,
+    alignItems: "center",
+  },
+  tabActive: {
+    backgroundColor: "#fff",
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+  },
+  tabText: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#9ca3af",
+  },
+  tabTextActive: {
+    color: "#0f1724",
+  },
+
+  // Shared
   empty: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 80,
+    gap: 12,
   },
   emptyText: {
     fontSize: 15,
@@ -86,20 +201,29 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   list: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingTop: 16,
     paddingBottom: 32,
   },
   row: {
     justifyContent: "space-between",
-    marginBottom: 16,
+    marginBottom: 12,
   },
-  card: {
-    width: "100%",
-    marginBottom: 16,
+  heartBtn: {
+    position: "absolute",
+    top: 8,
+    right: 8,
+    backgroundColor: "rgba(255,255,255,0.88)",
+    borderRadius: 20,
+    padding: 5,
+    zIndex: 10,
+  },
+
+  // Country cards
+  countryCard: {
     borderRadius: 14,
     overflow: "hidden",
-    backgroundColor: "#ffffff",
+    backgroundColor: "#fff",
     elevation: 3,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
@@ -108,22 +232,13 @@ const styles = StyleSheet.create({
   },
   flag: {
     width: "100%",
-    height: 120,
-  },
-  heartBtn: {
-    position: "absolute",
-    top: 8,
-    right: 8,
-    backgroundColor: "rgba(255,255,255,0.85)",
-    borderRadius: 20,
-    padding: 4,
-    zIndex: 10,
+    height: 110,
   },
   cardBody: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
   },
-  name: {
+  countryName: {
     fontSize: 13,
     fontWeight: "700",
     color: "#1a1a2e",
@@ -133,6 +248,55 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: "#888",
     marginTop: 2,
-    fontWeight: "400",
+  },
+
+  // City cards
+  cityCard: {
+    borderRadius: 16,
+    overflow: "hidden",
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.14,
+    shadowRadius: 8,
+  },
+  cityPhoto: {
+    height: 190,
+    justifyContent: "flex-end",
+  },
+  cityPhotoImage: {
+    borderRadius: 16,
+  },
+  cityBottom: {},
+  categoryPill: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255,255,255,0.88)",
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    marginLeft: 8,
+    marginBottom: 5,
+  },
+  categoryText: {
+    fontSize: 9,
+    fontWeight: "700",
+    color: "#444",
+    letterSpacing: 0.2,
+  },
+  cityOverlay: {
+    backgroundColor: "rgba(0,0,0,0.42)",
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  cityName: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#fff",
+    letterSpacing: 0.1,
+  },
+  cityCountry: {
+    fontSize: 11,
+    color: "rgba(255,255,255,0.78)",
+    marginTop: 2,
   },
 });

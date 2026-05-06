@@ -1,0 +1,46 @@
+import { createContext, useContext, useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+const CityWishlistContext = createContext({
+  cityWishlist: [],
+  toggleCityWishlist: () => {},
+  isCityWishlisted: () => false,
+  isLoading: true,
+});
+
+export const CityWishlistProvider = ({ children }) => {
+  const [cityWishlist, setCityWishlist] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    AsyncStorage.getItem("cityWishlist").then((val) => {
+      if (val) setCityWishlist(JSON.parse(val));
+      setIsLoading(false);
+    });
+  }, []);
+
+  const toggleCityWishlist = (city) => {
+    setCityWishlist((prev) => {
+      const key = `${city.name}-${city.country}`;
+      const exists = prev.some((c) => `${c.name}-${c.country}` === key);
+      const next = exists
+        ? prev.filter((c) => `${c.name}-${c.country}` !== key)
+        : [...prev, city];
+      AsyncStorage.setItem("cityWishlist", JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const isCityWishlisted = (cityName, countryName) =>
+    cityWishlist.some((c) => c.name === cityName && c.country === countryName);
+
+  return (
+    <CityWishlistContext.Provider
+      value={{ cityWishlist, toggleCityWishlist, isCityWishlisted, isLoading }}
+    >
+      {children}
+    </CityWishlistContext.Provider>
+  );
+};
+
+export const useCityWishlist = () => useContext(CityWishlistContext);
