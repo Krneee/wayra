@@ -23,7 +23,7 @@ export default function CountryCard() {
 
   useEffect(() => {
     fetch(
-      "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region",
+      "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region,cca2,cca3",
     )
       .then((response) => response.json())
       .then((json) => setData(json))
@@ -40,10 +40,20 @@ export default function CountryCard() {
     );
   }
 
-  // filter data based on search input
-  const filtered = data.filter((country) =>
-    country.name.common.toLowerCase().includes(search.trim().toLowerCase()),
-  );
+  // filter and sort: exact matches first, then partial matches
+  // also matches ISO codes: "US" → United States, "USA" → United States
+  const q = search.trim().toLowerCase();
+  const filtered = data
+    .filter((country) =>
+      country.name.common.toLowerCase().includes(q) ||
+      country.cca2?.toLowerCase() === q ||
+      country.cca3?.toLowerCase() === q
+    )
+    .sort((a, b) => {
+      const aExact = a.name.common.toLowerCase() === q ? 0 : 1;
+      const bExact = b.name.common.toLowerCase() === q ? 0 : 1;
+      return aExact - bExact;
+    });
 
   return (
     <View style={{ flex: 1 }}>

@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   Image,
 } from "react-native";
-import citiesData from "../../data/Countries_Cities.json";
+import citiesData from "../../data/Countries_Cities.json"; // importing the local JSON file with cities data
 
 export default function CountryDetail() {
   const { id } = useLocalSearchParams();
@@ -99,7 +99,7 @@ export default function CountryDetail() {
 
           <View style={styles.detailsRow}>
             <View style={styles.detailsCol}>
-              <Text style={styles.fieldLabel}>Currencies</Text>
+              <Text style={styles.fieldLabel}>Currency</Text>
               <Text style={styles.fieldValue}>
                 {country.currencies
                   ? Object.keys(country.currencies).join(", ")
@@ -119,7 +119,7 @@ export default function CountryDetail() {
         </View>
 
         {/* Cities section */}
-        <CitiesSection countryName={country.name.common} router={router} />
+        <CitiesSection countryName={country.name.common} cca2={country.cca2} router={router} />
       </ScrollView>
     </View>
   );
@@ -234,8 +234,10 @@ const styles = StyleSheet.create({
 });
 
 // Component for the cities section in the country detail screen
-function CitiesSection({ countryName, router }) {
-  const countryEntry = citiesData.data.find((c) => c.country === countryName);
+function CitiesSection({ countryName, cca2, router }) {
+  const countryEntry = citiesData.data.find(
+    (c) => (cca2 && c.iso2 === cca2) || c.country === countryName
+  );
   const cities = countryEntry?.cities ?? [];
 
   if (!cities.length) {
