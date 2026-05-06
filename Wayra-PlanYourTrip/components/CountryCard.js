@@ -42,11 +42,11 @@ export default function CountryCard() {
 
   // filter data based on search input
   const filtered = data.filter((country) =>
-    country.name.common.toLowerCase().includes(search.toLowerCase()),
+    country.name.common.toLowerCase().includes(search.trim().toLowerCase()),
   );
 
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <TitleHeader title="Explore the World" />
       <View style={styles.searchWrapper}>
         <Text style={styles.searchIcon}>🔍</Text>
@@ -58,6 +58,9 @@ export default function CountryCard() {
           onChangeText={(text) => setSearch(text)}
           clearButtonMode="while-editing"
           returnKeyType="search"
+          autoCorrect={false}
+          autoCapitalize="none"
+          spellCheck={false}
         />
       </View>
       <FlatList
@@ -67,6 +70,7 @@ export default function CountryCard() {
         columnWrapperStyle={styles.row}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
           <Link href={`/home/${item.name.common}`} asChild>
             <Pressable>
@@ -102,8 +106,6 @@ export default function CountryCard() {
       />
     </View>
   );
-
-  
 }
 
 const styles = StyleSheet.create({

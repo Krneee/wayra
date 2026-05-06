@@ -10,7 +10,7 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/Header";
 import { Ionicons } from "@expo/vector-icons";
-import citiesData from "../../data/Countrie's_Cities.json";
+import citiesData from "../../data/Countries_Cities.json";
 
 const WMO_CODES = {
   0: { label: "Clear sky", icon: "sunny-outline" },
@@ -53,11 +53,11 @@ export default function CityDetail() {
   // Find city in local JSON
   useEffect(() => {
     const countryEntry = citiesData.data.find((c) => c.country === country);
-    const cityEntry = countryEntry?.cities.find((c) => c.name === name);
+    const cityEntry = countryEntry?.cities.find((c) => c.name === name); // Filters cities of that country to find the one with the right name
     setCity(cityEntry ?? null);
   }, [name, country]);
 
-  // Fetch geocoordinates + weather from Open-Meteo (no API key required)
+  // Fetch geocoordinates + weather from Open-Meteo
   useEffect(() => {
     if (!name) return;
 
@@ -124,12 +124,13 @@ export default function CityDetail() {
       : null;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
+    
       <Header
         title={name}
         leftButton={{ icon: "arrow-back", onPress: () => router.push(`/home/${encodeURIComponent(country)}`) }}
       />
-
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {city?.photo ? (
         <Image
           source={{ uri: city.photo }}
@@ -204,6 +205,7 @@ export default function CityDetail() {
         ) : null}
       </View>
     </ScrollView>
+    </View>
   );
 }
 
