@@ -27,8 +27,8 @@ export default function Travel() {
 
   return (
     <View style={styles.container}>
-      <Header title="Reisen" />
-      <TitleHeader title="Meine Reisen" />
+      <Header title="Trips" />
+      <TitleHeader title="My Trips" />
       <View style={styles.content}>
         <FlatList
           data={trips}
@@ -59,7 +59,7 @@ export default function Travel() {
         <FAB
           style={styles.fab}
           icon="plus"
-          label="Neuen Trip ✈️"
+          label="Add Trip ✈️"
           color="#fff"
           onPress={() => router.push("/travelForm")}
         />

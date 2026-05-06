@@ -76,64 +76,84 @@ export default function TravelForm() {
         <TitleHeader title="Plan Your Trip" />
 
         <View style={styles.formCard}>
-          <Text style={styles.label}>Where</Text>
-          <TextInput
-            mode="flat"
-            value={where}
-            onChangeText={setWhere}
-            placeholder="For example, Munich"
-            style={styles.input}
-            underlineColor="#8b7b8f"
-          />
+          <View style={styles.ticketHeader}>
+            <Text style={styles.airline}>WAYRA Airways</Text>
+            <Text style={styles.boarding}>BOARDING PASS</Text>
+          </View>
 
-          <Text style={styles.label}>From</Text>
-          <TextInput
-            mode="flat"
-            value={fromDate}
-            onChangeText={setFromDate}
-            placeholder="For example, 10.05.2026"
-            style={styles.input}
-          />
+          <View style={styles.ticketBody}>
+            <View style={styles.ticketRow}>
+              <Text style={styles.ticketLabel}>Where</Text>
+              <TextInput
+                mode="flat"
+                value={where}
+                onChangeText={setWhere}
+                placeholder="e.g. Munich"
+                style={[styles.input, styles.inputTicket]}
+                underlineColor="transparent"
+              />
+            </View>
 
-          <Text style={styles.label}>To</Text>
-          <TextInput
-            mode="flat"
-            value={toDate}
-            onChangeText={setToDate}
-            placeholder="For example, 30.06.2026"
-            style={styles.input}
-          />
-
-          <Text style={styles.label}>Description</Text>
-          <TextInput
-            mode="flat"
-            value={description}
-            onChangeText={setDescription}
-            placeholder="For example, a plan for the trip, things to do, etc."
-            style={[styles.input, styles.textarea]}
-            multiline
-            numberOfLines={6}
-            blurOnSubmit={false}
-            returnKeyType="done"
-          />
-
-          <View style={styles.actions}>
-            <Button
-              mode="contained"
-              onPress={onSave}
-              style={[styles.button, styles.saveButton]}
-              labelStyle={styles.saveLabel}
+            <View style={styles.ticketRow}
             >
-              Save
-            </Button>
-            <Button
-              mode="contained"
-              onPress={onCancel}
-              style={[styles.button, styles.cancelButton]}
-              labelStyle={styles.cancelLabel}
-            >
-              Cancel
-            </Button>
+              <View style={{flex:1}}>
+                <Text style={styles.ticketLabel}>From</Text>
+                <TextInput
+                  mode="flat"
+                  value={fromDate}
+                  onChangeText={setFromDate}
+                  placeholder="10.05.2026"
+                  style={[styles.input, styles.inputTicket]}
+                />
+              </View>
+              <View style={{width:12}} />
+              <View style={{flex:1}}>
+                <Text style={styles.ticketLabel}>To</Text>
+                <TextInput
+                  mode="flat"
+                  value={toDate}
+                  onChangeText={setToDate}
+                  placeholder="30.06.2026"
+                  style={[styles.input, styles.inputTicket]}
+                />
+              </View>
+            </View>
+
+            <View style={styles.dashedSeparator} />
+
+            <View style={styles.ticketRow}>
+              <Text style={styles.ticketLabel}>Description</Text>
+              <TextInput
+                mode="flat"
+                value={description}
+                onChangeText={setDescription}
+                placeholder="Notes, plans, things to do..."
+                style={[styles.input, styles.textarea, styles.inputTicket]}
+                multiline
+                numberOfLines={4}
+              />
+            </View>
+
+            <View style={styles.ticketFooter}>
+              <View style={styles.actions}>
+                <Button
+                  mode="contained"
+                  onPress={onSave}
+                  style={[styles.button, styles.saveButton]}
+                  labelStyle={styles.saveLabel}
+                >
+                  Save Trip ✈️
+                </Button>
+                <Button
+                  mode="contained"
+                  onPress={onCancel}
+                  style={[styles.button, styles.cancelButton]}
+                  labelStyle={styles.cancelLabel}
+                >
+                  Cancel
+                </Button>
+              </View>
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -146,6 +166,7 @@ const styles = StyleSheet.create({
   container: {
     padding: 18,
     paddingBottom: 40,
+    backgroundColor: "#ffffff",
   },
   formCard: {
     backgroundColor: "#fff",
@@ -177,25 +198,56 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     textAlignVertical: "top",
   },
-  actions: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 18,
+  /* Ticket styles */
+  ticketHeader: {
+    backgroundColor: "#023047",
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    marginBottom: 8,
   },
+  airline: { color: "#fff", fontWeight: "800", fontSize: 16 },
+  boarding: { color: "#ffd166", fontSize: 12, marginTop: 2 },
+  ticketBody: { paddingHorizontal: 6, paddingBottom: 6 },
+  ticketRow: { marginBottom: 8 },
+  ticketLabel: { color: "#6b5b4a", fontWeight: "700", marginBottom: 6 },
+  inputTicket: {
+    backgroundColor: "transparent",
+    borderRadius: 6,
+    height: 44,
+    borderWidth: 0,
+    borderBottomWidth: 1,
+    borderStyle: "dashed",
+    borderBottomColor: "#e6dfd6",
+    paddingHorizontal: 6,
+  },
+  dashedSeparator: { borderTopWidth: 1, borderStyle: "dashed", borderColor: "#e6dfd6", marginVertical: 10 },
+  ticketFooter: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 8 },
+  barcode: { width: 120, height: 36, backgroundColor: "#222", borderRadius: 4 },
   button: {
-    flex: 1,
+    minWidth: 110,
     height: 44,
     justifyContent: "center",
-    borderRadius: 10,
+    borderRadius: 8,
     elevation: 2,
+    paddingHorizontal: 12,
   },
   saveButton: {
-    backgroundColor: "#cfeffb",
-    marginRight: 8,
+    backgroundColor: "#023047",
+    marginLeft: 8,
   },
   cancelButton: {
-    backgroundColor: "#d8d3d1",
+    backgroundColor: "#ffffff",
+    borderWidth: 1,
+    borderColor: "#e6dfd6",
+    marginLeft: 8,
   },
-  saveLabel: { color: "#0f1724", fontWeight: "700" },
-  cancelLabel: { color: "#4a463f", fontWeight: "700" },
+  saveLabel: { color: "#ffffff", fontWeight: "700" },
+  cancelLabel: { color: "#023047", fontWeight: "700" },
+  actions: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    alignItems: "center",
+  },
 });
