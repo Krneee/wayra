@@ -26,6 +26,14 @@ export const TripsProvider = ({ children }) => {
     });
   };
 
+  const updateTrip = (id, changes) => {
+    setTrips((prev) => {
+      const next = prev.map((t) => (t.id === id ? { ...t, ...changes } : t));
+      persist(next);
+      return next;
+    });
+  };
+
   const removeTrip = (id) => {
     setTrips((prev) => {
       const next = prev.filter((t) => t.id !== id);

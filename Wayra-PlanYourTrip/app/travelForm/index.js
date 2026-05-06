@@ -11,17 +11,28 @@ import { useRouter } from "expo-router";
 import TitleHeader from "../../components/Titel";
 import { TextInput, Button } from "react-native-paper";
 import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { useTrips } from "../../Context/TripsContext";
 
 export default function TravelForm() {
   const router = useRouter();
+  const { trips, addTrip, updateTrip } = useTrips();
   const [where, setWhere] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [description, setDescription] = useState("");
 
+  const { id } = useLocalSearchParams();
+
   function onSave() {
-    // TODO: persist the trip (context / API). For now navigate back.
-    router.push("/travel");
+    if(!where.trim() || !fromDate.trim() || !toDate.trim()) {
+      alert("Please fill in all required fields: Where, From, and To.");
+      return;
+    }
+    if (id) {
+      u
+    }
+
   }
 
   function onCancel() {
