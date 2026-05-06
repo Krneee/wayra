@@ -4,6 +4,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  TouchableOpacity,
 } from "react-native";
 import { Text } from "react-native-paper";
 import Header from "../../components/Header";
@@ -13,6 +14,7 @@ import { TextInput, Button } from "react-native-paper";
 import { useEffect, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { useTrips } from "../../Context/TripsContext";
+import DateTimePicker from "@react-native-community/datetimepicker";
 
 export default function TravelForm() {
   const router = useRouter();
@@ -21,11 +23,56 @@ export default function TravelForm() {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [description, setDescription] = useState("");
+  const [pickerVisible, setPickerVisible] = useState(false);
+  const [pickerTarget, setPickerTarget] = useState(null); // "from" | "to"
+  const [tempDate, setTempDate] = useState(new Date());
+
+  function openPicker(target) {
+    // Pre-fill picker with already selected date or today
+    const existing = target === "from" ? fromDate : toDate;
+    if (existing) {
+      const [d, m, y] = existing.split(".");
+      setTempDate(new Date(+y, +m - 1, +d));
+    } else {
+      setTempDate(new Date());
+    }
+    setPickerTarget(target);
+    setPickerVisible(true);
+  }
+
+  function handlePickerChange(event, date) {
+    if (Platform.OS === "android") {
+      setPickerVisible(false);
+      if (event.type === "dismissed" || !date) return;
+      applyDate(date);
+    } else {
+      if (date) setTempDate(date);
+    }
+  }
+
+  function applyDate(date) {
+    const formatted = date.toLocaleDateString("de-DE", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+    if (pickerTarget === "from") setFromDate(formatted);
+    else setToDate(formatted);
+  }
+
+  function handlePickerConfirm() {
+    applyDate(tempDate);
+    setPickerVisible(false);
+  }
+
+  function handlePickerCancel() {
+    setPickerVisible(false);
+  }
 
   const { id } = useLocalSearchParams();
 
   function onSave() {
-    if(!where.trim() || !fromDate.trim() || !toDate.trim()) {
+    if (!where.trim() || !fromDate.trim() || !toDate.trim()) {
       alert("Please fill in all required fields: Where, From, and To.");
       return;
     }
@@ -33,7 +80,13 @@ export default function TravelForm() {
       updateTrip(id, { where, fromDate, toDate, description });
       router.push("/travel");
     } else {
-      addTrip({ id: Date.now().toString(), where, fromDate, toDate, description });
+      addTrip({
+        id: Date.now().toString(),
+        where,
+        fromDate,
+        toDate,
+        description,
+      });
       router.push("/travel");
     }
   }
@@ -50,9 +103,12 @@ export default function TravelForm() {
     }
   }, [id, trips]);
 
-
   function onCancel() {
     router.push("/travel");
+    setWhere("");
+    setFromDate("");
+    setToDate("");
+    setDescription("");
   }
 
   return (
@@ -89,35 +145,81 @@ export default function TravelForm() {
                 value={where}
                 onChangeText={setWhere}
                 placeholder="e.g. Munich"
+                placeholderTextColor="#c5bdb6"
                 style={[styles.input, styles.inputTicket]}
                 underlineColor="transparent"
               />
             </View>
 
-            <View style={styles.ticketRow}
-            >
-              <View style={{flex:1}}>
+            <View style={styles.ticketRow}>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.ticketLabel}>From</Text>
-                <TextInput
-                  mode="flat"
-                  value={fromDate}
-                  onChangeText={setFromDate}
-                  placeholder="10.05.2026"
-                  style={[styles.input, styles.inputTicket]}
-                />
+                <TouchableOpacity
+                  onPress={() => openPicker("from")}
+                  activeOpacity={0.7}
+                >
+                  <View
+                    style={[styles.input, styles.inputTicket, styles.dateField]}
+                  >
+                    <Text
+                      style={
+                        fromDate ? styles.dateText : styles.datePlaceholder
+                      }
+                    >
+                      {fromDate || "When?"}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
               </View>
-              <View style={{width:12}} />
-              <View style={{flex:1}}>
+              <View style={{ width: 12 }} />
+              <View style={{ flex: 1 }}>
                 <Text style={styles.ticketLabel}>To</Text>
-                <TextInput
-                  mode="flat"
-                  value={toDate}
-                  onChangeText={setToDate}
-                  placeholder="30.06.2026"
-                  style={[styles.input, styles.inputTicket]}
-                />
+                <TouchableOpacity
+                  onPress={() => openPicker("to")}
+                  activeOpacity={0.7}
+                >
+                  <View
+                    style={[styles.input, styles.inputTicket, styles.dateField]}
+                  >
+                    <Text
+                      style={toDate ? styles.dateText : styles.datePlaceholder}
+                    >
+                      {toDate || "Till when?"}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
               </View>
             </View>
+
+            {pickerVisible && (
+              <View style={styles.pickerContainer}>
+                {Platform.OS === "ios" && (
+                  <View style={styles.pickerToolbar}>
+                    <TouchableOpacity onPress={handlePickerCancel}>
+                      <Text style={styles.pickerToolbarCancel}>Abbrechen</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={handlePickerConfirm}>
+                      <Text style={styles.pickerToolbarDone}>Fertig</Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+                <DateTimePicker
+                  value={tempDate}
+                  mode="date"
+                  display={Platform.OS === "ios" ? "inline" : "default"}
+                  onChange={handlePickerChange}
+                  minimumDate={
+                    pickerTarget === "to" && fromDate
+                      ? (([d, m, y]) => new Date(+y, +m - 1, +d))(
+                          fromDate.split("."),
+                        )
+                      : undefined
+                  }
+                  style={{ width: "100%" }}
+                  themeVariant="light"
+                />
+              </View>
+            )}
 
             <View style={styles.dashedSeparator} />
 
@@ -128,6 +230,7 @@ export default function TravelForm() {
                 value={description}
                 onChangeText={setDescription}
                 placeholder="Notes, plans, things to do..."
+                placeholderTextColor="#c5bdb6"
                 style={[styles.input, styles.textarea, styles.inputTicket]}
                 multiline
                 numberOfLines={4}
@@ -222,8 +325,59 @@ const styles = StyleSheet.create({
     borderBottomColor: "#e6dfd6",
     paddingHorizontal: 6,
   },
-  dashedSeparator: { borderTopWidth: 1, borderStyle: "dashed", borderColor: "#e6dfd6", marginVertical: 10 },
-  ticketFooter: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 8 },
+  pickerContainer: {
+    marginTop: 8,
+    marginBottom: 4,
+    borderRadius: 14,
+    overflow: "hidden",
+    backgroundColor: "#f7f3f0",
+    borderWidth: 1,
+    borderColor: "#e6dfd6",
+  },
+  pickerToolbar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "#e6dfd6",
+  },
+  pickerToolbarCancel: {
+    fontSize: 16,
+    color: "#6b7280",
+  },
+  pickerToolbarDone: {
+    fontSize: 16,
+    color: "#023047",
+    fontWeight: "700",
+  },
+  dateField: {
+    justifyContent: "center",
+    height: 44,
+  },
+  dateText: {
+    fontSize: 15,
+    color: "#1a1a2e",
+    paddingHorizontal: 6,
+  },
+  datePlaceholder: {
+    fontSize: 15,
+    color: "#aaa",
+    paddingHorizontal: 6,
+  },
+  dashedSeparator: {
+    borderTopWidth: 1,
+    borderStyle: "dashed",
+    borderColor: "#e6dfd6",
+    marginVertical: 10,
+  },
+  ticketFooter: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 8,
+  },
   barcode: { width: 120, height: 36, backgroundColor: "#222", borderRadius: 4 },
   button: {
     minWidth: 110,
