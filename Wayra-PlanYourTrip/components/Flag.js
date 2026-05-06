@@ -2,12 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View, Image, ActivityIndicator, StyleSheet } from "react-native";
 import { SvgXml } from "react-native-svg";
 
-// Some SVGs (e.g. Afghanistan) have hardcoded pixel width/height like
-// width="1200" height="800". When rendered those override the container size
-// and the flag becomes huge/invisible. This function fixes that by:
-//   1. Extracting the existing width/height to build a viewBox (if none exists).
-//      The viewBox defines the SVG's coordinate system — without it scaling breaks.
-//   2. Replacing the fixed width/height with "100%" so the SVG fills its container.
+
 function normalizeSvg(svgText) {
   const wMatch = svgText.match(/\bwidth=["']([^"']+)["']/);
   const hMatch = svgText.match(/\bheight=["']([^"']+)["']/);
@@ -37,6 +32,7 @@ function normalizeSvg(svgText) {
 // 1. Show PNG via <Image> — fast, works for ~195 countries.
 // 2. If PNG fails (onError), fetch the SVG as raw text, normalize it,
 //    and render it with <SvgXml> which gives us full control over sizing.
+
 export default function Flag({ svgUrl, pngUrl, style }) {
   // Becomes true only when the PNG triggers an error.
   const [useSvg, setUseSvg] = useState(false);
@@ -88,7 +84,7 @@ export default function Flag({ svgUrl, pngUrl, style }) {
     );
   }
 
-  // SVG path — used only when PNG failed (e.g. Afghanistan).
+  // SVG path — used only when PNG failed
   return (
     <View style={[styles.container, style]}>
       {loading && (
@@ -113,8 +109,8 @@ export default function Flag({ svgUrl, pngUrl, style }) {
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    aspectRatio: 3 / 2,         // All cards are the same height
-    backgroundColor: "#f0f0f0", // Neutral fill for flags with unusual ratios (e.g. Switzerland)
+    aspectRatio: 3 / 2,        
+    backgroundColor: "#f0f0f0", 
     overflow: "hidden",
     justifyContent: "center",
     alignItems: "center",

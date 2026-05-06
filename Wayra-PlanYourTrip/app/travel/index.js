@@ -27,8 +27,8 @@ export default function Travel() {
 
   return (
     <View style={styles.container}>
-      <Header title="Travel" />
-      <TitleHeader title="Your Trips" />
+      <Header title="Reisen" />
+      <TitleHeader title="Meine Reisen" />
       <View style={styles.content}>
         <FlatList
           data={trips}
@@ -39,20 +39,27 @@ export default function Travel() {
               style={styles.tripItem}
               onPress={() => router.push(`/travelForm?id=${item.id}`)}
             >
-              <Text style={styles.tripTitle}>{item.where}</Text>
-              <Text style={styles.tripDates}>
-                {item.fromDate} - {item.toDate}
-              </Text>
-              <Text style={styles.tripDescription}>{item.description}</Text>
-              <IconButton icon="delete" size={25} onPress={() => confirmDelete(item.id)} style={styles.deleteButton} />
-              <IconButton icon="pencil" size={25} onPress={() => router.push(`/travelForm?id=${item.id}`)} style={styles.editButton} />
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>🧭</Text>
+              </View>
+
+              <View style={styles.tripContent}>
+                <Text style={styles.tripTitle}>✈️ {item.where}</Text>
+                <Text style={styles.tripDates}>📅 {item.fromDate} • {item.toDate}</Text>
+                <Text style={styles.tripDescription} numberOfLines={2}>{item.description}</Text>
+              </View>
+
+              <View style={styles.actionButtons}>
+                <IconButton icon="pencil" size={20} onPress={() => router.push(`/travelForm?id=${item.id}`)} style={styles.iconButton} />
+                <IconButton icon="delete" size={20} onPress={() => confirmDelete(item.id)} style={styles.iconButton} />
+              </View>
             </TouchableOpacity>
           )}
         />
         <FAB
           style={styles.fab}
           icon="plus"
-          label="Add Trip"
+          label="Neuen Trip ✈️"
           color="#fff"
           onPress={() => router.push("/travelForm")}
         />
@@ -83,34 +90,56 @@ const styles = StyleSheet.create({
   text: {
     marginTop: 16,
     marginHorizontal: 16,
-    color: "#111827",
+    color: "#023047",
   },
-  tripItem: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 14,
-    marginVertical: 8,
-    shadowColor: "#000",
+  badge: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: "#ffd166",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 12,
+    shadowColor: "#ffd166",
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.06,
+    shadowOpacity: 0.18,
     shadowRadius: 10,
     elevation: 3,
   },
+  badgeText: { fontSize: 22 },
+  tripItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#ffffff",
+    borderRadius: 14,
+    padding: 12,
+    marginVertical: 8,
+    shadowColor: "rgba(2,48,71,0.08)",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4,
+    borderLeftWidth: 6,
+    borderLeftColor: "#0077b6",
+  },
+  tripContent: { flex: 1 },
   tripTitle: {
     fontSize: 18,
-    fontWeight: "700",
-    color: "#0f1724",
+    fontWeight: "800",
+    color: "#023047",
   },
   tripDates: {
-    marginTop: 6,
-    color: "#000000",
+    marginTop: 4,
+    color: "#ff7b00",
     fontSize: 13,
   },
   tripDescription: {
-    marginTop: 8,
+    marginTop: 6,
     color: "#6b7280",
-    fontSize: 14,
+    fontSize: 13,
   },
+  actionButtons: { justifyContent: "center", alignItems: "center" },
+  iconButton: { backgroundColor: "transparent", margin: 0, padding: 4 },
   emptyContainer: { padding: 24, alignItems: "center" },
   emptyText: { color: "#6b7280" },
 

@@ -1,24 +1,17 @@
 import { View, Text, StyleSheet, Image, FlatList } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "../../components/Header";
 import TitleHeader from "../../components/Titel";
 import CountryCard from "../../components/CountryCard";
-import { SearchBar } from "react-native-elements";
 
 export default function Home() {
 
-
-
-
   return (
-    <View>
+    <View style={styles.screen}>
       <Header title="Home" />
-      <FlatList
-        data={[{ key: "Explore the World" }]}
-        keyExtractor={(item) => item.key}
-        renderItem={({ item }) => (
-          <CountryCard title={item.key} image={item.image} />
-        )}
-      />
+      <View style={styles.content}>
+        <CountryCard />
+      </View>
     </View>
   );
 }
@@ -35,5 +28,14 @@ const styles = StyleSheet.create({
     color: "#333",
     alignItems: "center",
     justifyContent: "center",
+  },
+  screen: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 12,
   },
 });
