@@ -7,7 +7,6 @@ import {
   TextInput,
   Pressable,
   ImageBackground,
-  Dimensions,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import TitleHeader from "./Titel";
@@ -15,8 +14,6 @@ import { Link } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useWishlist } from "../Context/WishlistContext";
 import { TouchableOpacity } from "react-native";
-
-const CARD_WIDTH = (Dimensions.get("window").width - 48) / 2;
 
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
@@ -85,10 +82,10 @@ export default function CountryCard() {
         keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
           <Link href={`/home/${item.name.common}`} asChild>
-            <Pressable>
+            <Pressable style={styles.pressable}>
               <ImageBackground
                 source={{ uri: item.flags?.png }}
-                style={[styles.card, { width: CARD_WIDTH }]}
+                style={styles.card}
                 imageStyle={styles.cardImage}
                 resizeMode="cover"
               >
@@ -166,10 +163,14 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   row: {
-    justifyContent: "space-between",
+    gap: 12,
     marginBottom: 12,
   },
+  pressable: {
+    flex: 1,
+  },
   card: {
+    width: "100%",
     height: 170,
     borderRadius: 16,
     overflow: "hidden",
