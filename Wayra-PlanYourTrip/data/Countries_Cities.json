@@ -30,6 +30,46 @@
       ]
     },
     {
+      "iso2": "PR",
+      "iso3": "PRI",
+      "country": "Puerto Rico",
+      "cities": [
+        {
+          "name": "San Juan",
+          "photo": "https://cdn.sanity.io/images/nxpteyfv/goguides/367cb9079145c2b5fe4c2aac08143614034e1741-1600x1066.jpg",
+          "category": [
+            "Historical City",
+            "Beach",
+            "Culture"
+          ],
+          "description": "San Juan is Puerto Rico's colourful capital — colonial Old San Juan, forts like El Morro, vibrant salsa music and nearby beaches create a lively Caribbean city experience.",
+          "googleMaps": "https://maps.google.com/?q=San+Juan,Puerto+Rico"
+        },
+        {
+          "name": "Ponce",
+          "photo": "https://cdn.sanity.io/images/nxpteyfv/goguides/688f669258d1915ecd250acc6907cde50d767def-1600x1067.jpg",
+          "category": [
+            "Historical City",
+            "Culture",
+            "Gastronomy"
+          ],
+          "description": "Ponce is known as Puerto Rico's cultural capital — neoclassical architecture, the historic Plaza Las Delicias, and lively museums showcase island heritage.",
+          "googleMaps": "https://maps.google.com/?q=Ponce,Puerto+Rico"
+        },
+        {
+          "name": "Rincón",
+          "photo": "https://upload.wikimedia.org/wikipedia/commons/7/73/Puerto_Rico_Beaches_01.jpg",
+          "category": [
+            "Beach",
+            "Water Sports",
+            "Nature"
+          ],
+          "description": "Rincón is a surf and sunset paradise on Puerto Rico's west coast — famous for world-class waves, relaxed beach towns, and marine wildlife viewing.",
+          "googleMaps": "https://maps.google.com/?q=Rincon,Puerto+Rico"
+        }
+      ]
+    },
+    {
       "iso2": "AL",
       "iso3": "ALB",
       "country": "Albania",
@@ -603,7 +643,7 @@
       "cities": [
         {
           "name": "Cotonou",
-          "photo": "https://images.pexels.com/photos/37084127/pexels-photo-37084127.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "photo": "https://www.africaeaffari.it/wp-content/uploads/2017/04/Place_de_Etoile_rouge_Benin.jpg",
           "category": [
             "Culture",
             "Metropolis"
@@ -1226,7 +1266,7 @@
       "cities": [
         {
           "name": "San José",
-          "photo": "https://images.pexels.com/photos/29901202/pexels-photo-29901202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "photo": "https://static.barcelo.com/content/dam/bpt/posts/2026/01/things-to-do-in-san-jose_san-jose-costa-rica.jpg",
           "category": [
             "Metropolis",
             "Culture",
