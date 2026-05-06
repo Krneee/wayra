@@ -5,6 +5,7 @@ import {
   Image,
   StyleSheet,
   TouchableOpacity,
+  ActivityIndicator,
 } from "react-native";
 import Header from "../../components/Header";
 import { useWishlist } from "../../Context/WishlistContext";
@@ -14,12 +15,16 @@ import Flag from "../../components/Flag";
 import { Pressable } from "react-native";
 
 export default function Favorites() {
-  const { wishlist, toggleWishlist } = useWishlist();
+  const { wishlist, toggleWishlist, isLoading } = useWishlist();
 
   return (
     <View style={styles.container}>
       <Header title="Wishlist" />
-      {wishlist.length === 0 ? (
+      {isLoading ? (
+        <View style={styles.empty}>
+          <ActivityIndicator size="large" color="#ccc" />
+        </View>
+      ) : wishlist.length === 0 ? (
         <View style={styles.empty}>
           <Ionicons name="heart-outline" size={48} color="#ccc" />
           <Text style={styles.emptyText}>No countries saved yet</Text>

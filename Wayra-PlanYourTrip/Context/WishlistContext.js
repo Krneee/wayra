@@ -5,14 +5,17 @@ const WishlistContext = createContext({
   wishlist: [],
   toggleWishlist: () => {},
   isWishlisted: () => false,
+  isLoading: true,
 });
 
 export const WishlistProvider = ({ children }) => {
   const [wishlist, setWishlist] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     AsyncStorage.getItem("wishlist").then((val) => {
       if (val) setWishlist(JSON.parse(val));
+      setIsLoading(false);
     });
   }, []);
 
@@ -31,7 +34,7 @@ export const WishlistProvider = ({ children }) => {
     wishlist.some((c) => c.name.common === countryName);
 
   return (
-    <WishlistContext.Provider value={{ wishlist, toggleWishlist, isWishlisted }}>
+    <WishlistContext.Provider value={{ wishlist, toggleWishlist, isWishlisted, isLoading }}>
       {children}
     </WishlistContext.Provider>
   );
