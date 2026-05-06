@@ -52,12 +52,13 @@ export default function CityDetail() {
 
   // Find city in local JSON
   useEffect(() => {
+    // First find the country, then the city within that country
     const countryEntry = citiesData.data.find((c) => c.country === country);
-    const cityEntry = countryEntry?.cities.find((c) => c.name === name);
+    const cityEntry = countryEntry?.cities.find((c) => c.name === name); 
     setCity(cityEntry ?? null);
   }, [name, country]);
 
-  // Fetch geocoordinates + weather from Open-Meteo (no API key required)
+  // Fetch geocoordinates + weather from Open-Meteo
   useEffect(() => {
     if (!name) return;
 
@@ -65,7 +66,7 @@ export default function CityDetail() {
       setWeatherLoading(true);
       setWeatherError(null);
       try {
-        // Step 1: Geocoding to get lat/lon + timezone
+        // Geocoding to get lat/lon + timezone
         const geoRes = await fetch(
           `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=en&format=json`,
         );
@@ -124,12 +125,13 @@ export default function CityDetail() {
       : null;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <View style={styles.container}>
+    
       <Header
         title={name}
         leftButton={{ icon: "arrow-back", onPress: () => router.push(`/home/${encodeURIComponent(country)}`) }}
       />
-
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {city?.photo ? (
         <Image
           source={{ uri: city.photo }}
@@ -202,8 +204,17 @@ export default function CityDetail() {
         {city?.description ? (
           <Text style={styles.description}>{city.description}</Text>
         ) : null}
+        {city?.googleMapsUrl && (
+          <Text
+            onPress={() => Linking.openURL(city.googleMapsUrl)}
+            style={[styles.description, { color: "#1a73e8", textDecorationLine: "underline" }]}
+          >
+            View on Google Maps
+          </Text>
+        )}
       </View>
     </ScrollView>
+    </View>
   );
 }
 
