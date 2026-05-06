@@ -14,6 +14,35 @@ import { useTrips } from "../../Context/TripsContext";
 import { IconButton } from "react-native-paper";
 import { Alert } from "react-native";
 
+// Simple barcode renderer: series of white bars on dark background.
+function Barcode({ width = 90, height = 26, bars = 28 }) {
+  // Predefined pattern for nicer visual (mix of thin and thick bars)
+  const pattern = [1,1,2,1,3,1,1,2,1,1,3,2,1,1,2,1,3,1,1,2,1,1,3,1,2,1,1,1];
+  // Normalize pattern length to `bars`
+  const p = [];
+  for (let i = 0; i < bars; i++) p.push(pattern[i % pattern.length]);
+
+  // Compute total units and unit width (leave small gaps)
+  const totalUnits = p.reduce((s, v) => s + v, 0) + (bars - 1) * 0.4;
+  const unit = width / totalUnits;
+
+  return (
+    <View style={[styles.barcodeContainer, { width, height }]}> 
+      {p.map((u, i) => (
+        <View
+          key={i}
+          style={{
+            width: Math.max(1, Math.round(u * unit)),
+            height: '100%',
+            backgroundColor: '#fff',
+            marginRight: i === p.length - 1 ? 0 : unit * 0.4,
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
 export default function Travel() {
   const router = useRouter();
   const { trips, removeTrip } = useTrips();
@@ -39,19 +68,36 @@ export default function Travel() {
               style={styles.tripItem}
               onPress={() => router.push(`/travelForm?id=${item.id}`)}
             >
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>🧭</Text>
+              <View style={styles.ticketHeader}>
+                <Text style={styles.airline}>WAYRA</Text>
+                <Text style={styles.ticketDest}>✈️ {item.where}</Text>
+                <Text style={styles.boardingSmall}>BOARDING PASS</Text>
               </View>
 
-              <View style={styles.tripContent}>
-                <Text style={styles.tripTitle}>✈️ {item.where}</Text>
-                <Text style={styles.tripDates}>📅 {item.fromDate} • {item.toDate}</Text>
+              <View style={styles.ticketBody}>
+                <View style={styles.ticketRow}>
+                  <View style={{flex:1}}>
+                    <Text style={styles.ticketLabel}>FROM</Text>
+                    <Text style={styles.ticketValue}>{item.fromDate}</Text>
+                  </View>
+                  <View style={{width:12}} />
+                  <View style={{flex:1}}>
+                    <Text style={styles.ticketLabel}>TO</Text>
+                    <Text style={styles.ticketValue}>{item.toDate}</Text>
+                  </View>
+                </View>
+
+                <View style={styles.dashedSeparator} />
+
                 <Text style={styles.tripDescription} numberOfLines={2}>{item.description}</Text>
-              </View>
 
-              <View style={styles.actionButtons}>
-                <IconButton icon="pencil" size={20} onPress={() => router.push(`/travelForm?id=${item.id}`)} style={styles.iconButton} />
-                <IconButton icon="delete" size={20} onPress={() => confirmDelete(item.id)} style={styles.iconButton} />
+                <View style={styles.ticketFooter}>
+                    <Barcode width={100} height={28} />
+                  <View style={styles.footerActions}>
+                    <IconButton icon="pencil" size={20} onPress={() => router.push(`/travelForm?id=${item.id}`)} style={styles.iconButton} />
+                    <IconButton icon="delete" size={20} onPress={() => confirmDelete(item.id)} style={styles.iconButton} />
+                  </View>
+                </View>
               </View>
             </TouchableOpacity>
           )}
@@ -69,7 +115,13 @@ export default function Travel() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fbfbfd" },
+  container: { flex: 1, backgroundColor: "#ffffff",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 4,
+  },
   content: { flex: 1, padding: 18, paddingBottom: 120 },
   fab: {
     position: "absolute",
@@ -108,19 +160,20 @@ const styles = StyleSheet.create({
   },
   badgeText: { fontSize: 22 },
   tripItem: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: "column",
+    alignItems: "stretch",
     backgroundColor: "#ffffff",
     borderRadius: 14,
-    padding: 12,
-    marginVertical: 8,
-    shadowColor: "rgba(2,48,71,0.08)",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 4,
-    borderLeftWidth: 6,
-    borderLeftColor: "#0077b6",
+    marginVertical: 12,
+    marginHorizontal: 6,
+    borderWidth: 1,
+    borderColor: "rgba(2,48,71,0.05)",
+    shadowColor: "#001219",
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.28,
+    shadowRadius: 30,
+    elevation: 12,
+    overflow: "hidden",
   },
   tripContent: { flex: 1 },
   tripTitle: {
@@ -138,6 +191,46 @@ const styles = StyleSheet.create({
     color: "#6b7280",
     fontSize: 13,
   },
+  /* Ticket styles */
+  ticketHeader: {
+    backgroundColor: "#023047",
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    shadowColor: "#001219",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.14,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+  airline: { color: "#ffd166", fontWeight: "800", fontSize: 14 },
+  ticketDest: { color: "#fff", fontWeight: "800", fontSize: 16 },
+  boardingSmall: { color: "rgba(255,209,102,0.9)", fontSize: 11 },
+  ticketBody: { padding: 12, backgroundColor: "#fff", borderBottomLeftRadius: 12, borderBottomRightRadius: 12, shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.08, shadowRadius: 10, elevation: 4 },
+  ticketRow: { flexDirection: "row", marginBottom: 8 },
+  ticketLabel: { fontSize: 11, color: "#6b5b4a", fontWeight: "700" },
+  ticketValue: { fontSize: 13, color: "#023047", fontWeight: "800" },
+  dashedSeparator: { borderTopWidth: 1, borderStyle: "dashed", borderColor: "#e6dfd6", marginVertical: 8 },
+  ticketFooter: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 8 },
+  barcodeSmall: { width: 90, height: 26, backgroundColor: "#222", borderRadius: 4 },
+  barcodeContainer: {
+    backgroundColor: '#111',
+    borderRadius: 4,
+    overflow: 'hidden',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 5,
+  },
+  footerActions: { flexDirection: "row", alignItems: "center" },
   actionButtons: { justifyContent: "center", alignItems: "center" },
   iconButton: { backgroundColor: "transparent", margin: 0, padding: 4 },
   emptyContainer: { padding: 24, alignItems: "center" },
