@@ -4,6 +4,8 @@ import {
   StyleSheet,
   FlatList,
   TouchableOpacity,
+  Image,
+  Linking,
 } from "react-native";
 import Header from "../../components/Header";
 import { FAB, Icon } from "react-native-paper";
@@ -15,34 +17,18 @@ import { IconButton } from "react-native-paper";
 import { Alert } from "react-native";
 
 // Simple barcode renderer: series of white bars on dark background.
-function Barcode({ width = 90, height = 26, bars = 28 }) {
-  // Predefined pattern for nicer visual (mix of thin and thick bars)
-  const pattern = [
-    1, 1, 2, 1, 3, 1, 1, 2, 1, 1, 3, 2, 1, 1, 2, 1, 3, 1, 1, 2, 1, 1, 3, 1, 2,
-    1, 1, 1,
-  ];
-  // Normalize pattern length to `bars`
-  const p = [];
-  for (let i = 0; i < bars; i++) p.push(pattern[i % pattern.length]);
-
-  // Compute total units and unit width (leave small gaps)
-  const totalUnits = p.reduce((s, v) => s + v, 0) + (bars - 1) * 0.4;
-  const unit = width / totalUnits;
+function Barcode({ width = 80, height = 80, url = "https://youtu.be/dQw4w9WgXcQ?si=UwAsc_ojRYCwctxZ" }) {
+  // Plain QR image (no decorative barcode styling). Tappable to open URL.
+  const size = Math.max(56, Math.round(Math.min(width, height * 0.9)));
+  const genSize = size * 4; // request higher pixel density for clarity
+  const qrUri = `https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(
+    url
+  )}&size=${genSize}x${genSize}&margin=6`;
 
   return (
-    <View style={[styles.barcodeContainer, { width, height }]}>
-      {p.map((u, i) => (
-        <View
-          key={i}
-          style={{
-            width: Math.max(1, Math.round(u * unit)),
-            height: "100%",
-            backgroundColor: "#fff",
-            marginRight: i === p.length - 1 ? 0 : unit * 0.4,
-          }}
-        />
-      ))}
-    </View>
+    <TouchableOpacity onPress={() => Linking.openURL(url).catch(() => {})} accessibilityRole="button" accessibilityLabel="Open link">
+      <Image source={{ uri: qrUri }} style={{ width: size, height: size, borderRadius: 6 }} resizeMode="contain" />
+    </TouchableOpacity>
   );
 }
 
