@@ -18,7 +18,7 @@ import { Alert } from "react-native";
 import { useTheme } from "../../Context/ThemeContext";
 
 // Simple barcode renderer: series of white bars on dark background.
-function Barcode({ width = 80, height = 80, url = "https://youtu.be/dQw4w9WgXcQ?si=UwAsc_ojRYCwctxZ" }) {
+function Barcode({ width = 80, height = 80, url = "https://rb.gy/jgqaqe" }) {
   // Plain QR image (no decorative barcode styling). Tappable to open URL.
   const size = Math.max(56, Math.round(Math.min(width, height * 0.9)));
   const genSize = size * 4; // request higher pixel density for clarity

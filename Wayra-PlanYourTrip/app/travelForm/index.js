@@ -53,9 +53,11 @@ export default function TravelForm() {
     // Open the date picker and prefill with existing date (or today)
     const existing = target === "from" ? fromDate : toDate;
     if (existing) {
+      // existing date is in format "dd.mm.yyyy"
       const [d, m, y] = existing.split(".");
       setTempDate(new Date(+y, +m - 1, +d));
     } else {
+      // default to today if no existing date
       setTempDate(new Date());
     }
     setPickerTarget(target);
@@ -63,6 +65,7 @@ export default function TravelForm() {
   }
 
   function handlePickerChange(event, date) {
+    // On Android, the picker is a modal that closes on selection, so we apply immediately
     if (Platform.OS === "android") {
       setPickerVisible(false);
       if (event.type === "dismissed" || !date) return;
@@ -74,6 +77,7 @@ export default function TravelForm() {
   }
 
   function applyDate(date) {
+    // Format date as "dd.mm.yyyy"
     const formatted = date.toLocaleDateString("de-DE", {
       day: "2-digit",
       month: "2-digit",
@@ -90,6 +94,7 @@ export default function TravelForm() {
   }
 
   function handlePickerCancel() {
+    // Just close the picker without applying changes
     setPickerVisible(false);
   }
 
@@ -136,12 +141,12 @@ export default function TravelForm() {
 
   function handleRemoveFromFavourites() {
     if (!savedWhere) return;
-    // detect city vs country
+    // If the destination contains a comma, we treat it as "City, Country"
     if (savedWhere.includes(", ")) {
       const [cityName, countryName] = savedWhere
         .split(", ")
         .map((s) => s.trim());
-      // remove city from cityWishlist if present
+      // Remove from city wishlist if it exists
       const exists = cityWishlist.some(
         (c) => c.name === cityName && c.country === countryName,
       );
@@ -156,8 +161,10 @@ export default function TravelForm() {
   }
 
   function handleRemoveAndMarkVisited() {
+    // Remove from favourites if it exists, then mark as visited
     if (!savedWhere) return;
     if (savedWhere.includes(", ")) {
+      // Destination is in format "City, Country"
       const [cityName, countryName] = savedWhere
         .split(", ")
         .map((s) => s.trim());
@@ -180,6 +187,8 @@ export default function TravelForm() {
 
   function handleMarkVisitedKeep() {
     if (!savedWhere) return finishAndNavigate();
+    // Mark as visited but keep in favourites
+    // If the destination contains a comma, we treat it as "City, Country"
     if (savedWhere.includes(", ")) {
       const [cityName, countryName] = savedWhere
         .split(", ")
@@ -205,6 +214,7 @@ export default function TravelForm() {
   }, [id, trips]);
 
   function onCancel() {
+    // Just navigate back without saving changes
     router.push("/travel");
     setWhere("");
     setFromDate("");
@@ -400,6 +410,7 @@ export default function TravelForm() {
                   setPostMarkVisited(newVal);
                   // apply immediately so the UI (checkmark in city detail) updates
                   if (!savedWhere) return;
+                  // If the destination contains a comma, we treat it as "City, Country"
                   if (savedWhere.includes(", ")) {
                     const [cityName, countryName] = savedWhere
                       .split(", ")
@@ -408,6 +419,7 @@ export default function TravelForm() {
                     else removeVisitedCity(cityName, countryName);
                   } else {
                     if (newVal) addVisitedCountry(savedWhere);
+                    // If user toggles off "mark as visited", we remove from visited list but do not add back to favourites
                     else removeVisitedCountry(savedWhere);
                   }
                 }}
