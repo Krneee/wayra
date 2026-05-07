@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { useTrips } from "../../Context/TripsContext";
 import { IconButton } from "react-native-paper";
 import { Alert } from "react-native";
+import { useTheme } from "../../Context/ThemeContext";
 
 // Simple barcode renderer: series of white bars on dark background.
 function Barcode({ width = 90, height = 26, bars = 28 }) {
@@ -49,6 +50,7 @@ function Barcode({ width = 90, height = 26, bars = 28 }) {
 export default function Travel() {
   const router = useRouter();
   const { trips, removeTrip } = useTrips();
+  const { colors } = useTheme();
 
   function confirmDelete(id) {
     Alert.alert("Delete Trip", "Are you sure you want to delete this trip?", [
@@ -58,14 +60,14 @@ export default function Travel() {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Header title="Trips" />
       <TitleHeader title="My Trips" />
       <View style={styles.content}>
         <FlatList
           data={trips}
           keyExtractor={(item) => item.id}
-          ListEmptyComponent={<Text style={styles.text}>No trips yet</Text>}
+          ListEmptyComponent={<Text style={[styles.text, { color: colors.textSecondary }]}>No trips yet</Text>}
           renderItem={({ item }) => (
             <TouchableOpacity
               style={styles.tripItem}
@@ -132,7 +134,6 @@ export default function Travel() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.06,

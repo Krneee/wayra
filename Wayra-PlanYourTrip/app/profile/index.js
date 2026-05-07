@@ -3,9 +3,11 @@ import {
   StyleSheet,
   ScrollView,
   Switch,
-  Modal,
   TouchableOpacity,
   FlatList,
+  Animated,
+  PanResponder,
+  Dimensions,
 } from "react-native";
 import Header from "../../components/Header";
 import { useTheme } from "../../Context/ThemeContext";
@@ -13,13 +15,67 @@ import { useVisited } from "../../Context/VisitedContext";
 import { useTrips } from "../../Context/TripsContext";
 import { Ionicons } from "@expo/vector-icons";
 import CustomText from "../../components/CustomText";
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
+
+const SHEET_HEIGHT = Dimensions.get("window").height * 0.72;
 
 export default function Profile() {
   const { isDark, toggleTheme, colors } = useTheme();
   const { visitedCountries, visitedCities } = useVisited();
   const { trips } = useTrips();
-  const [showVisited, setShowVisited] = useState(false);
+  const [visibleSheet, setVisibleSheet] = useState(null); // 'countries' | 'cities' | null
+
+  const sheetY = useRef(new Animated.Value(SHEET_HEIGHT)).current;
+
+  const openSheet = useCallback(
+    (type) => {
+      setVisibleSheet(type);
+      sheetY.setValue(SHEET_HEIGHT);
+      Animated.spring(sheetY, {
+        toValue: 0,
+        useNativeDriver: true,
+        damping: 20,
+        stiffness: 200,
+      }).start();
+    },
+    [sheetY]
+  );
+
+  const closeSheet = useCallback(() => {
+    Animated.timing(sheetY, {
+      toValue: SHEET_HEIGHT,
+      duration: 220,
+      useNativeDriver: true,
+    }).start(() => setVisibleSheet(null));
+  }, [sheetY]);
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => false,
+      onMoveShouldSetPanResponder: (_, gs) =>
+        gs.dy > 5 && Math.abs(gs.dy) > Math.abs(gs.dx),
+      onPanResponderGrant: () => sheetY.stopAnimation(),
+      onPanResponderMove: (_, gs) => {
+        if (gs.dy >= 0) sheetY.setValue(gs.dy);
+      },
+      onPanResponderRelease: (_, gs) => {
+        if (gs.dy > 80 || gs.vy > 0.5) {
+          Animated.timing(sheetY, {
+            toValue: SHEET_HEIGHT,
+            duration: 220,
+            useNativeDriver: true,
+          }).start(() => setVisibleSheet(null));
+        } else {
+          Animated.spring(sheetY, {
+            toValue: 0,
+            useNativeDriver: true,
+            damping: 20,
+            stiffness: 200,
+          }).start();
+        }
+      },
+    })
+  ).current;
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -28,6 +84,7 @@ export default function Profile() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        scrollEnabled={visibleSheet === null}
       >
         {/* Profile Card */}
         <View style={[styles.profileCard, { backgroundColor: colors.card }]}>
@@ -69,11 +126,7 @@ export default function Profile() {
               Countries
             </CustomText>
           </View>
-
-          <View
-            style={[styles.statDivider, { backgroundColor: colors.border }]}
-          />
-
+          <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
           <View style={styles.statItem}>
             <CustomText
               variant="h1"
@@ -88,11 +141,7 @@ export default function Profile() {
               Cities
             </CustomText>
           </View>
-
-          <View
-            style={[styles.statDivider, { backgroundColor: colors.border }]}
-          />
-
+          <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
           <View style={styles.statItem}>
             <CustomText
               variant="h1"
@@ -109,7 +158,7 @@ export default function Profile() {
           </View>
         </View>
 
-        {/* Settings Section */}
+        {/* Settings */}
         <CustomText
           variant="small"
           style={[styles.sectionTitle, { color: colors.textSecondary }]}
@@ -144,10 +193,7 @@ export default function Profile() {
                   color={colors.primary}
                 />
               </View>
-              <CustomText
-                variant="body"
-                style={{ color: colors.textPrimary }}
-              >
+              <CustomText variant="body" style={{ color: colors.textPrimary }}>
                 Dark Mode
               </CustomText>
             </View>
@@ -162,8 +208,12 @@ export default function Profile() {
 
           {/* Countries Visited */}
           <TouchableOpacity
-            style={styles.settingRow}
-            onPress={() => setShowVisited(true)}
+            style={[
+              styles.settingRow,
+              styles.settingRowBorder,
+              { borderBottomColor: colors.border },
+            ]}
+            onPress={() => openSheet("countries")}
             activeOpacity={0.7}
           >
             <View style={styles.settingLeft}>
@@ -172,19 +222,13 @@ export default function Profile() {
               >
                 <Ionicons name="earth" size={17} color="#10B981" />
               </View>
-              <CustomText
-                variant="body"
-                style={{ color: colors.textPrimary }}
-              >
+              <CustomText variant="body" style={{ color: colors.textPrimary }}>
                 Countries Visited
               </CustomText>
             </View>
             <View style={styles.settingRight}>
               <View
-                style={[
-                  styles.countBadge,
-                  { backgroundColor: colors.secondary },
-                ]}
+                style={[styles.countBadge, { backgroundColor: colors.secondary }]}
               >
                 <CustomText
                   variant="small"
@@ -193,115 +237,215 @@ export default function Profile() {
                   {visitedCountries.length}
                 </CustomText>
               </View>
-              <Ionicons
-                name="chevron-forward"
-                size={18}
-                color={colors.textMuted}
-              />
+              <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+            </View>
+          </TouchableOpacity>
+
+          {/* Cities Visited */}
+          <TouchableOpacity
+            style={styles.settingRow}
+            onPress={() => openSheet("cities")}
+            activeOpacity={0.7}
+          >
+            <View style={styles.settingLeft}>
+              <View
+                style={[styles.settingIconBox, { backgroundColor: "#DBEAFE" }]}
+              >
+                <Ionicons name="business" size={17} color="#3B82F6" />
+              </View>
+              <CustomText variant="body" style={{ color: colors.textPrimary }}>
+                Cities Visited
+              </CustomText>
+            </View>
+            <View style={styles.settingRight}>
+              <View
+                style={[styles.countBadge, { backgroundColor: colors.secondary }]}
+              >
+                <CustomText
+                  variant="small"
+                  style={{ color: colors.primary, fontWeight: "700" }}
+                >
+                  {visitedCities.length}
+                </CustomText>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
             </View>
           </TouchableOpacity>
         </View>
       </ScrollView>
 
-      {/* Visited Countries Modal */}
-      <Modal
-        visible={showVisited}
-        animationType="slide"
-        presentationStyle="pageSheet"
-        onRequestClose={() => setShowVisited(false)}
-      >
-        <View
-          style={[
-            styles.modalContainer,
-            { backgroundColor: colors.background },
-          ]}
-        >
-          {/* Modal Header */}
-          <View
+      {/* Bottom Sheet */}
+      {visibleSheet !== null && (
+        <>
+          <TouchableOpacity
+            style={styles.overlay}
+            onPress={closeSheet}
+            activeOpacity={1}
+          />
+          <Animated.View
             style={[
-              styles.modalHeader,
+              styles.sheet,
               {
                 backgroundColor: colors.card,
-                borderBottomColor: colors.border,
+                transform: [{ translateY: sheetY }],
               },
             ]}
           >
-            <View style={{ width: 32 }} />
-            <CustomText
-              variant="h2"
-              style={{ color: colors.textPrimary, flex: 1, textAlign: "center" }}
-            >
-              Countries Visited
-            </CustomText>
-            <TouchableOpacity
-              onPress={() => setShowVisited(false)}
-              style={styles.closeBtn}
-            >
-              <Ionicons name="close" size={22} color={colors.textPrimary} />
-            </TouchableOpacity>
-          </View>
-
-          {visitedCountries.length === 0 ? (
-            <View style={styles.emptyState}>
-              <Ionicons
-                name="earth-outline"
-                size={72}
-                color={colors.textMuted}
+            {/* Drag handle + header — pan responder lives here */}
+            <View {...panResponder.panHandlers} style={styles.dragArea}>
+              <View
+                style={[styles.dragHandle, { backgroundColor: colors.border }]}
               />
-              <CustomText
-                variant="h2"
-                style={[styles.emptyTitle, { color: colors.textSecondary }]}
+              <View
+                style={[
+                  styles.sheetHeader,
+                  { borderBottomColor: colors.border },
+                ]}
               >
-                No countries yet
-              </CustomText>
-              <CustomText
-                variant="body"
-                style={[styles.emptySubtitle, { color: colors.textMuted }]}
-              >
-                Mark countries as visited while exploring
-              </CustomText>
-            </View>
-          ) : (
-            <FlatList
-              data={visitedCountries}
-              keyExtractor={(item) => item}
-              contentContainerStyle={styles.modalList}
-              renderItem={({ item, index }) => (
-                <View
-                  style={[
-                    styles.countryRow,
-                    {
-                      backgroundColor: colors.card,
-                      borderColor: colors.border,
-                    },
-                  ]}
+                <View style={{ width: 32 }} />
+                <CustomText
+                  variant="h2"
+                  style={{
+                    color: colors.textPrimary,
+                    flex: 1,
+                    textAlign: "center",
+                  }}
                 >
+                  {visibleSheet === "countries"
+                    ? "Countries Visited"
+                    : "Cities Visited"}
+                </CustomText>
+                <TouchableOpacity onPress={closeSheet} style={styles.closeBtn}>
+                  <Ionicons name="close" size={22} color={colors.textPrimary} />
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* List content */}
+            {visibleSheet === "countries" ? (
+              visitedCountries.length === 0 ? (
+                <SheetEmpty
+                  colors={colors}
+                  icon="earth-outline"
+                  label="No countries visited yet"
+                  sub="Mark countries as visited while exploring"
+                />
+              ) : (
+                <FlatList
+                  data={visitedCountries}
+                  keyExtractor={(item) => item}
+                  contentContainerStyle={styles.sheetList}
+                  renderItem={({ item, index }) => (
+                    <View
+                      style={[
+                        styles.sheetRow,
+                        {
+                          backgroundColor: colors.background,
+                          borderColor: colors.border,
+                        },
+                      ]}
+                    >
+                      <View
+                        style={[
+                          styles.checkCircle,
+                          { backgroundColor: "#D1FAE5" },
+                        ]}
+                      >
+                        <Ionicons name="checkmark" size={15} color="#10B981" />
+                      </View>
+                      <CustomText
+                        variant="body"
+                        style={[styles.rowName, { color: colors.textPrimary }]}
+                      >
+                        {item}
+                      </CustomText>
+                      <CustomText
+                        variant="small"
+                        style={{ color: colors.textMuted }}
+                      >
+                        #{index + 1}
+                      </CustomText>
+                    </View>
+                  )}
+                />
+              )
+            ) : visitedCities.length === 0 ? (
+              <SheetEmpty
+                colors={colors}
+                icon="business-outline"
+                label="No cities visited yet"
+                sub="Mark cities as visited while exploring"
+              />
+            ) : (
+              <FlatList
+                data={visitedCities}
+                keyExtractor={(item) => `${item.name}-${item.country}`}
+                contentContainerStyle={styles.sheetList}
+                renderItem={({ item, index }) => (
                   <View
                     style={[
-                      styles.checkCircle,
-                      { backgroundColor: "#D1FAE5" },
+                      styles.sheetRow,
+                      {
+                        backgroundColor: colors.background,
+                        borderColor: colors.border,
+                      },
                     ]}
                   >
-                    <Ionicons name="checkmark" size={15} color="#10B981" />
+                    <View
+                      style={[
+                        styles.checkCircle,
+                        { backgroundColor: "#DBEAFE" },
+                      ]}
+                    >
+                      <Ionicons name="checkmark" size={15} color="#3B82F6" />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <CustomText
+                        variant="body"
+                        style={{ color: colors.textPrimary, fontWeight: "500" }}
+                      >
+                        {item.name}
+                      </CustomText>
+                      <CustomText
+                        variant="small"
+                        style={{ color: colors.textSecondary }}
+                      >
+                        {item.country}
+                      </CustomText>
+                    </View>
+                    <CustomText
+                      variant="small"
+                      style={{ color: colors.textMuted }}
+                    >
+                      #{index + 1}
+                    </CustomText>
                   </View>
-                  <CustomText
-                    variant="body"
-                    style={[styles.countryName, { color: colors.textPrimary }]}
-                  >
-                    {item}
-                  </CustomText>
-                  <CustomText
-                    variant="small"
-                    style={{ color: colors.textMuted }}
-                  >
-                    #{index + 1}
-                  </CustomText>
-                </View>
-              )}
-            />
-          )}
-        </View>
-      </Modal>
+                )}
+              />
+            )}
+          </Animated.View>
+        </>
+      )}
+    </View>
+  );
+}
+
+function SheetEmpty({ colors, icon, label, sub }) {
+  return (
+    <View style={styles.emptyState}>
+      <Ionicons name={icon} size={72} color={colors.textMuted} />
+      <CustomText
+        variant="h2"
+        style={[styles.emptyTitle, { color: colors.textSecondary }]}
+      >
+        {label}
+      </CustomText>
+      <CustomText
+        variant="body"
+        style={[styles.emptySubtitle, { color: colors.textMuted }]}
+      >
+        {sub}
+      </CustomText>
     </View>
   );
 }
@@ -368,7 +512,7 @@ const styles = StyleSheet.create({
   statLabel: { marginTop: 3, fontWeight: "500" },
   statDivider: { width: 1, height: 36 },
 
-  /* Settings section */
+  /* Settings */
   sectionTitle: {
     marginTop: 24,
     marginBottom: 8,
@@ -411,13 +555,44 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  /* Modal */
-  modalContainer: { flex: 1 },
-  modalHeader: {
+  /* Overlay */
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "rgba(0,0,0,0.45)",
+    zIndex: 10,
+  },
+
+  /* Bottom sheet */
+  sheet: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: SHEET_HEIGHT,
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+    zIndex: 11,
+    overflow: "hidden",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+    elevation: 20,
+  },
+  dragArea: { paddingBottom: 4 },
+  dragHandle: {
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    alignSelf: "center",
+    marginTop: 10,
+    marginBottom: 6,
+  },
+  sheetHeader: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingVertical: 12,
     borderBottomWidth: 1,
   },
   closeBtn: {
@@ -426,8 +601,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  modalList: { padding: 16, gap: 10 },
-  countryRow: {
+  sheetList: { padding: 16, gap: 10 },
+  sheetRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
@@ -442,7 +617,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  countryName: { flex: 1, fontWeight: "500" },
+  rowName: { flex: 1, fontWeight: "500" },
 
   /* Empty state */
   emptyState: {
@@ -450,7 +625,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    paddingBottom: 60,
+    paddingBottom: 40,
   },
   emptyTitle: { marginTop: 8, fontWeight: "700" },
   emptySubtitle: { textAlign: "center", paddingHorizontal: 40 },

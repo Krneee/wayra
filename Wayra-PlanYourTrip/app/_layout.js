@@ -15,11 +15,11 @@ function TabsWithTheme() {
       <TripsProvider>
         <Tabs
           screenOptions={{
-            tabBarActiveTintColor: colors.black,
-            tabBarInactiveTintColor: colors.white,
+            tabBarActiveTintColor: colors.primary,
+            tabBarInactiveTintColor: "#FFFFFF",
             headerShown: false,
             tabBarStyle: {
-              backgroundColor: "#B6D0E2",
+              backgroundColor: colors.header,
               paddingTop: 20,
             },
           }}

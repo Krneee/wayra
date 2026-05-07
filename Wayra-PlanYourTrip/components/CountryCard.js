@@ -14,12 +14,14 @@ import { Link } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useWishlist } from "../Context/WishlistContext";
 import { TouchableOpacity } from "react-native";
+import { useTheme } from "../Context/ThemeContext";
 
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
   const { toggleWishlist, isWishlisted } = useWishlist();
+  const { colors } = useTheme();
 
   useEffect(() => {
     fetch(
@@ -57,12 +59,12 @@ export default function CountryCard() {
   return (
     <View style={{ flex: 1 }}>
       <TitleHeader title="Explore the World" />
-      <View style={styles.searchWrapper}>
+      <View style={[styles.searchWrapper, { backgroundColor: colors.card }]}>
         <Text style={styles.searchIcon}>🔍</Text>
         <TextInput
-          style={styles.searchInput}
+          style={[styles.searchInput, { color: colors.textPrimary }]}
           placeholder="Search for a country..."
-          placeholderTextColor="#aaa"
+          placeholderTextColor={colors.textMuted}
           value={search}
           onChangeText={(text) => setSearch(text)}
           clearButtonMode="while-editing"

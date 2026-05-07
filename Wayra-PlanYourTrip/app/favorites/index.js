@@ -15,6 +15,7 @@ import Header from "../../components/Header";
 import { useWishlist } from "../../Context/WishlistContext";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { Ionicons } from "@expo/vector-icons";
+import { useTheme } from "../../Context/ThemeContext";
 
 const CARD_WIDTH = (Dimensions.get("window").width - 36) / 2;
 
@@ -22,30 +23,31 @@ export default function Favorites() {
   const [activeTab, setActiveTab] = useState("countries");
   const { wishlist, toggleWishlist, isLoading: countriesLoading } = useWishlist();
   const { cityWishlist, toggleCityWishlist, isLoading: citiesLoading } = useCityWishlist();
+  const { colors } = useTheme();
 
   const isLoading = activeTab === "countries" ? countriesLoading : citiesLoading;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Header title="Wishlist" />
 
       {/* Tab switcher */}
-      <View style={styles.tabRow}>
+      <View style={[styles.tabRow, { backgroundColor: colors.border }]}>
         <TouchableOpacity
-          style={[styles.tab, activeTab === "countries" && styles.tabActive]}
+          style={[styles.tab, activeTab === "countries" && [styles.tabActive, { backgroundColor: colors.card }]]}
           onPress={() => setActiveTab("countries")}
           activeOpacity={0.8}
         >
-          <Text style={[styles.tabText, activeTab === "countries" && styles.tabTextActive]}>
+          <Text style={[styles.tabText, { color: colors.textSecondary }, activeTab === "countries" && { color: colors.textPrimary }]}>
             Countries
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.tab, activeTab === "cities" && styles.tabActive]}
+          style={[styles.tab, activeTab === "cities" && [styles.tabActive, { backgroundColor: colors.card }]]}
           onPress={() => setActiveTab("cities")}
           activeOpacity={0.8}
         >
-          <Text style={[styles.tabText, activeTab === "cities" && styles.tabTextActive]}>
+          <Text style={[styles.tabText, { color: colors.textSecondary }, activeTab === "cities" && { color: colors.textPrimary }]}>
             Cities
           </Text>
         </TouchableOpacity>
@@ -53,13 +55,13 @@ export default function Favorites() {
 
       {isLoading ? (
         <View style={styles.empty}>
-          <ActivityIndicator size="large" color="#ccc" />
+          <ActivityIndicator size="large" color={colors.textMuted} />
         </View>
       ) : activeTab === "countries" ? (
         wishlist.length === 0 ? (
           <View style={styles.empty}>
-            <Ionicons name="heart-outline" size={48} color="#ccc" />
-            <Text style={styles.emptyText}>No countries saved yet</Text>
+            <Ionicons name="heart-outline" size={48} color={colors.textMuted} />
+            <Text style={[styles.emptyText, { color: colors.textMuted }]}>No countries saved yet</Text>
           </View>
         ) : (
           <FlatList
@@ -113,8 +115,8 @@ export default function Favorites() {
         )
       ) : cityWishlist.length === 0 ? (
         <View style={styles.empty}>
-          <Ionicons name="heart-outline" size={48} color="#ccc" />
-          <Text style={styles.emptyText}>No cities saved yet</Text>
+          <Ionicons name="heart-outline" size={48} color={colors.textMuted} />
+          <Text style={[styles.emptyText, { color: colors.textMuted }]}>No cities saved yet</Text>
         </View>
       ) : (
         <FlatList
@@ -176,7 +178,6 @@ export default function Favorites() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
   },
 
   // Tab switcher

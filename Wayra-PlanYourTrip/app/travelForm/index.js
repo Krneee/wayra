@@ -19,10 +19,12 @@ import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { useVisited } from "../../Context/VisitedContext";
 import { Modal, FlatList } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { useTheme } from "../../Context/ThemeContext";
 
 export default function TravelForm() {
   const router = useRouter();
   const { trips, addTrip, updateTrip } = useTrips();
+  const { colors } = useTheme();
   // Form state: destination and dates
   const [where, setWhere] = useState("");
   const [fromDate, setFromDate] = useState("");
@@ -209,7 +211,7 @@ export default function TravelForm() {
   }
 
   return (
-    <View style={styles.page}>
+    <View style={[styles.page, { backgroundColor: colors.background }]}>
       <Header
         title="Travel Form"
         leftButton={{
@@ -221,7 +223,7 @@ export default function TravelForm() {
       <ScrollView
         contentContainerStyle={[
           styles.container,
-          { flexGrow: 1, paddingBottom: Platform.OS === "ios" ? 160 : 260 },
+          { flexGrow: 1, paddingBottom: Platform.OS === "ios" ? 160 : 260, backgroundColor: colors.background },
         ]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -371,11 +373,11 @@ export default function TravelForm() {
         onRequestClose={() => setPostSaveModalVisible(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalCard, { padding: 16 }]}>
-            <Text style={{ fontWeight: "700", fontSize: 16, marginBottom: 8 }}>
-              Trip saved! 🎉
+          <View style={[styles.modalCard, { padding: 16, backgroundColor: colors.card }]}>
+            <Text style={{ fontWeight: "700", fontSize: 16, marginBottom: 8, color: colors.textPrimary }}>
+              Trip saved!
             </Text>
-            <Text style={{ color: "#555", marginBottom: 12 }}>
+            <Text style={{ color: colors.textSecondary, marginBottom: 12 }}>
               Do you want to remove {savedWhere} from your favourites or mark it as visited?
             </Text>
 
@@ -418,7 +420,7 @@ export default function TravelForm() {
                   }}
                 />
               </TouchableOpacity>
-              <Text>Mark as visited (keep)</Text>
+              <Text style={{ color: colors.textPrimary }}>Mark as visited (keep)</Text>
             </View>
 
             <View style={styles.modalButtonsRow}>
@@ -463,13 +465,14 @@ export default function TravelForm() {
         onRequestClose={() => setFavModalVisible(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
+          <View style={[styles.modalCard, { backgroundColor: colors.card }]}>
             <View style={styles.modalHeader}>
               <TouchableOpacity onPress={() => setFavTab("countries")}>
                 <Text
                   style={[
                     styles.modalTab,
-                    favTab === "countries" && styles.modalTabActive,
+                    { color: colors.textSecondary },
+                    favTab === "countries" && [styles.modalTabActive, { color: colors.textPrimary }],
                   ]}
                 >
                   Countries
@@ -479,7 +482,8 @@ export default function TravelForm() {
                 <Text
                   style={[
                     styles.modalTab,
-                    favTab === "cities" && styles.modalTabActive,
+                    { color: colors.textSecondary },
+                    favTab === "cities" && [styles.modalTabActive, { color: colors.textPrimary }],
                   ]}
                 >
                   Cities
@@ -510,7 +514,7 @@ export default function TravelForm() {
                     setFavModalVisible(false);
                   }}
                 >
-                  <Text style={styles.favText} numberOfLines={1}>
+                  <Text style={[styles.favText, { color: colors.textPrimary }]} numberOfLines={1}>
                     {favTab === "countries"
                       ? item.name.common
                       : `${item.name}, ${item.country}`}
