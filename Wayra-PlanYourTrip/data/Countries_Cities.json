@@ -1191,7 +1191,14 @@
           ],
           "description": "Chengdu is the home of the giant panda and Sichuan's fiery cuisine. The Chengdu Research Base of Giant Panda Breeding, the old Jinli Street, and the tea house culture make it one of China's most loveable cities.",
           "googleMaps": "https://maps.google.com/?q=Chengdu,China"
-        },
+        }
+      ]
+    },
+    {
+      "iso2": "HK",
+      "iso3": "HKG",
+      "country": "Hong Kong",
+      "cities": [
         {
           "name": "Hong Kong",
           "photo": "https://images.pexels.com/photos/34254219/pexels-photo-34254219.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -1201,8 +1208,30 @@
             "Gastronomy",
             "Culture"
           ],
-          "description": "Hong Kong's legendary skyline, Victoria Harbour, dim sum culture, world-class shopping, and the contrast of gleaming skyscrapers beside ancient temples make it one of Asia's most exhilarating destinations.",
-          "googleMaps": "https://maps.google.com/?q=Hong+Kong,China"
+          "description": "Hong Kong is a vibrant global city known for its dramatic skyline, Victoria Harbour, dim sum culture, neon-lit streets, and mix of modernity and tradition.",
+          "googleMaps": "https://maps.google.com/?q=Hong+Kong"
+        },
+        {
+          "name": "Kowloon",
+          "photo": "https://images.pexels.com/photos/34254219/pexels-photo-34254219.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "category": [
+            "Metropolis",
+            "Markets",
+            "Culture"
+          ],
+          "description": "Kowloon is the dense, energetic heart of Hong Kong famous for its street markets, waterfront promenade, and vibrant food scene.",
+          "googleMaps": "https://maps.google.com/?q=Kowloon,Hong+Kong"
+        },
+        {
+          "name": "Lantau Island",
+          "photo": "https://images.pexels.com/photos/34254219/pexels-photo-34254219.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "category": [
+            "Nature",
+            "Spiritual",
+            "Adventure"
+          ],
+          "description": "Lantau Island is Hong Kong's largest island, home to the Tian Tan Buddha, peaceful fishing villages, and scenic hiking trails.",
+          "googleMaps": "https://maps.google.com/?q=Lantau+Island,Hong+Kong"
         }
       ]
     },
