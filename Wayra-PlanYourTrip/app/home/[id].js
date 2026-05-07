@@ -153,6 +153,7 @@ function CitiesSection({ countryName, cca2, router }) {
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
   const { toggleVisitedCity, isVisitedCity } = useVisited();
   const { colors } = useTheme();
+  // Checks if city equals country
   const countryEntry = citiesData.data.find(
     (c) => (cca2 && c.iso2 === cca2) || c.country === countryName
   );

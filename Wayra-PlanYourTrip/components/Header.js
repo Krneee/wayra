@@ -5,14 +5,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../Context/ThemeContext';
 
 export default function Header({ title, leftButton }) {
-    const { colors } = useTheme();
+    const { colors, isDark } = useTheme();
     return (
         <SafeAreaView edges={['top']} style={[styles.safeArea, { backgroundColor: colors.header }]}>
             <View style={[styles.container, { backgroundColor: colors.header }]}>
                 <View style={styles.side}>
                     {leftButton ? (
                         <TouchableOpacity onPress={leftButton.onPress} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                            <Ionicons name={leftButton.icon} size={22} color={colors.textPrimary} />
+                            <Ionicons name={leftButton.icon} size={22} color={isDark ? "#FFFFFF" : colors.textPrimary} />
                         </TouchableOpacity>
                     ) : null}
                 </View>
