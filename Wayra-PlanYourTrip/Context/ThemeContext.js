@@ -6,13 +6,14 @@ const lightColors = {
     background: "#F9FAFB",
     white: "#FFFFFF",
     black: "#111827",
-    primary: "#6366F1", // modern cool indigo
-    secondary: "#EEF2FF", // extremely subtle backdrop for tags
+    primary: "#6366F1",
+    secondary: "#EEF2FF",
     textPrimary: "#111827",
     textSecondary: "#6B7280",
     textMuted: "#9CA3AF",
-    border: "#E5E7EB", // very soft borders
+    border: "#E5E7EB",
     card: "#FFFFFF",
+    header: "#B6D0E2",
 };
 
 const darkColors = {
@@ -26,6 +27,7 @@ const darkColors = {
     textMuted: "#6B7280",
     border: "#1F2937",
     card: "#111827",
+    header: "#1a2e4a",
 };
 
 const ThemeContext = createContext({

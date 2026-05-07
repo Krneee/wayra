@@ -2,11 +2,13 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomText from './CustomText';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '../Context/ThemeContext';
 
 export default function Header({ title, leftButton }) {
+    const { colors } = useTheme();
     return (
-        <SafeAreaView edges={['top']} style={styles.safeArea}>
-            <View style={styles.container}>
+        <SafeAreaView edges={['top']} style={[styles.safeArea, { backgroundColor: colors.header }]}>
+            <View style={[styles.container, { backgroundColor: colors.header }]}>
                 <View style={styles.side}>
                     {leftButton ? (
                         <TouchableOpacity onPress={leftButton.onPress} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
@@ -15,7 +17,7 @@ export default function Header({ title, leftButton }) {
                     ) : null}
                 </View>
 
-                <CustomText variant="header" style={styles.title}>
+                <CustomText variant="header" style={[styles.title, { color: colors.textPrimary }]}>
                     Wayra - {title}
                 </CustomText>
 
@@ -26,14 +28,11 @@ export default function Header({ title, leftButton }) {
 }
 
 const styles = StyleSheet.create({
-    safeArea: {
-        backgroundColor: '#B6D0E2',
-    },
+    safeArea: {},
     container: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#B6D0E2',
         paddingVertical: 14,
         paddingHorizontal: 12,
     },
@@ -41,7 +40,6 @@ const styles = StyleSheet.create({
     title: {
         flex: 1,
         textAlign: 'center',
-        color: '#1a1a2e',
         letterSpacing: 0.5,
     },
 });

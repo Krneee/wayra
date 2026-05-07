@@ -1,13 +1,12 @@
-import { View, Text, StyleSheet, Image, FlatList } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, StyleSheet } from "react-native";
 import Header from "../../components/Header";
-import TitleHeader from "../../components/Titel";
 import CountryCard from "../../components/CountryCard";
+import { useTheme } from "../../Context/ThemeContext";
 
 export default function Home() {
-
+  const { colors } = useTheme();
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <Header title="Home" />
       <View style={styles.content}>
         <CountryCard />
@@ -17,25 +16,6 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#333",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  screen: {
-    flex: 1,
-    backgroundColor: "#ffffff",
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: 16,
-    paddingTop: 12,
-  },
+  screen: { flex: 1 },
+  content: { flex: 1, paddingHorizontal: 16, paddingTop: 12 },
 });

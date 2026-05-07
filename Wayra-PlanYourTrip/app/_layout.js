@@ -1,12 +1,12 @@
 import { Tabs } from "expo-router";
-import { useTheme } from "../Context/ThemeContext";
+import { useTheme, ThemeProvider } from "../Context/ThemeContext";
 import { WishlistProvider } from "../Context/WishlistContext";
 import { CityWishlistProvider } from "../Context/CityWishlistContext";
 import { VisitedProvider } from "../Context/VisitedContext";
 import { Ionicons } from "@expo/vector-icons";
 import { TripsProvider } from "../Context/TripsContext";
 
-export default function TabsLayout() {
+function TabsWithTheme() {
   const { colors } = useTheme();
   return (
     <WishlistProvider>
@@ -15,11 +15,11 @@ export default function TabsLayout() {
       <TripsProvider>
         <Tabs
           screenOptions={{
-            tabBarActiveTintColor: colors.black,
-            tabBarInactiveTintColor: colors.white,
+            tabBarActiveTintColor: colors.primary,
+            tabBarInactiveTintColor: "#FFFFFF",
             headerShown: false,
             tabBarStyle: {
-              backgroundColor: "#B6D0E2",
+              backgroundColor: colors.header,
               paddingTop: 20,
             },
           }}
@@ -74,5 +74,13 @@ export default function TabsLayout() {
       </VisitedProvider>
       </CityWishlistProvider>
     </WishlistProvider>
+  );
+}
+
+export default function TabsLayout() {
+  return (
+    <ThemeProvider>
+      <TabsWithTheme />
+    </ThemeProvider>
   );
 }
