@@ -8,14 +8,19 @@ import {
   Animated,
   PanResponder,
   Dimensions,
+  TextInput,
+  Image,
+  Alert,
 } from "react-native";
 import Header from "../../components/Header";
 import { useTheme } from "../../Context/ThemeContext";
 import { useVisited } from "../../Context/VisitedContext";
 import { useTrips } from "../../Context/TripsContext";
+import { useUser } from "../../Context/UserContext";
 import { Ionicons } from "@expo/vector-icons";
 import CustomText from "../../components/CustomText";
 import { useState, useRef, useCallback } from "react";
+import * as ImagePicker from "expo-image-picker";
 
 const SHEET_HEIGHT = Dimensions.get("window").height * 0.72;
 
@@ -23,7 +28,11 @@ export default function Profile() {
   const { isDark, toggleTheme, colors } = useTheme();
   const { visitedCountries, visitedCities } = useVisited();
   const { trips } = useTrips();
-  const [visibleSheet, setVisibleSheet] = useState(null); // 'countries' | 'cities' | null
+  const { username, profilePhoto, setUsername, setProfilePhoto } = useUser();
+
+  const [visibleSheet, setVisibleSheet] = useState(null);
+  const [editingName, setEditingName] = useState(false);
+  const [draftName, setDraftName] = useState("");
 
   const sheetY = useRef(new Animated.Value(SHEET_HEIGHT)).current;
 
@@ -77,6 +86,37 @@ export default function Profile() {
     })
   ).current;
 
+  async function pickProfilePhoto() {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== "granted") {
+      Alert.alert(
+        "Permission required",
+        "Please allow access to your photo library to set a profile picture.",
+      );
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+    if (!result.canceled) {
+      setProfilePhoto(result.assets[0].uri);
+    }
+  }
+
+  function startEditName() {
+    setDraftName(username);
+    setEditingName(true);
+  }
+
+  function saveName() {
+    const trimmed = draftName.trim();
+    if (trimmed.length > 0) setUsername(trimmed);
+    setEditingName(false);
+  }
+
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <Header title="Profile" />
@@ -85,20 +125,70 @@ export default function Profile() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         scrollEnabled={visibleSheet === null}
+        keyboardShouldPersistTaps="handled"
       >
         {/* Profile Card */}
         <View style={[styles.profileCard, { backgroundColor: colors.card }]}>
-          <View style={[styles.avatarRing, { borderColor: colors.primary }]}>
-            <View style={[styles.avatar, { backgroundColor: colors.secondary }]}>
-              <Ionicons name="person" size={44} color={colors.primary} />
+          {/* Avatar — tap to change photo */}
+          <TouchableOpacity onPress={pickProfilePhoto} activeOpacity={0.8} style={styles.avatarWrapper}>
+            <View style={[styles.avatarRing, { borderColor: colors.primary }]}>
+              {profilePhoto ? (
+                <Image source={{ uri: profilePhoto }} style={styles.avatarImage} />
+              ) : (
+                <View style={[styles.avatar, { backgroundColor: colors.secondary }]}>
+                  <Ionicons name="person" size={44} color={colors.primary} />
+                </View>
+              )}
             </View>
-          </View>
-          <CustomText
-            variant="h1"
-            style={[styles.profileName, { color: colors.textPrimary }]}
-          >
-            Traveler
-          </CustomText>
+            {/* Camera badge */}
+            <View style={[styles.cameraBadge, { backgroundColor: colors.primary }]}>
+              <Ionicons name="camera" size={13} color="#fff" />
+            </View>
+          </TouchableOpacity>
+
+          {/* Username — tap to edit */}
+          {editingName ? (
+            <View style={styles.nameEditRow}>
+              <TextInput
+                value={draftName}
+                onChangeText={setDraftName}
+                autoFocus
+                returnKeyType="done"
+                onSubmitEditing={saveName}
+                style={[
+                  styles.nameInput,
+                  {
+                    color: colors.textPrimary,
+                    borderColor: colors.primary,
+                    backgroundColor: colors.secondary,
+                  },
+                ]}
+              />
+              <TouchableOpacity onPress={saveName} style={styles.nameConfirm}>
+                <Ionicons name="checkmark-circle" size={30} color={colors.primary} />
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <TouchableOpacity
+              onPress={startEditName}
+              style={styles.nameRow}
+              activeOpacity={0.7}
+            >
+              <CustomText
+                variant="h1"
+                style={[styles.profileName, { color: colors.textPrimary }]}
+              >
+                {username}
+              </CustomText>
+              <Ionicons
+                name="pencil"
+                size={15}
+                color={colors.textMuted}
+                style={styles.pencilIcon}
+              />
+            </TouchableOpacity>
+          )}
+
           <View style={[styles.badgePill, { backgroundColor: colors.secondary }]}>
             <Ionicons name="earth" size={13} color={colors.primary} />
             <CustomText
@@ -291,7 +381,6 @@ export default function Profile() {
               },
             ]}
           >
-            {/* Drag handle + header — pan responder lives here */}
             <View {...panResponder.panHandlers} style={styles.dragArea}>
               <View
                 style={[styles.dragHandle, { backgroundColor: colors.border }]}
@@ -305,15 +394,9 @@ export default function Profile() {
                 <View style={{ width: 32 }} />
                 <CustomText
                   variant="h2"
-                  style={{
-                    color: colors.textPrimary,
-                    flex: 1,
-                    textAlign: "center",
-                  }}
+                  style={{ color: colors.textPrimary, flex: 1, textAlign: "center" }}
                 >
-                  {visibleSheet === "countries"
-                    ? "Countries Visited"
-                    : "Cities Visited"}
+                  {visibleSheet === "countries" ? "Countries Visited" : "Cities Visited"}
                 </CustomText>
                 <TouchableOpacity onPress={closeSheet} style={styles.closeBtn}>
                   <Ionicons name="close" size={22} color={colors.textPrimary} />
@@ -321,7 +404,6 @@ export default function Profile() {
               </View>
             </View>
 
-            {/* List content */}
             {visibleSheet === "countries" ? (
               visitedCountries.length === 0 ? (
                 <SheetEmpty
@@ -339,18 +421,10 @@ export default function Profile() {
                     <View
                       style={[
                         styles.sheetRow,
-                        {
-                          backgroundColor: colors.background,
-                          borderColor: colors.border,
-                        },
+                        { backgroundColor: colors.background, borderColor: colors.border },
                       ]}
                     >
-                      <View
-                        style={[
-                          styles.checkCircle,
-                          { backgroundColor: "#D1FAE5" },
-                        ]}
-                      >
+                      <View style={[styles.checkCircle, { backgroundColor: "#D1FAE5" }]}>
                         <Ionicons name="checkmark" size={15} color="#10B981" />
                       </View>
                       <CustomText
@@ -359,10 +433,7 @@ export default function Profile() {
                       >
                         {item}
                       </CustomText>
-                      <CustomText
-                        variant="small"
-                        style={{ color: colors.textMuted }}
-                      >
+                      <CustomText variant="small" style={{ color: colors.textMuted }}>
                         #{index + 1}
                       </CustomText>
                     </View>
@@ -385,18 +456,10 @@ export default function Profile() {
                   <View
                     style={[
                       styles.sheetRow,
-                      {
-                        backgroundColor: colors.background,
-                        borderColor: colors.border,
-                      },
+                      { backgroundColor: colors.background, borderColor: colors.border },
                     ]}
                   >
-                    <View
-                      style={[
-                        styles.checkCircle,
-                        { backgroundColor: "#DBEAFE" },
-                      ]}
-                    >
+                    <View style={[styles.checkCircle, { backgroundColor: "#DBEAFE" }]}>
                       <Ionicons name="checkmark" size={15} color="#3B82F6" />
                     </View>
                     <View style={{ flex: 1 }}>
@@ -406,17 +469,11 @@ export default function Profile() {
                       >
                         {item.name}
                       </CustomText>
-                      <CustomText
-                        variant="small"
-                        style={{ color: colors.textSecondary }}
-                      >
+                      <CustomText variant="small" style={{ color: colors.textSecondary }}>
                         {item.country}
                       </CustomText>
                     </View>
-                    <CustomText
-                      variant="small"
-                      style={{ color: colors.textMuted }}
-                    >
+                    <CustomText variant="small" style={{ color: colors.textMuted }}>
                       #{index + 1}
                     </CustomText>
                   </View>
@@ -452,7 +509,11 @@ function SheetEmpty({ colors, icon, label, sub }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { paddingHorizontal: 16, paddingBottom: 40, paddingTop: 8 },
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 40,
+    paddingTop: 8,
+  },
 
   /* Profile card */
   profileCard: {
@@ -467,6 +528,10 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 3,
   },
+  avatarWrapper: {
+    position: "relative",
+    marginBottom: 4,
+  },
   avatarRing: {
     width: 96,
     height: 96,
@@ -474,15 +539,60 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     justifyContent: "center",
     alignItems: "center",
+    overflow: "hidden",
   },
   avatar: {
-    width: 86,
-    height: 86,
-    borderRadius: 43,
+    width: 90,
+    height: 90,
+    borderRadius: 45,
     justifyContent: "center",
     alignItems: "center",
   },
-  profileName: { marginTop: 14, fontWeight: "700" },
+  avatarImage: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+  },
+  cameraBadge: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 2,
+    borderColor: "#fff",
+  },
+
+  /* Name editing */
+  nameRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 14,
+  },
+  profileName: { fontWeight: "700" },
+  pencilIcon: { marginLeft: 7, marginTop: 2 },
+  nameEditRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 14,
+    gap: 8,
+  },
+  nameInput: {
+    fontSize: 20,
+    fontWeight: "700",
+    borderWidth: 1.5,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    minWidth: 140,
+    textAlign: "center",
+  },
+  nameConfirm: { padding: 2 },
+
+  /* Badge pill */
   badgePill: {
     flexDirection: "row",
     alignItems: "center",
@@ -490,7 +600,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 20,
-    marginTop: 8,
+    marginTop: 10,
   },
   badgeLabel: { fontWeight: "600" },
 

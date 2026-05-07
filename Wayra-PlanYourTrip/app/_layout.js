@@ -5,6 +5,7 @@ import { CityWishlistProvider } from "../Context/CityWishlistContext";
 import { VisitedProvider } from "../Context/VisitedContext";
 import { Ionicons } from "@expo/vector-icons";
 import { TripsProvider } from "../Context/TripsContext";
+import { UserProvider } from "../Context/UserContext";
 
 function TabsWithTheme() {
   const { colors } = useTheme();
@@ -80,7 +81,9 @@ function TabsWithTheme() {
 export default function TabsLayout() {
   return (
     <ThemeProvider>
-      <TabsWithTheme />
+      <UserProvider>
+        <TabsWithTheme />
+      </UserProvider>
     </ThemeProvider>
   );
 }
