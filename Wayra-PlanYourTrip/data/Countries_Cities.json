@@ -4634,6 +4634,27 @@
           ],
           "description": "Geneva is Switzerland's most international city — the Jet d'Eau fountain on Lake Geneva, CERN particle physics laboratory, the UN European headquarters, Old Town of cathedral and Calvin's church, and extraordinary watchmaking heritage.",
           "googleMaps": "https://maps.google.com/?q=Geneva,Switzerland"
+        },
+        {
+          "name": "Berne",
+          "photo": "https://foxtrail.ch/wp-content/uploads/2024/02/iStock-1745222287.jpg",
+          "category": [
+            "Historical City",
+            "Culture",
+            "Romantic"
+          ],
+          "description": "Berne, Switzerland's federal capital, is a UNESCO World Heritage city of medieval arcaded streets, the iconic clock tower Zytglogge, the Bear Park, and the Paul Klee Centre — all set on a dramatic peninsula in the Aare river.",
+          "googleMaps": "https://maps.google.com/?q=Berne,Switzerland"
+        },
+        {
+          "name": "St. Gallen",
+          "photo": "https://st.gallen-bodensee.ch/assets/images/b/Keystory%202022%20Stiftsbezirk%201-chjj6cgaef8nw6k-76zc9671mcm2wxs.jpg",
+          "category": [
+            "Historical City",
+            "Culture"
+          ],
+          "description": "St. Gallen is home to one of the world's oldest and most magnificent libraries — the Abbey Library, a UNESCO World Heritage Site. The medieval old town with its ornately painted oriel windows and the grand cathedral make it a hidden gem of eastern Switzerland.",
+          "googleMaps": "https://maps.google.com/?q=St.+Gallen,Switzerland"
         }
       ]
     },
