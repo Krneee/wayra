@@ -12,12 +12,17 @@ export const TripsProvider = ({ children }) => {
   const [trips, setTrips] = useState([]);
 
   useEffect(() => {
-    AsyncStorage.getItem("trips").then((val) => {
-      if (val) setTrips(JSON.parse(val));
-    });
+    AsyncStorage.getItem("trips")
+      .then((val) => {
+        if (val) {
+          try { setTrips(JSON.parse(val)); } catch {}
+        }
+      })
+      .catch(() => {});
   }, []);
 
-  const persist = (next) => AsyncStorage.setItem("trips", JSON.stringify(next));
+  const persist = (next) =>
+    AsyncStorage.setItem("trips", JSON.stringify(next)).catch(() => {});
 
   const addTrip = (trip) => {
     setTrips((prev) => {

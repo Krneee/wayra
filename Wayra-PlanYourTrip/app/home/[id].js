@@ -28,21 +28,29 @@ export default function CountryDetail() {
 
   useEffect(() => {
     if (!id) return;
+    const controller = new AbortController();
     const q = encodeURIComponent(id);
     setLoading(true);
     fetch(
       `https://restcountries.com/v3.1/name/${q}?fullText=true&fields=name,capital,flags,currencies,languages,region,population,cca2,cca3`,
+      { signal: controller.signal },
     )
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((json) => {
         if (Array.isArray(json) && json.length) setCountry(json[0]);
         else setCountry(null);
       })
       .catch((err) => {
-        console.error(err);
-        setCountry(null);
+        if (err.name !== "AbortError") {
+          console.error(err);
+          setCountry(null);
+        }
       })
       .finally(() => setLoading(false));
+    return () => controller.abort();
   }, [id]);
 
   if (loading) {

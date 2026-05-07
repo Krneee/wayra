@@ -60,6 +60,7 @@ export default function CityDetail() {
   const [weatherError, setWeatherError] = useState(null);
 
   useEffect(() => {
+    // Find city data from our local JSON file based on name and country parameters
     const countryEntry = citiesData.data.find((c) => c.country === country);
     const cityEntry = countryEntry?.cities.find((c) => c.name === name);
     setCity(cityEntry ?? null);
@@ -67,13 +68,16 @@ export default function CityDetail() {
 
   useEffect(() => {
     if (!name) return;
+    const controller = new AbortController();
     async function fetchWeatherData() {
       setWeatherLoading(true);
       setWeatherError(null);
       try {
         const geoRes = await fetch(
           `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=en&format=json`,
+          { signal: controller.signal },
         );
+        if (!geoRes.ok) throw new Error(`HTTP ${geoRes.status}`);
         const geoData = await geoRes.json();
         if (!geoData.results?.length) throw new Error("Location not found");
 
@@ -82,16 +86,21 @@ export default function CityDetail() {
 
         const weatherRes = await fetch(
           `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&timezone=${encodeURIComponent(tz)}`,
+          { signal: controller.signal },
         );
+        if (!weatherRes.ok) throw new Error(`HTTP ${weatherRes.status}`);
         const weatherData = await weatherRes.json();
         setWeather(weatherData.current_weather);
       } catch (e) {
-        setWeatherError("Weather data unavailable");
+        if (e.name !== "AbortError") {
+          setWeatherError("Weather data unavailable");
+        }
       } finally {
-        setWeatherLoading(false);
+        if (!controller.signal.aborted) setWeatherLoading(false);
       }
     }
     fetchWeatherData();
+    return () => controller.abort();
   }, [name]);
 
   useEffect(() => {
@@ -109,7 +118,7 @@ export default function CityDetail() {
       setLocalTime({ time, day });
     };
     updateTime();
-    const interval = setInterval(updateTime, 60000);
+    const interval = setInterval(updateTime, 60000); // Update every minute
     return () => clearInterval(interval);
   }, [timezone]);
 

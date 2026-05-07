@@ -8,7 +8,7 @@ import {
   Linking,
 } from "react-native";
 import Header from "../../components/Header";
-import { FAB, Icon } from "react-native-paper";
+import { FAB } from "react-native-paper";
 import { useRouter } from "expo-router";
 import TitleHeader from "../../components/Titel";
 import { useEffect, useState } from "react";

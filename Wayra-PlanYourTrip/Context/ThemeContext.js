@@ -40,15 +40,15 @@ export const ThemeProvider = ({ children }) => {
     const [isDark, setIsDark] = useState(false);
 
     useEffect(() => {
-        AsyncStorage.getItem("theme").then((val) => {
-            if (val === "dark") setIsDark(true);
-        });
+        AsyncStorage.getItem("theme")
+            .then((val) => { if (val === "dark") setIsDark(true); })
+            .catch(() => {});
     }, []);
 
     const toggleTheme = () => {
         setIsDark((prev) => {
             const next = !prev;
-            AsyncStorage.setItem("theme", next ? "dark" : "light");
+            AsyncStorage.setItem("theme", next ? "dark" : "light").catch(() => {});
             return next;
         });
     };

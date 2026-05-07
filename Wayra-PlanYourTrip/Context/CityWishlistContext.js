@@ -13,10 +13,14 @@ export const CityWishlistProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    AsyncStorage.getItem("cityWishlist").then((val) => {
-      if (val) setCityWishlist(JSON.parse(val));
-      setIsLoading(false);
-    });
+    AsyncStorage.getItem("cityWishlist")
+      .then((val) => {
+        if (val) {
+          try { setCityWishlist(JSON.parse(val)); } catch {}
+        }
+      })
+      .catch(() => {})
+      .finally(() => setIsLoading(false));
   }, []);
 
   const toggleCityWishlist = (city) => {
@@ -26,7 +30,7 @@ export const CityWishlistProvider = ({ children }) => {
       const next = exists
         ? prev.filter((c) => `${c.name}-${c.country}` !== key)
         : [...prev, city];
-      AsyncStorage.setItem("cityWishlist", JSON.stringify(next));
+      AsyncStorage.setItem("cityWishlist", JSON.stringify(next)).catch(() => {});
       return next;
     });
   };

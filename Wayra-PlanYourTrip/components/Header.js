@@ -12,7 +12,7 @@ export default function Header({ title, leftButton }) {
                 <View style={styles.side}>
                     {leftButton ? (
                         <TouchableOpacity onPress={leftButton.onPress} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                            <Ionicons name={leftButton.icon} size={22} color="#1a1a2e" />
+                            <Ionicons name={leftButton.icon} size={22} color={colors.textPrimary} />
                         </TouchableOpacity>
                     ) : null}
                 </View>

@@ -8,7 +8,7 @@ import {
   Pressable,
   ImageBackground,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import TitleHeader from "./Titel";
 import { Link } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -19,6 +19,7 @@ import { useTheme } from "../Context/ThemeContext";
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);
+  const [fetchError, setFetchError] = useState(false);
   const [search, setSearch] = useState("");
   const { toggleWishlist, isWishlisted } = useWishlist();
   const { colors } = useTheme();
@@ -27,11 +28,33 @@ export default function CountryCard() {
     fetch(
       "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region,cca2,cca3",
     )
-      .then((response) => response.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((json) => setData(json))
-      .catch((error) => console.error(error))
+      .catch((error) => {
+        console.error(error);
+        setFetchError(true);
+      })
       .finally(() => setLoading(false));
   }, []);
+
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return data
+      .filter(
+        (country) =>
+          country.name.common.toLowerCase().includes(query) ||
+          country.cca2?.toLowerCase() === query ||
+          country.cca3?.toLowerCase() === query,
+      )
+      .sort((a, b) => {
+        const aExact = a.name.common.toLowerCase() === query ? 0 : 1;
+        const bExact = b.name.common.toLowerCase() === query ? 0 : 1;
+        return aExact - bExact;
+      });
+  }, [data, search]);
 
   if (isLoading) {
     return (
@@ -42,19 +65,13 @@ export default function CountryCard() {
     );
   }
 
-  const q = search.trim().toLowerCase();
-  const filtered = data
-    .filter(
-      (country) =>
-        country.name.common.toLowerCase().includes(q) ||
-        country.cca2?.toLowerCase() === q ||
-        country.cca3?.toLowerCase() === q,
-    )
-    .sort((a, b) => {
-      const aExact = a.name.common.toLowerCase() === q ? 0 : 1;
-      const bExact = b.name.common.toLowerCase() === q ? 0 : 1;
-      return aExact - bExact;
-    });
+  if (fetchError) {
+    return (
+      <View style={styles.loadingContainer}>
+        <Text style={[styles.loadingText, { color: "#b00" }]}>Could not load countries. Check your connection.</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={{ flex: 1 }}>

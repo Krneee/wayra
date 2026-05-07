@@ -13,10 +13,14 @@ export const WishlistProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    AsyncStorage.getItem("wishlist").then((val) => {
-      if (val) setWishlist(JSON.parse(val));
-      setIsLoading(false);
-    });
+    AsyncStorage.getItem("wishlist")
+      .then((val) => {
+        if (val) {
+          try { setWishlist(JSON.parse(val)); } catch {}
+        }
+      })
+      .catch(() => {})
+      .finally(() => setIsLoading(false));
   }, []);
 
   const toggleWishlist = (country) => {
@@ -25,7 +29,7 @@ export const WishlistProvider = ({ children }) => {
       const next = exists
         ? prev.filter((c) => c.name.common !== country.name.common)
         : [...prev, country];
-      AsyncStorage.setItem("wishlist", JSON.stringify(next));
+      AsyncStorage.setItem("wishlist", JSON.stringify(next)).catch(() => {});
       return next;
     });
   };
