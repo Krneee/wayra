@@ -109,7 +109,13 @@ export default function TravelForm() {
       return;
     }
 
-    // Creating a new trip: add it and show post-save modal for next actions
+    // Show confirmation modal — trip is only saved when the user confirms
+    setSavedWhere(where);
+    setPostSaveModalVisible(true);
+  }
+
+  function finishAndNavigate() {
+    // Save the trip only now that the user has confirmed
     addTrip({
       id: Date.now().toString(),
       where,
@@ -117,13 +123,9 @@ export default function TravelForm() {
       toDate,
       description,
     });
-    setSavedWhere(where);
-    setPostSaveModalVisible(true);
-  }
-
-  function finishAndNavigate() {
     setPostSaveModalVisible(false);
     setPostMarkVisited(false);
+    setSavedWhere("");
     router.push("/travel");
     // reset form
     setWhere("");
@@ -370,12 +372,16 @@ export default function TravelForm() {
         visible={postSaveModalVisible}
         animationType="slide"
         transparent={true}
-        onRequestClose={() => setPostSaveModalVisible(false)}
+        onRequestClose={() => {
+          setPostSaveModalVisible(false);
+          setPostMarkVisited(false);
+          setSavedWhere("");
+        }}
       >
         <View style={styles.modalOverlay}>
           <View style={[styles.modalCard, { padding: 16, backgroundColor: colors.card }]}>
             <Text style={{ fontWeight: "700", fontSize: 16, marginBottom: 8, color: colors.textPrimary }}>
-              Trip saved!
+              Save trip?
             </Text>
             <Text style={{ color: colors.textSecondary, marginBottom: 12 }}>
               Do you want to remove {savedWhere} from your favourites or mark it as visited?
@@ -445,7 +451,11 @@ export default function TravelForm() {
                 <Text style={styles.modalButtonText}>Done</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => setPostSaveModalVisible(false)}
+                onPress={() => {
+                  setPostSaveModalVisible(false);
+                  setPostMarkVisited(false);
+                  setSavedWhere("");
+                }}
                 style={[styles.modalButton, styles.destructiveButton]}
                 activeOpacity={0.85}
               >

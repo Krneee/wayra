@@ -61,7 +61,8 @@ export default function Travel() {
             >
               <View style={styles.ticketHeader}>
                 <Text style={styles.airline}>WAYRA</Text>
-                <Text style={styles.ticketDest}>✈️ {item.where}</Text>
+                {/* If the destination is too long, it will truncate with an ellipsis at the end. */}
+                <Text style={styles.ticketDest} numberOfLines={1} ellipsizeMode="tail">✈️ {item.where}</Text>
                 <Text style={styles.boardingSmall}>BOARDING PASS</Text>
               </View>
 
@@ -212,7 +213,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   airline: { color: "#ffd166", fontWeight: "800", fontSize: 14 },
-  ticketDest: { color: "#fff", fontWeight: "800", fontSize: 16 },
+  ticketDest: { color: "#fff", fontWeight: "800", fontSize: 16, flex: 1, marginHorizontal: 8 },
   boardingSmall: { color: "rgba(255,209,102,0.9)", fontSize: 11 },
   ticketBody: {
     padding: 12,
