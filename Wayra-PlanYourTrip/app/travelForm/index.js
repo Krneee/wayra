@@ -23,15 +23,23 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 export default function TravelForm() {
   const router = useRouter();
   const { trips, addTrip, updateTrip } = useTrips();
+  // Form state: destination and dates
   const [where, setWhere] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [description, setDescription] = useState("");
+  // Favorites modal state
   const [favModalVisible, setFavModalVisible] = useState(false);
   const [favTab, setFavTab] = useState("countries");
   const { wishlist, toggleWishlist } = useWishlist();
   const { cityWishlist, toggleCityWishlist } = useCityWishlist();
-  const { addVisitedCountry, addVisitedCity, removeVisitedCountry, removeVisitedCity } = useVisited();
+  const {
+    addVisitedCountry,
+    addVisitedCity,
+    removeVisitedCountry,
+    removeVisitedCity,
+  } = useVisited();
+
   const [postSaveModalVisible, setPostSaveModalVisible] = useState(false);
   const [postMarkVisited, setPostMarkVisited] = useState(false);
   const [savedWhere, setSavedWhere] = useState("");
@@ -40,7 +48,7 @@ export default function TravelForm() {
   const [tempDate, setTempDate] = useState(new Date());
 
   function openPicker(target) {
-    // Pre-fill picker with already selected date or today
+    // Open the date picker and prefill with existing date (or today)
     const existing = target === "from" ? fromDate : toDate;
     if (existing) {
       const [d, m, y] = existing.split(".");
@@ -58,6 +66,7 @@ export default function TravelForm() {
       if (event.type === "dismissed" || !date) return;
       applyDate(date);
     } else {
+      // On iOS the picker is inline; keep a temp date until confirmed
       if (date) setTempDate(date);
     }
   }
@@ -73,6 +82,7 @@ export default function TravelForm() {
   }
 
   function handlePickerConfirm() {
+    // Apply the temporarily selected date (iOS 'Done' button)
     applyDate(tempDate);
     setPickerVisible(false);
   }
@@ -84,18 +94,20 @@ export default function TravelForm() {
   const { id } = useLocalSearchParams();
 
   function onSave() {
+    // Basic validation
     if (!where.trim() || !fromDate.trim() || !toDate.trim()) {
       alert("Please fill in all required fields: Where, From, and To.");
       return;
     }
+
     if (id) {
-      // Editing an existing trip: just update and navigate back
+      // Editing an existing trip: update and navigate back
       updateTrip(id, { where, fromDate, toDate, description });
       router.push("/travel");
       return;
     }
 
-    // Creating a new trip: add then show post-save modal
+    // Creating a new trip: add it and show post-save modal for next actions
     addTrip({
       id: Date.now().toString(),
       where,
@@ -122,12 +134,18 @@ export default function TravelForm() {
     if (!savedWhere) return;
     // detect city vs country
     if (savedWhere.includes(", ")) {
-      const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+      const [cityName, countryName] = savedWhere
+        .split(", ")
+        .map((s) => s.trim());
       // remove city from cityWishlist if present
-      const exists = cityWishlist.some((c) => c.name === cityName && c.country === countryName);
+      const exists = cityWishlist.some(
+        (c) => c.name === cityName && c.country === countryName,
+      );
       if (exists) toggleCityWishlist({ name: cityName, country: countryName });
     } else {
-      const exists = wishlist.some((c) => c.name && c.name.common === savedWhere);
+      const exists = wishlist.some(
+        (c) => c.name && c.name.common === savedWhere,
+      );
       if (exists) toggleWishlist({ name: { common: savedWhere } });
     }
     finishAndNavigate();
@@ -136,13 +154,21 @@ export default function TravelForm() {
   function handleRemoveAndMarkVisited() {
     if (!savedWhere) return;
     if (savedWhere.includes(", ")) {
-      const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
-      const exists = cityWishlist.some((c) => c.name === cityName && c.country === countryName);
+      const [cityName, countryName] = savedWhere
+        .split(", ")
+        .map((s) => s.trim());
+      const exists = cityWishlist.some(
+        (c) => c.name === cityName && c.country === countryName,
+      );
       if (exists) toggleCityWishlist({ name: cityName, country: countryName });
+      // Also mark the city as visited
       addVisitedCity(cityName, countryName);
     } else {
-      const exists = wishlist.some((c) => c.name && c.name.common === savedWhere);
+      const exists = wishlist.some(
+        (c) => c.name && c.name.common === savedWhere,
+      );
       if (exists) toggleWishlist({ name: { common: savedWhere } });
+      // Mark the country as visited
       addVisitedCountry(savedWhere);
     }
     finishAndNavigate();
@@ -151,7 +177,10 @@ export default function TravelForm() {
   function handleMarkVisitedKeep() {
     if (!savedWhere) return finishAndNavigate();
     if (savedWhere.includes(", ")) {
-      const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+      const [cityName, countryName] = savedWhere
+        .split(", ")
+        .map((s) => s.trim());
+      // Mark visited but keep in favourites
       addVisitedCity(cityName, countryName);
     } else {
       addVisitedCountry(savedWhere);
@@ -212,8 +241,12 @@ export default function TravelForm() {
                 activeOpacity={0.8}
                 onPress={() => setFavModalVisible(true)}
               >
-                <View style={[styles.input, styles.inputTicket, styles.whereField]}>
-                  <Text style={where ? styles.whereText : styles.wherePlaceholder}>
+                <View
+                  style={[styles.input, styles.inputTicket, styles.whereField]}
+                >
+                  <Text
+                    style={where ? styles.whereText : styles.wherePlaceholder}
+                  >
                     {where || "Choose from favourites..."}
                   </Text>
                 </View>
@@ -329,6 +362,7 @@ export default function TravelForm() {
           </View>
         </View>
       </ScrollView>
+
       {/* Post-save modal: ask to remove from favourites or mark as visited */}
       <Modal
         visible={postSaveModalVisible}
@@ -339,13 +373,19 @@ export default function TravelForm() {
         <View style={styles.modalOverlay}>
           <View style={[styles.modalCard, { padding: 16 }]}>
             <Text style={{ fontWeight: "700", fontSize: 16, marginBottom: 8 }}>
-              Weiteres Verhalten nach dem Erstellen
+              Trip saved! 🎉
             </Text>
             <Text style={{ color: "#555", marginBottom: 12 }}>
-              Möchtest du {savedWhere} aus deinen Favoriten entfernen oder als besucht markieren?
+              Do you want to remove {savedWhere} from your favourites or mark it as visited?
             </Text>
 
-            <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 12 }}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                marginBottom: 12,
+              }}
+            >
               <TouchableOpacity
                 onPress={() => {
                   const newVal = !postMarkVisited;
@@ -353,7 +393,9 @@ export default function TravelForm() {
                   // apply immediately so the UI (checkmark in city detail) updates
                   if (!savedWhere) return;
                   if (savedWhere.includes(", ")) {
-                    const [cityName, countryName] = savedWhere.split(", ").map((s) => s.trim());
+                    const [cityName, countryName] = savedWhere
+                      .split(", ")
+                      .map((s) => s.trim());
                     if (newVal) addVisitedCity(cityName, countryName);
                     else removeVisitedCity(cityName, countryName);
                   } else {
@@ -376,24 +418,18 @@ export default function TravelForm() {
                   }}
                 />
               </TouchableOpacity>
-              <Text>Als besucht markieren (behalten)</Text>
+              <Text>Mark as visited (keep)</Text>
             </View>
 
             <View style={styles.modalButtonsRow}>
-              <TouchableOpacity
-                onPress={handleRemoveFromFavourites}
-                style={[styles.modalButton, styles.destructiveButton]}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.modalButtonText}>Aus Favoriten entfernen</Text>
-              </TouchableOpacity>
-
               <TouchableOpacity
                 onPress={handleRemoveAndMarkVisited}
                 style={[styles.modalButton, styles.warningButton]}
                 activeOpacity={0.85}
               >
-                <Text style={styles.modalButtonText}>Als besucht markieren & entfernen</Text>
+                <Text style={styles.modalButtonText}>
+                  As visited & remove from favourites
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -404,14 +440,21 @@ export default function TravelForm() {
                 style={[styles.modalButton, styles.primaryButton]}
                 activeOpacity={0.85}
               >
-                <Text style={styles.modalButtonText}>Fertig</Text>
+                <Text style={styles.modalButtonText}>Done</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setPostSaveModalVisible(false)}
+                style={[styles.modalButton, styles.destructiveButton]}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.modalButtonText}>Cancel</Text>
               </TouchableOpacity>
             </View>
           </View>
         </View>
       </Modal>
-
       
+
       {/* Favorites modal */}
       <Modal
         visible={favModalVisible}
@@ -422,11 +465,25 @@ export default function TravelForm() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
-              <TouchableOpacity onPress={() => setFavTab("countries")}> 
-                <Text style={[styles.modalTab, favTab === "countries" && styles.modalTabActive]}>Countries</Text>
+              <TouchableOpacity onPress={() => setFavTab("countries")}>
+                <Text
+                  style={[
+                    styles.modalTab,
+                    favTab === "countries" && styles.modalTabActive,
+                  ]}
+                >
+                  Countries
+                </Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={() => setFavTab("cities")}> 
-                <Text style={[styles.modalTab, favTab === "cities" && styles.modalTabActive]}>Cities</Text>
+              <TouchableOpacity onPress={() => setFavTab("cities")}>
+                <Text
+                  style={[
+                    styles.modalTab,
+                    favTab === "cities" && styles.modalTabActive,
+                  ]}
+                >
+                  Cities
+                </Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setFavModalVisible(false)}>
                 <Text style={styles.modalClose}>Close</Text>
@@ -435,19 +492,28 @@ export default function TravelForm() {
 
             <FlatList
               data={favTab === "countries" ? wishlist : cityWishlist}
-              keyExtractor={(item, idx) => (favTab === "countries" ? item.name.common : `${item.name}-${item.country}`)}
+              keyExtractor={(item, idx) =>
+                favTab === "countries"
+                  ? item.name.common
+                  : `${item.name}-${item.country}`
+              }
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.favRow}
                   activeOpacity={0.8}
                   onPress={() => {
-                    const val = favTab === "countries" ? item.name.common : `${item.name}, ${item.country}`;
+                    const val =
+                      favTab === "countries"
+                        ? item.name.common
+                        : `${item.name}, ${item.country}`;
                     setWhere(val);
                     setFavModalVisible(false);
                   }}
                 >
                   <Text style={styles.favText} numberOfLines={1}>
-                    {favTab === "countries" ? item.name.common : `${item.name}, ${item.country}`}
+                    {favTab === "countries"
+                      ? item.name.common
+                      : `${item.name}, ${item.country}`}
                   </Text>
                 </TouchableOpacity>
               )}
@@ -636,20 +702,26 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   modalButtonsRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 8,
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 12,
   },
   modalButton: {
-    flex: 1,
-    paddingVertical: 12,
-    borderRadius: 10,
+    width: "92%",
+    paddingVertical: 14,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    marginHorizontal: 6,
+    marginVertical: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    elevation: 3,
   },
   destructiveButton: { backgroundColor: "#ef4444" },
   warningButton: { backgroundColor: "#f59e0b" },
   primaryButton: { backgroundColor: "#023047" },
-  modalButtonText: { color: "#fff", fontWeight: "700", fontSize: 13 },
+  modalButtonText: { color: "#fff", fontWeight: "800", fontSize: 14, letterSpacing: 0.2 },
 });

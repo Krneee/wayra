@@ -1,6 +1,11 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+// VisitedContext
+// Provides a simple in-memory list of visited countries and cities
+// and persists them to AsyncStorage so data survives app restarts.
+// Use `VisitedProvider` to wrap the app and `useVisited()` to access.
+
 const VisitedContext = createContext({
   visitedCountries: [],
   visitedCities: [],
@@ -17,6 +22,7 @@ export const VisitedProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Load saved visited data from AsyncStorage on first render.
     AsyncStorage.getItem("visited").then((val) => {
       if (val) {
         try {
@@ -24,6 +30,7 @@ export const VisitedProvider = ({ children }) => {
           setVisitedCountries(parsed.countries || []);
           setVisitedCities(parsed.cities || []);
         } catch (e) {
+          // If parsing fails, reset to empty lists.
           setVisitedCountries([]);
           setVisitedCities([]);
         }
@@ -32,6 +39,7 @@ export const VisitedProvider = ({ children }) => {
     });
   }, []);
 
+  // Persist both lists together so they stay in sync.
   const persist = (countries, cities) => {
     AsyncStorage.setItem("visited", JSON.stringify({ countries, cities }));
   };
@@ -40,6 +48,7 @@ export const VisitedProvider = ({ children }) => {
     setVisitedCountries((prev) => {
       if (prev.includes(countryName)) return prev;
       const next = [...prev, countryName];
+      // Save after updating
       persist(next, visitedCities);
       return next;
     });
@@ -48,6 +57,7 @@ export const VisitedProvider = ({ children }) => {
   const removeVisitedCountry = (countryName) => {
     setVisitedCountries((prev) => {
       const next = prev.filter((c) => c !== countryName);
+      // Save after removing
       persist(next, visitedCities);
       return next;
     });
@@ -59,6 +69,7 @@ export const VisitedProvider = ({ children }) => {
       const exists = prev.some((c) => `${c.name}-${c.country}` === key);
       if (exists) return prev;
       const next = [...prev, { name: cityName, country: countryName }];
+      // Append city and persist both lists
       persist(visitedCountries, next);
       return next;
     });
@@ -67,6 +78,7 @@ export const VisitedProvider = ({ children }) => {
   const removeVisitedCity = (cityName, countryName) => {
     setVisitedCities((prev) => {
       const next = prev.filter((c) => !(c.name === cityName && c.country === countryName));
+      // Remove the city and persist
       persist(visitedCountries, next);
       return next;
     });
