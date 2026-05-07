@@ -157,8 +157,8 @@ function CitiesSection({ countryName, cca2, router }) {
   const countryEntry = citiesData.data.find(
     (c) => (cca2 && c.iso2 === cca2) || c.country === countryName
   );
+  // If no cities found for the country, show message
   const cities = countryEntry?.cities ?? [];
-
   if (!cities.length) {
     return (
       <View style={styles.citiesSection}>

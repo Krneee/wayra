@@ -44,6 +44,7 @@ export const VisitedProvider = ({ children }) => {
     AsyncStorage.setItem("visited", JSON.stringify({ countries, cities }));
   };
 
+  // Add a country to visited list and persist the change
   const addVisitedCountry = (countryName) => {
     setVisitedCountries((prev) => {
       if (prev.includes(countryName)) return prev;
@@ -54,6 +55,7 @@ export const VisitedProvider = ({ children }) => {
     });
   };
 
+  // Remove a country from visited list and persist the change
   const removeVisitedCountry = (countryName) => {
     setVisitedCountries((prev) => {
       const next = prev.filter((c) => c !== countryName);
@@ -63,6 +65,8 @@ export const VisitedProvider = ({ children }) => {
     });
   };
 
+
+  // Add a city to visited list and persist the change
   const addVisitedCity = (cityName, countryName) => {
     setVisitedCities((prev) => {
       const key = `${cityName}-${countryName}`;
@@ -75,6 +79,7 @@ export const VisitedProvider = ({ children }) => {
     });
   };
 
+  // Remove a city from visited list and persist the change
   const removeVisitedCity = (cityName, countryName) => {
     setVisitedCities((prev) => {
       const next = prev.filter((c) => !(c.name === cityName && c.country === countryName));
@@ -84,6 +89,7 @@ export const VisitedProvider = ({ children }) => {
     });
   };
 
+  // Toggle functions for convenience
   const toggleVisitedCountry = (countryName) => {
     if (visitedCountries.includes(countryName)) removeVisitedCountry(countryName);
     else addVisitedCountry(countryName);

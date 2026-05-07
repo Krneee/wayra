@@ -77,7 +77,7 @@ export default function TravelForm() {
   }
 
   function applyDate(date) {
-    // Format date as "dd.mm.yyyy"
+    // Format date as "dd.mm.yyyy" and store it in the correct field (from or to)
     const formatted = date.toLocaleDateString("de-DE", {
       day: "2-digit",
       month: "2-digit",
@@ -119,6 +119,7 @@ export default function TravelForm() {
     setPostSaveModalVisible(true);
   }
 
+  // After saving, it navigates back to the trip list and resets the form. 
   function finishAndNavigate() {
     // Save the trip only now that the user has confirmed
     addTrip({
@@ -139,29 +140,8 @@ export default function TravelForm() {
     setDescription("");
   }
 
-  function handleRemoveFromFavourites() {
-    if (!savedWhere) return;
-    // If the destination contains a comma, we treat it as "City, Country"
-    if (savedWhere.includes(", ")) {
-      const [cityName, countryName] = savedWhere
-        .split(", ")
-        .map((s) => s.trim());
-      // Remove from city wishlist if it exists
-      const exists = cityWishlist.some(
-        (c) => c.name === cityName && c.country === countryName,
-      );
-      if (exists) toggleCityWishlist({ name: cityName, country: countryName });
-    } else {
-      const exists = wishlist.some(
-        (c) => c.name && c.name.common === savedWhere,
-      );
-      if (exists) toggleWishlist({ name: { common: savedWhere } });
-    }
-    finishAndNavigate();
-  }
-
+  // Mark the destination as visited and remove from wishlist
   function handleRemoveAndMarkVisited() {
-    // Remove from favourites if it exists, then mark as visited
     if (!savedWhere) return;
     if (savedWhere.includes(", ")) {
       // Destination is in format "City, Country"
@@ -201,6 +181,7 @@ export default function TravelForm() {
     finishAndNavigate();
   }
 
+  // loads trip data into form fields when editing an existing trip
   useEffect(() => {
     if (id && trips.length) {
       const trip = trips.find((t) => t.id === id);
@@ -214,7 +195,7 @@ export default function TravelForm() {
   }, [id, trips]);
 
   function onCancel() {
-    // Just navigate back without saving changes
+    // Navigate back without saving — also reset the form fields
     router.push("/travel");
     setWhere("");
     setFromDate("");
@@ -306,16 +287,16 @@ export default function TravelForm() {
                 </TouchableOpacity>
               </View>
             </View>
-
+            {/* Date picker modal (Android) or inline (iOS) */}
             {pickerVisible && (
               <View style={styles.pickerContainer}>
                 {Platform.OS === "ios" && (
                   <View style={styles.pickerToolbar}>
                     <TouchableOpacity onPress={handlePickerCancel}>
-                      <Text style={styles.pickerToolbarCancel}>Abbrechen</Text>
+                      <Text style={styles.pickerToolbarCancel}>Cancel</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={handlePickerConfirm}>
-                      <Text style={styles.pickerToolbarDone}>Fertig</Text>
+                      <Text style={styles.pickerToolbarDone}>Done</Text>
                     </TouchableOpacity>
                   </View>
                 )}

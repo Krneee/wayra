@@ -36,6 +36,7 @@ export default function Profile() {
 
   const sheetY = useRef(new Animated.Value(SHEET_HEIGHT)).current;
 
+  
   const openSheet = useCallback(
     (type) => {
       setVisibleSheet(type);
@@ -58,6 +59,7 @@ export default function Profile() {
     }).start(() => setVisibleSheet(null));
   }, [sheetY]);
 
+  // Pan responder for dragging the bottom sheet
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => false,

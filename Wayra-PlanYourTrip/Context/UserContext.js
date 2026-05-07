@@ -12,6 +12,7 @@ export const UserProvider = ({ children }) => {
   const [username, setUsernameState] = useState("Traveler");
   const [profilePhoto, setProfilePhotoState] = useState(null);
 
+  // Load user profile from AsyncStorage on mount
   useEffect(() => {
     AsyncStorage.getItem("userProfile").then((val) => {
       if (val) {
@@ -24,6 +25,7 @@ export const UserProvider = ({ children }) => {
     });
   }, []);
 
+  // When setting username or profile photo, also save the entire profile to AsyncStorage
   const setUsername = (name) => {
     setUsernameState(name);
     setProfilePhotoState((photo) => {
@@ -32,6 +34,7 @@ export const UserProvider = ({ children }) => {
     });
   };
 
+  // When setting username or profile photo, also save the entire profile to AsyncStorage
   const setProfilePhoto = (uri) => {
     setProfilePhotoState(uri);
     setUsernameState((name) => {

@@ -27,6 +27,7 @@ function Barcode({ width = 80, height = 80, url = "https://rb.gy/jgqaqe" }) {
   )}&size=${genSize}x${genSize}&margin=6`;
 
   return (
+    
     <TouchableOpacity onPress={() => Linking.openURL(url).catch(() => {})} accessibilityRole="button" accessibilityLabel="Open link">
       <Image source={{ uri: qrUri }} style={{ width: size, height: size, borderRadius: 6 }} resizeMode="contain" />
     </TouchableOpacity>
@@ -39,6 +40,7 @@ export default function Travel() {
   const { colors } = useTheme();
 
   function confirmDelete(id) {
+    // Show confirmation alert before deleting a trip
     Alert.alert("Delete Trip", "Are you sure you want to delete this trip?", [
       { text: "Cancel", style: "cancel" },
       { text: "Delete", style: "destructive", onPress: () => removeTrip(id) },
