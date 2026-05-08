@@ -8,10 +8,12 @@ const WishlistContext = createContext({
   isLoading: true,
 });
 
+// Provides country wishlist state loaded from and persisted to AsyncStorage.
 export const WishlistProvider = ({ children }) => {
   const [wishlist, setWishlist] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  // Load saved wishlist from AsyncStorage on mount.
   useEffect(() => {
     AsyncStorage.getItem("wishlist")
       .then((val) => {

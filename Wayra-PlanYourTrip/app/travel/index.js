@@ -34,6 +34,7 @@ function Barcode({ width = 80, height = 80, url = "https://rb.gy/jgqaqe" }) {
   );
 }
 
+// Trips screen: renders all saved trips as boarding-pass cards with edit and delete actions.
 export default function Travel() {
   const router = useRouter();
   const { trips, removeTrip } = useTrips();

@@ -101,7 +101,9 @@ export const VisitedProvider = ({ children }) => {
     else addVisitedCity(cityName, countryName);
   };
 
+  // Returns true if the country name is in the visited list.
   const isVisitedCountry = (countryName) => visitedCountries.includes(countryName);
+  // Returns true if the city-country pair is in the visited list.
   const isVisitedCity = (cityName, countryName) =>
     visitedCities.some((c) => c.name === cityName && c.country === countryName);
 

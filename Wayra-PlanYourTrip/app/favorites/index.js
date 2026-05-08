@@ -17,8 +17,10 @@ import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../Context/ThemeContext";
 
+// Half the screen width minus padding, used for the two-column grid card size.
 const CARD_WIDTH = (Dimensions.get("window").width - 36) / 2;
 
+// Wishlist screen: tab-switched grid showing saved countries and cities with removal support.
 export default function Favorites() {
   const [activeTab, setActiveTab] = useState("countries");
   const { wishlist, toggleWishlist, isLoading: countriesLoading } = useWishlist();

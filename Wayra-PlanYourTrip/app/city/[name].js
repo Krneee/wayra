@@ -45,6 +45,7 @@ const WMO_CODES = {
   99: { label: "Thunderstorm", icon: "thunderstorm-outline" },
 };
 
+// City detail screen: shows the city photo, weather, local time, categories and a Google Maps link.
 export default function CityDetail() {
   const { name, country, from } = useLocalSearchParams();
   const router = useRouter();
@@ -69,6 +70,7 @@ export default function CityDetail() {
   useEffect(() => {
     if (!name) return;
     const controller = new AbortController();
+    // Geocodes the city name to get coordinates, then fetches current weather from Open-Meteo.
     async function fetchWeatherData() {
       setWeatherLoading(true);
       setWeatherError(null);
@@ -105,6 +107,7 @@ export default function CityDetail() {
 
   useEffect(() => {
     if (!timezone) return;
+    // Formats the current time and weekday in the city's timezone and updates state every minute.
     const updateTime = () => {
       const time = new Intl.DateTimeFormat("en-GB", {
         timeZone: timezone,

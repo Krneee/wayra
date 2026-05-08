@@ -18,6 +18,7 @@ import { useVisited } from "../../Context/VisitedContext";
 import { useTheme } from "../../Context/ThemeContext";
 import citiesData from "../../data/Countries_Cities.json";
 
+// Fetches and displays detailed info for the country identified by the `id` route param.
 export default function CountryDetail() {
   const { id, from } = useLocalSearchParams();
   const router = useRouter();
@@ -150,6 +151,7 @@ export default function CountryDetail() {
   );
 }
 
+// Renders the city list for a given country, with wishlist and visited toggles per city.
 function CitiesSection({ countryName, cca2, router }) {
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
   const { toggleVisitedCity, isVisitedCity } = useVisited();

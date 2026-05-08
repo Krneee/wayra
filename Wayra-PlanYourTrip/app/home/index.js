@@ -3,6 +3,7 @@ import Header from "../../components/Header";
 import CountryCard from "../../components/CountryCard";
 import { useTheme } from "../../Context/ThemeContext";
 
+// Home tab: full-screen container holding the searchable country list.
 export default function Home() {
   const { colors } = useTheme();
   return (

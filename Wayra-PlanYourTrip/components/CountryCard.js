@@ -16,6 +16,7 @@ import { useWishlist } from "../Context/WishlistContext";
 import { TouchableOpacity } from "react-native";
 import { useTheme } from "../Context/ThemeContext";
 
+// Fetches all countries from REST Countries API and renders a searchable, scrollable card list.
 export default function CountryCard() {
   const [isLoading, setLoading] = useState(true);
   const [data, setData] = useState([]);

@@ -36,15 +36,18 @@ const ThemeContext = createContext({
     colors: lightColors,
 });
 
+// Provides light/dark theme state, persisting the preference in AsyncStorage.
 export const ThemeProvider = ({ children }) => {
     const [isDark, setIsDark] = useState(false);
 
+    // Load the saved theme preference from AsyncStorage on mount.
     useEffect(() => {
         AsyncStorage.getItem("theme")
             .then((val) => { if (val === "dark") setIsDark(true); })
             .catch(() => {});
     }, []);
 
+    // Flips the current theme and saves the new value to AsyncStorage.
     const toggleTheme = () => {
         setIsDark((prev) => {
             const next = !prev;

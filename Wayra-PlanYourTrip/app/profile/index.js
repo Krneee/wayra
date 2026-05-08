@@ -24,6 +24,7 @@ import * as ImagePicker from "expo-image-picker";
 
 const SHEET_HEIGHT = Dimensions.get("window").height * 0.72;
 
+// Profile screen: avatar, username editing, stats, settings, and visited-lists bottom sheet.
 export default function Profile() {
   const { isDark, toggleTheme, colors } = useTheme();
   const { visitedCountries, visitedCities } = useVisited();
@@ -37,6 +38,7 @@ export default function Profile() {
   const sheetY = useRef(new Animated.Value(SHEET_HEIGHT)).current;
 
   
+  // Springs the bottom sheet into view with an animated slide-up effect.
   const openSheet = useCallback(
     (type) => {
       setVisibleSheet(type);
@@ -51,6 +53,7 @@ export default function Profile() {
     [sheetY]
   );
 
+  // Slides the bottom sheet back down and clears the visible sheet type.
   const closeSheet = useCallback(() => {
     Animated.timing(sheetY, {
       toValue: SHEET_HEIGHT,
@@ -109,11 +112,13 @@ export default function Profile() {
     }
   }
 
+  // Enters name-editing mode and pre-fills the draft input with the current username.
   function startEditName() {
     setDraftName(username);
     setEditingName(true);
   }
 
+  // Trims whitespace and saves the draft name, then exits editing mode.
   function saveName() {
     const trimmed = draftName.trim();
     if (trimmed.length > 0) setUsername(trimmed);
@@ -490,6 +495,7 @@ export default function Profile() {
   );
 }
 
+// Empty-state placeholder shown inside the bottom sheet when the visited list is empty.
 function SheetEmpty({ colors, icon, label, sub }) {
   return (
     <View style={styles.emptyState}>

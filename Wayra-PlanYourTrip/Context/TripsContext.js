@@ -8,9 +8,11 @@ const TripsContext = createContext({
   updateTrip: () => {},
 });
 
+// Provides trip CRUD operations backed by AsyncStorage for persistence across app restarts.
 export const TripsProvider = ({ children }) => {
   const [trips, setTrips] = useState([]);
 
+  // Load saved trips from AsyncStorage on mount.
   useEffect(() => {
     AsyncStorage.getItem("trips")
       .then((val) => {
@@ -21,9 +23,11 @@ export const TripsProvider = ({ children }) => {
       .catch(() => {});
   }, []);
 
+  // Saves the current trips array to AsyncStorage.
   const persist = (next) =>
     AsyncStorage.setItem("trips", JSON.stringify(next)).catch(() => {});
 
+  // Appends a new trip and persists the updated list.
   const addTrip = (trip) => {
     setTrips((prev) => {
       const next = [...prev, trip];
@@ -32,6 +36,7 @@ export const TripsProvider = ({ children }) => {
     });
   };
 
+  // Merges `changes` into the matching trip and persists the result.
   const updateTrip = (id, changes) => {
     setTrips((prev) => {
       const next = prev.map((t) => (t.id === id ? { ...t, ...changes } : t));
@@ -40,6 +45,7 @@ export const TripsProvider = ({ children }) => {
     });
   };
 
+  // Filters out the trip with the given id and persists the remaining list.
   const removeTrip = (id) => {
     setTrips((prev) => {
       const next = prev.filter((t) => t.id !== id);

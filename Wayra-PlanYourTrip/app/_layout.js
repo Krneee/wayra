@@ -7,6 +7,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { TripsProvider } from "../Context/TripsContext";
 import { UserProvider } from "../Context/UserContext";
 
+// Reads the current theme colors and renders the tab navigator wrapped in all context providers.
 function TabsWithTheme() {
   const { colors } = useTheme();
   return (
@@ -68,8 +69,8 @@ function TabsWithTheme() {
             }}
           />
           <Tabs.Screen name="index" options={{ href: null }} />
-          <Tabs.Screen name="travelForm/index" options={{ href: null }} />
-          <Tabs.Screen name="city/[name]" options={{ href: null }} />
+          <Tabs.Screen name="travelForm/index" options={{ href: null }} />{/* Hidden from tab bar - opened via FAB */}
+          <Tabs.Screen name="city/[name]" options={{ href: null }} />{/* Hidden from tab bar - opened by tapping a city card */}
         </Tabs>
       </TripsProvider>
       </VisitedProvider>
@@ -78,6 +79,7 @@ function TabsWithTheme() {
   );
 }
 
+// Root layout: wraps the whole app with ThemeProvider and UserProvider before mounting the tab navigator.
 export default function TabsLayout() {
   return (
     <ThemeProvider>

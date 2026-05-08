@@ -4,6 +4,7 @@ import CustomText from './CustomText';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../Context/ThemeContext';
 
+// Top navigation bar with a centered title and an optional left icon button (e.g. back arrow).
 export default function Header({ title, leftButton }) {
     const { colors, isDark } = useTheme();
     return (

@@ -8,6 +8,7 @@ const CityWishlistContext = createContext({
   isLoading: true,
 });
 
+// Provides city wishlist state loaded from and persisted to AsyncStorage.
 export const CityWishlistProvider = ({ children }) => {
   const [cityWishlist, setCityWishlist] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

@@ -2,6 +2,7 @@ import React from "react";
 import { Text, StyleSheet } from "react-native";
 import { useTheme } from "../Context/ThemeContext";
 
+// Theme-aware text component that maps a `variant` prop to a predefined style and color.
 export default function CustomText({ children, style, variant = "body", ...props }) {
   const { colors } = useTheme();
 

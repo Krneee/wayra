@@ -8,6 +8,7 @@ const UserContext = createContext({
   setProfilePhoto: () => {},
 });
 
+// Provides username and profile photo with AsyncStorage persistence across sessions.
 export const UserProvider = ({ children }) => {
   const [username, setUsernameState] = useState("Traveler");
   const [profilePhoto, setProfilePhotoState] = useState(null);

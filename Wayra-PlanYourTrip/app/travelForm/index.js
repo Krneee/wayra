@@ -119,6 +119,7 @@ export default function TravelForm() {
     setPostSaveModalVisible(true);
   }
 
+  // Clears all form fields and resets date picker state to defaults.
   function resetForm() {
     setWhere("");
     setFromDate("");
@@ -130,6 +131,7 @@ export default function TravelForm() {
     setFavModalVisible(false);
   }
 
+  // Resets form fields to the last-persisted values of the currently edited trip.
   function resetFormToSavedTrip() {
     const trip = trips.find((t) => t.id === id);
     if (!trip) {
