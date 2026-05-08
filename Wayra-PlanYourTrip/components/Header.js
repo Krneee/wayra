@@ -10,6 +10,7 @@ export default function Header({ title, leftButton }) {
         <SafeAreaView edges={['top']} style={[styles.safeArea, { backgroundColor: colors.header }]}>
             <View style={[styles.container, { backgroundColor: colors.header }]}>
                 <View style={styles.side}>
+                    {/* Left button (e.g. back arrow) if provided */}
                     {leftButton ? (
                         <TouchableOpacity onPress={leftButton.onPress} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                             <Ionicons name={leftButton.icon} size={22} color={isDark ? "#FFFFFF" : colors.textPrimary} />

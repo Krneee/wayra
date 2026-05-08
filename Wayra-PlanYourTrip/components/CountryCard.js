@@ -24,6 +24,7 @@ export default function CountryCard() {
   const { toggleWishlist, isWishlisted } = useWishlist();
   const { colors } = useTheme();
 
+  // Fetch Country data from REST Countries API 
   useEffect(() => {
     fetch(
       "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region,cca2,cca3",
@@ -40,6 +41,7 @@ export default function CountryCard() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Filter and sort countries based on search query.
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
     return data
@@ -49,6 +51,7 @@ export default function CountryCard() {
           country.cca2?.toLowerCase() === query ||
           country.cca3?.toLowerCase() === query,
       )
+      // Sort exact matches to the top forexample, searching "de" would show Germany first (cca2: "DE") and then other matches like "Sweden".
       .sort((a, b) => {
         const aExact = a.name.common.toLowerCase() === query ? 0 : 1;
         const bExact = b.name.common.toLowerCase() === query ? 0 : 1;

@@ -23,6 +23,7 @@ export const WishlistProvider = ({ children }) => {
       .finally(() => setIsLoading(false));
   }, []);
 
+  // Toggle a country in the wishlist
   const toggleWishlist = (country) => {
     setWishlist((prev) => {
       const exists = prev.some((c) => c.name.common === country.name.common);
@@ -33,7 +34,7 @@ export const WishlistProvider = ({ children }) => {
       return next;
     });
   };
-
+  // Check if a country is in the wishlist
   const isWishlisted = (countryName) =>
     wishlist.some((c) => c.name.common === countryName);
 

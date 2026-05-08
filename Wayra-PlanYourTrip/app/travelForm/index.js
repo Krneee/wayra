@@ -90,12 +90,12 @@ export default function TravelForm() {
   function handlePickerConfirm() {
     // Apply the temporarily selected date (iOS 'Done' button)
     applyDate(tempDate);
-    setPickerVisible(false);
+    setPickerVisible(false); // Close the picker
   }
 
   function handlePickerCancel() {
     // Just close the picker without applying changes
-    setPickerVisible(false);
+    setPickerVisible(false); // Close the picker
   }
 
   const { id } = useLocalSearchParams();
@@ -119,6 +119,33 @@ export default function TravelForm() {
     setPostSaveModalVisible(true);
   }
 
+  function resetForm() {
+    setWhere("");
+    setFromDate("");
+    setToDate("");
+    setDescription("");
+    setPickerVisible(false);
+    setPickerTarget(null);
+    setTempDate(new Date());
+    setFavModalVisible(false);
+  }
+
+  function resetFormToSavedTrip() {
+    const trip = trips.find((t) => t.id === id);
+    if (!trip) {
+      resetForm();
+      return;
+    }
+    setWhere(trip.where);
+    setFromDate(trip.fromDate);
+    setToDate(trip.toDate);
+    setDescription(trip.description);
+    setPickerVisible(false);
+    setPickerTarget(null);
+    setTempDate(new Date());
+    setFavModalVisible(false);
+  }
+
   // After saving, it navigates back to the trip list and resets the form. 
   function finishAndNavigate() {
     // Save the trip only now that the user has confirmed
@@ -132,12 +159,10 @@ export default function TravelForm() {
     setPostSaveModalVisible(false);
     setPostMarkVisited(false);
     setSavedWhere("");
+    setFavModalVisible(false);
     router.push("/travel");
     // reset form
-    setWhere("");
-    setFromDate("");
-    setToDate("");
-    setDescription("");
+    resetForm();
   }
 
   // Mark the destination as visited and remove from wishlist
@@ -181,6 +206,13 @@ export default function TravelForm() {
     finishAndNavigate();
   }
 
+  // When switching to "new trip" mode (no id), ensure the form is empty.
+  useEffect(() => {
+    if (!id) {
+      resetForm();
+    }
+  }, [id]);
+
   // loads trip data into form fields when editing an existing trip
   useEffect(() => {
     if (id && trips.length) {
@@ -195,22 +227,17 @@ export default function TravelForm() {
   }, [id, trips]);
 
   function onCancel() {
-    // Navigate back without saving — also reset the form fields
+    // Navigate back without saving.
+    // For edits, restore saved values. For new entries, clear the form.
+    if (id) resetFormToSavedTrip();
+    else resetForm();
     router.push("/travel");
-    setWhere("");
-    setFromDate("");
-    setToDate("");
-    setDescription("");
   }
 
   return (
     <View style={[styles.page, { backgroundColor: colors.background }]}>
       <Header
         title="Travel Form"
-        leftButton={{
-          icon: "arrow-back",
-          onPress: () => router.push("/travel"),
-        }}
       />
 
       <ScrollView

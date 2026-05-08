@@ -39,7 +39,7 @@ export const VisitedProvider = ({ children }) => {
     });
   }, []);
 
-  // Persist both lists together so they stay in sync.
+  // Helper to persist visited countries and cities together
   const persist = (countries, cities) => {
     AsyncStorage.setItem("visited", JSON.stringify({ countries, cities }));
   };
