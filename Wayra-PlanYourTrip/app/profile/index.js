@@ -92,6 +92,7 @@ export default function Profile() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== "granted") {
       Alert.alert(
+        // If permission is denied, show an alert prompting the user to allow access in settings. We can't open settings directly from the app, but we can inform the user.
         "Permission required",
         "Please allow access to your photo library to set a profile picture.",
       );

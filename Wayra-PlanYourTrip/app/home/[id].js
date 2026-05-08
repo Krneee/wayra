@@ -26,6 +26,7 @@ export default function CountryDetail() {
   const [loading, setLoading] = useState(true);
   const { toggleVisitedCountry, isVisitedCountry } = useVisited();
 
+  // Fetches detailed country data from REST Countries API based on the country name (id) passed in the URL. It uses fullText search to get an exact match. The data includes name, capital, flags, currencies, languages, region, population, and country codes. If the fetch fails or no country is found, it sets country to null. It also handles loading state while fetching data. The effect runs whenever the id changes (e.g. when navigating to a different country's detail page). An AbortController is used to cancel the fetch request if the component unmounts or if id changes before the fetch completes.
   useEffect(() => {
     if (!id) return;
     const controller = new AbortController();
