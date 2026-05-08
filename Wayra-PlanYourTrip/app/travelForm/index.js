@@ -107,6 +107,14 @@ export default function TravelForm() {
       return;
     }
 
+    // Validate that the start date is not after the end date.
+    const [fd, fm, fy] = fromDate.split(".");
+    const [td, tm, ty] = toDate.split(".");
+    if (new Date(+fy, +fm - 1, +fd) > new Date(+ty, +tm - 1, +td)) {
+      alert("The start date cannot be later than the end date.");
+      return;
+    }
+
     if (id) {
       // Editing an existing trip: update and navigate back
       updateTrip(id, { where, fromDate, toDate, description });
@@ -336,9 +344,12 @@ export default function TravelForm() {
                   onChange={handlePickerChange}
                   minimumDate={
                     pickerTarget === "to" && fromDate
-                      ? (([d, m, y]) => new Date(+y, +m - 1, +d))(
-                          fromDate.split("."),
-                        )
+                      ? (([d, m, y]) => new Date(+y, +m - 1, +d))(fromDate.split("."))
+                      : undefined
+                  }
+                  maximumDate={
+                    pickerTarget === "from" && toDate
+                      ? (([d, m, y]) => new Date(+y, +m - 1, +d))(toDate.split("."))
                       : undefined
                   }
                   style={{ width: "100%" }}
