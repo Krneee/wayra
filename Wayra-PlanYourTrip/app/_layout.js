@@ -1,5 +1,6 @@
 import { Tabs } from "expo-router";
 import { useTheme, ThemeProvider } from "../Context/ThemeContext";
+import { LanguageProvider } from "../Context/LanguageContext";
 import { WishlistProvider } from "../Context/WishlistContext";
 import { CityWishlistProvider } from "../Context/CityWishlistContext";
 import { VisitedProvider } from "../Context/VisitedContext";
@@ -79,13 +80,15 @@ function TabsWithTheme() {
   );
 }
 
-// Root layout: wraps the whole app with ThemeProvider and UserProvider before mounting the tab navigator.
+// Root layout: wraps the whole app with LanguageProvider, ThemeProvider and UserProvider before mounting the tab navigator.
 export default function TabsLayout() {
   return (
-    <ThemeProvider>
-      <UserProvider>
-        <TabsWithTheme />
-      </UserProvider>
-    </ThemeProvider>
+    <LanguageProvider>
+      <ThemeProvider>
+        <UserProvider>
+          <TabsWithTheme />
+        </UserProvider>
+      </ThemeProvider>
+    </LanguageProvider>
   );
 }

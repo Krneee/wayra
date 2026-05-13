@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   TouchableOpacity,
+  Alert,
 } from "react-native";
 import { Text } from "react-native-paper";
 import Header from "../../components/Header";
@@ -20,11 +21,13 @@ import { useVisited } from "../../Context/VisitedContext";
 import { Modal, FlatList } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useTheme } from "../../Context/ThemeContext";
+import { useLanguage } from "../../Context/LanguageContext";
 
 export default function TravelForm() {
   const router = useRouter();
   const { trips, addTrip, updateTrip } = useTrips();
   const { colors } = useTheme();
+  const { t } = useLanguage();
   // Form state: destination and dates
   const [where, setWhere] = useState("");
   const [fromDate, setFromDate] = useState("");
@@ -103,7 +106,7 @@ export default function TravelForm() {
   function onSave() {
     // Basic validation
     if (!where.trim() || !fromDate.trim() || !toDate.trim()) {
-      alert("Please fill in all required fields: Where, From, and To.");
+      Alert.alert(t("Error"), t("Please fill in all required fields: Where, From, and To."));
       return;
     }
 
@@ -111,7 +114,7 @@ export default function TravelForm() {
     const [fd, fm, fy] = fromDate.split(".");
     const [td, tm, ty] = toDate.split(".");
     if (new Date(+fy, +fm - 1, +fd) > new Date(+ty, +tm - 1, +td)) {
-      alert("The start date cannot be later than the end date.");
+      Alert.alert(t("Error"), t("The start date cannot be later than the end date."));
       return;
     }
 
@@ -262,13 +265,13 @@ export default function TravelForm() {
 
         <View style={styles.formCard}>
           <View style={styles.ticketHeader}>
-            <Text style={styles.airline}>WAYRA Airways</Text>
-            <Text style={styles.boarding}>BOARDING PASS</Text>
+            <Text style={styles.airline}>{t("WAYRA Airways")}</Text>
+            <Text style={styles.boarding}>{t("BOARDING PASS")}</Text>
           </View>
 
           <View style={styles.ticketBody}>
             <View style={styles.ticketRow}>
-              <Text style={styles.ticketLabel}>Where</Text>
+              <Text style={styles.ticketLabel}>{t("Where")}</Text>
               <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={() => setFavModalVisible(true)}
@@ -279,7 +282,7 @@ export default function TravelForm() {
                   <Text
                     style={where ? styles.whereText : styles.wherePlaceholder}
                   >
-                    {where || "Choose from favourites..."}
+                    {where || t("Choose from favourites...")}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -287,7 +290,7 @@ export default function TravelForm() {
 
             <View style={styles.ticketRow}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.ticketLabel}>From</Text>
+                <Text style={styles.ticketLabel}>{t("From")}</Text>
                 <TouchableOpacity
                   onPress={() => openPicker("from")}
                   activeOpacity={0.7}
@@ -300,14 +303,14 @@ export default function TravelForm() {
                         fromDate ? styles.dateText : styles.datePlaceholder
                       }
                     >
-                      {fromDate || "When?"}
+                      {fromDate || t("When?")}
                     </Text>
                   </View>
                 </TouchableOpacity>
               </View>
               <View style={{ width: 12 }} />
               <View style={{ flex: 1 }}>
-                <Text style={styles.ticketLabel}>To</Text>
+                <Text style={styles.ticketLabel}>{t("To")}</Text>
                 <TouchableOpacity
                   onPress={() => openPicker("to")}
                   activeOpacity={0.7}
@@ -318,7 +321,7 @@ export default function TravelForm() {
                     <Text
                       style={toDate ? styles.dateText : styles.datePlaceholder}
                     >
-                      {toDate || "Till when?"}
+                      {toDate || t("Till when?")}
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -330,10 +333,10 @@ export default function TravelForm() {
                 {Platform.OS === "ios" && (
                   <View style={styles.pickerToolbar}>
                     <TouchableOpacity onPress={handlePickerCancel}>
-                      <Text style={styles.pickerToolbarCancel}>Cancel</Text>
+                      <Text style={styles.pickerToolbarCancel}>{t("Cancel")}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={handlePickerConfirm}>
-                      <Text style={styles.pickerToolbarDone}>Done</Text>
+                      <Text style={styles.pickerToolbarDone}>{t("Done")}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
@@ -361,12 +364,12 @@ export default function TravelForm() {
             <View style={styles.dashedSeparator} />
 
             <View style={styles.ticketRow}>
-              <Text style={styles.ticketLabel}>Description</Text>
+              <Text style={styles.ticketLabel}>{t("Description")}</Text>
               <TextInput
                 mode="flat"
                 value={description}
                 onChangeText={setDescription}
-                placeholder="Notes, plans, things to do..."
+                  placeholder={t("Notes, plans, things to do...")}
                 placeholderTextColor="#c5bdb6"
                 style={[styles.input, styles.textarea, styles.inputTicket]}
                 multiline
@@ -390,7 +393,7 @@ export default function TravelForm() {
                   style={[styles.button, styles.cancelButton]}
                   labelStyle={styles.cancelLabel}
                 >
-                  Cancel
+                  {t("Cancel")}
                 </Button>
               </View>
             </View>
@@ -412,11 +415,11 @@ export default function TravelForm() {
         <View style={styles.modalOverlay}>
           <View style={[styles.modalCard, { padding: 16, backgroundColor: colors.card }]}>
             <Text style={{ fontWeight: "700", fontSize: 16, marginBottom: 8, color: colors.textPrimary }}>
-              Save trip?
+              {t("Save trip?")}
             </Text>
-            <Text style={{ color: colors.textSecondary, marginBottom: 12 }}>
-              Do you want to remove {savedWhere} from your favourites or mark it as visited?
-            </Text>
+              <Text style={{ color: colors.textSecondary, marginBottom: 12 }}>
+                {t("Do you want to remove")} {savedWhere} {t("from your favourites or mark it as visited?")}
+              </Text>
 
             <View
               style={{
@@ -459,7 +462,7 @@ export default function TravelForm() {
                   }}
                 />
               </TouchableOpacity>
-              <Text style={{ color: colors.textPrimary }}>Mark as visited (keep)</Text>
+              <Text style={{ color: colors.textPrimary }}>{t("Mark as visited (keep)")}</Text>
             </View>
 
             <View style={styles.modalButtonsRow}>
@@ -469,7 +472,7 @@ export default function TravelForm() {
                 activeOpacity={0.85}
               >
                 <Text style={styles.modalButtonText}>
-                  As visited & remove from favourites
+                  {t("As visited & remove from favourites")}
                 </Text>
               </TouchableOpacity>
 
@@ -481,7 +484,7 @@ export default function TravelForm() {
                 style={[styles.modalButton, styles.primaryButton]}
                 activeOpacity={0.85}
               >
-                <Text style={styles.modalButtonText}>Done</Text>
+                <Text style={styles.modalButtonText}>{t("Done")}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
@@ -492,7 +495,7 @@ export default function TravelForm() {
                 style={[styles.modalButton, styles.destructiveButton]}
                 activeOpacity={0.85}
               >
-                <Text style={styles.modalButtonText}>Cancel</Text>
+                <Text style={styles.modalButtonText}>{t("Cancel")}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -518,7 +521,7 @@ export default function TravelForm() {
                     favTab === "countries" && [styles.modalTabActive, { color: colors.textPrimary }],
                   ]}
                 >
-                  Countries
+                  {t("Countries")}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setFavTab("cities")}>
@@ -529,11 +532,11 @@ export default function TravelForm() {
                     favTab === "cities" && [styles.modalTabActive, { color: colors.textPrimary }],
                   ]}
                 >
-                  Cities
+                  {t("Cities")}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={() => setFavModalVisible(false)}>
-                <Text style={styles.modalClose}>Close</Text>
+                <Text style={styles.modalClose}>{t("Close")}</Text>
               </TouchableOpacity>
             </View>
 

@@ -16,6 +16,7 @@ import { useTrips } from "../../Context/TripsContext";
 import { IconButton } from "react-native-paper";
 import { Alert } from "react-native";
 import { useTheme } from "../../Context/ThemeContext";
+import { useLanguage } from "../../Context/LanguageContext";
 
 // Simple barcode renderer: series of white bars on dark background.
 function Barcode({ width = 80, height = 80, url = "https://rb.gy/jgqaqe" }) {
@@ -39,45 +40,46 @@ export default function Travel() {
   const router = useRouter();
   const { trips, removeTrip } = useTrips();
   const { colors } = useTheme();
+  const { t } = useLanguage();
 
   function confirmDelete(id) {
     // Show confirmation alert before deleting a trip
-    Alert.alert("Delete Trip", "Are you sure you want to delete this trip?", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => removeTrip(id) },
+    Alert.alert(t("Delete Trip"), t("Are you sure you want to delete this trip?"), [
+      { text: t("Cancel"), style: "cancel" },
+      { text: t("Delete"), style: "destructive", onPress: () => removeTrip(id) },
     ]);
   }
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Header title="Trips" />
-      <TitleHeader title="My Trips" />
+      <Header title={t("Trips")} />
+      <TitleHeader title={t("My Trips")} />
       <View style={styles.content}>
         <FlatList
           data={trips}
           keyExtractor={(item) => item.id}
-          ListEmptyComponent={<Text style={[styles.text, { color: colors.textSecondary }]}>No trips yet</Text>}
+          ListEmptyComponent={<Text style={[styles.text, { color: colors.textSecondary }]}>{t("No trips yet")}</Text>}
           renderItem={({ item }) => (
             <TouchableOpacity
               style={styles.tripItem}
               onPress={() => router.push(`/travelForm?id=${item.id}`)}
             >
               <View style={styles.ticketHeader}>
-                <Text style={styles.airline}>WAYRA</Text>
+                <Text style={styles.airline}>{t("WAYRA")}</Text>
                 {/* If the destination is too long, it will truncate with an ellipsis at the end. */}
                 <Text style={styles.ticketDest} numberOfLines={1} ellipsizeMode="tail">✈️ {item.where}</Text>
-                <Text style={styles.boardingSmall}>BOARDING PASS</Text>
+                <Text style={styles.boardingSmall}>{t("BOARDING PASS")}</Text>
               </View>
 
               <View style={styles.ticketBody}>
                 <View style={styles.ticketRow}>
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.ticketLabel}>FROM</Text>
+                    <Text style={styles.ticketLabel}>{t("FROM")}</Text>
                     <Text style={styles.ticketValue}>{item.fromDate}</Text>
                   </View>
                   <View style={{ width: 12 }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.ticketLabel}>TO</Text>
+                    <Text style={styles.ticketLabel}>{t("TO")}</Text>
                     <Text style={styles.ticketValue}>{item.toDate}</Text>
                   </View>
                 </View>
@@ -112,7 +114,7 @@ export default function Travel() {
         <FAB
           style={styles.fab}
           icon="plus"
-          label="Add Trip ✈️"
+          label={t("Add Trip ✈️")}
           color="#fff"
           onPress={() => router.push("/travelForm")}
         />

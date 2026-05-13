@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import Header from "../../components/Header";
 import { useTheme } from "../../Context/ThemeContext";
+import { useLanguage } from "../../Context/LanguageContext";
 import { useVisited } from "../../Context/VisitedContext";
 import { useTrips } from "../../Context/TripsContext";
 import { useUser } from "../../Context/UserContext";
@@ -27,6 +28,7 @@ const SHEET_HEIGHT = Dimensions.get("window").height * 0.72;
 // Profile screen: avatar, username editing, stats, settings, and visited-lists bottom sheet.
 export default function Profile() {
   const { isDark, toggleTheme, colors } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const { visitedCountries, visitedCities } = useVisited();
   const { trips } = useTrips();
   const { username, profilePhoto, setUsername, setProfilePhoto } = useUser();
@@ -302,6 +304,41 @@ export default function Profile() {
               thumbColor="#fff"
               ios_backgroundColor={colors.border}
             />
+          </View>
+
+          {/* Language */}
+          <View
+            style={[
+              styles.settingRow,
+              styles.settingRowBorder,
+              { borderBottomColor: colors.border },
+            ]}
+          >
+            <View style={styles.settingLeft}>
+              <View
+                style={[
+                  styles.settingIconBox,
+                  { backgroundColor: isDark ? "#1E3A2F" : "#D1FAE5" },
+                ]}
+              >
+                <Ionicons name="language" size={17} color={colors.primary} />
+              </View>
+              <CustomText variant="body" style={{ color: colors.textPrimary }}>
+                {language === "de" ? "Sprache" : "Language"}
+              </CustomText>
+            </View>
+            <TouchableOpacity
+              onPress={() => setLanguage(language === "en" ? "de" : "en")}
+              style={[
+                styles.langButton,
+                { backgroundColor: colors.primary },
+              ]}
+              activeOpacity={0.7}
+            >
+              <CustomText variant="body" style={{ color: "#fff", fontWeight: "700" }}>
+                {language === "de" ? "DE" : "EN"}
+              </CustomText>
+            </TouchableOpacity>
           </View>
 
           {/* Countries Visited */}
@@ -665,6 +702,13 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     justifyContent: "center",
     alignItems: "center",
+  },
+  langButton: {
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
   },
   countBadge: {
     paddingHorizontal: 9,

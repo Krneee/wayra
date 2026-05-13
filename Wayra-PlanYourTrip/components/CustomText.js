@@ -1,17 +1,20 @@
 import React from "react";
 import { Text, StyleSheet } from "react-native";
 import { useTheme } from "../Context/ThemeContext";
+import { useLanguage } from "../Context/LanguageContext";
 
 // Theme-aware text component that maps a `variant` prop to a predefined style and color.
 export default function CustomText({ children, style, variant = "body", ...props }) {
   const { colors } = useTheme();
+  const { t } = useLanguage();
 
   const variantStyle = styles[variant] || styles.body;
   const colorStyle = { color: variant === "header" ? colors.white : colors.textPrimary };
+  const content = typeof children === "string" ? t(children) : children;
 
   return (
     <Text style={[variantStyle, colorStyle, style]} {...props}>
-      {children}
+      {content}
     </Text>
   );
 }

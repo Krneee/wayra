@@ -16,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { useVisited } from "../../Context/VisitedContext";
 import { useTheme } from "../../Context/ThemeContext";
+import { useLanguage } from "../../Context/LanguageContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 const WMO_CODES = {
@@ -50,10 +51,13 @@ export default function CityDetail() {
   const { name, country, from } = useLocalSearchParams();
   const router = useRouter();
   const { colors } = useTheme();
+  const { t } = useLanguage();
+  const { language } = useLanguage();
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
   const { toggleVisitedCity, isVisitedCity } = useVisited();
 
   const [city, setCity] = useState(null);
+  const [translatedDescription, setTranslatedDescription] = useState(null);
   const [weather, setWeather] = useState(null);
   const [localTime, setLocalTime] = useState(null);
   const [timezone, setTimezone] = useState(null);
@@ -65,7 +69,28 @@ export default function CityDetail() {
     const countryEntry = citiesData.data.find((c) => c.country === country);
     const cityEntry = countryEntry?.cities.find((c) => c.name === name);
     setCity(cityEntry ?? null);
+    setTranslatedDescription(null);
   }, [name, country]);
+
+  useEffect(() => {
+    if (!city?.description || language !== "de") {
+      setTranslatedDescription(null);
+      return;
+    }
+    const controller = new AbortController();
+    fetch(
+      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=de&dt=t&q=${encodeURIComponent(city.description)}`,
+      { signal: controller.signal },
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        // Response is a nested array: [[["translated","original",...], ...], ...]
+        const translated = data?.[0]?.map((chunk) => chunk?.[0] ?? "").join("");
+        if (translated) setTranslatedDescription(translated);
+      })
+      .catch(() => {}); // silently fall back to English on error
+    return () => controller.abort();
+  }, [city, language]);
 
   useEffect(() => {
     if (!name) return;
@@ -189,7 +214,7 @@ export default function CityDetail() {
               accessibilityLabel={`Open ${name} in Google Maps`}
             >
               <Ionicons name="map-outline" size={18} color="#1a73e8" style={styles.mapBtnIcon} />
-              <Text style={styles.mapBtnText}>Auf Google Maps öffnen</Text>
+              <Text style={styles.mapBtnText}>{t("Open in Google Maps")}</Text>
             </Pressable>
           ) : null}
 
@@ -197,7 +222,7 @@ export default function CityDetail() {
             <View style={styles.tags}>
               {city.category.map((cat) => (
                 <View key={cat} style={[styles.tag, { backgroundColor: colors.secondary }]}>
-                  <Text style={[styles.tagText, { color: colors.primary }]}>{cat}</Text>
+                  <Text style={[styles.tagText, { color: colors.primary }]}>{t(cat)}</Text>
                 </View>
               ))}
             </View>
@@ -206,7 +231,7 @@ export default function CityDetail() {
           <View style={styles.infoRow}>
             <View style={[styles.infoCard, { backgroundColor: colors.card }]}>
               <Ionicons name="time-outline" size={24} color={colors.primary} />
-              <Text style={[styles.infoLabel, { color: colors.textMuted }]}>Local Time</Text>
+              <Text style={[styles.infoLabel, { color: colors.textMuted }]}>{t("Local Time")}</Text>
               {localTime ? (
                 <>
                   <Text style={[styles.infoValue, { color: colors.textPrimary }]}>{localTime.time}</Text>
@@ -223,13 +248,13 @@ export default function CityDetail() {
               ) : weatherError ? (
                 <>
                   <Ionicons name="cloud-offline-outline" size={24} color={colors.textMuted} />
-                  <Text style={[styles.infoLabel, { color: colors.textMuted }]}>Weather</Text>
-                  <Text style={[styles.errorText, { color: "#b00" }]}>Unavailable</Text>
+                  <Text style={[styles.infoLabel, { color: colors.textMuted }]}>{t("Weather")}</Text>
+                  <Text style={[styles.errorText, { color: "#b00" }]}>{t("Unavailable")}</Text>
                 </>
               ) : (
                 <>
                   <Ionicons name={wmoInfo.icon} size={24} color={colors.primary} />
-                  <Text style={[styles.infoLabel, { color: colors.textMuted }]}>{wmoInfo.label}</Text>
+                  <Text style={[styles.infoLabel, { color: colors.textMuted }]}>{t(wmoInfo.label)}</Text>
                   <Text style={[styles.infoValue, { color: colors.textPrimary }]}>{weather.temperature}°C</Text>
                   <Text style={[styles.infoSubValue, { color: colors.textSecondary }]}>
                     💨 {weather.windspeed} km/h
@@ -240,14 +265,16 @@ export default function CityDetail() {
           </View>
 
           {city?.description ? (
-            <Text style={[styles.description, { color: colors.textSecondary }]}>{city.description}</Text>
+            <Text style={[styles.description, { color: colors.textSecondary }]}>
+              {language === "de" && translatedDescription ? translatedDescription : city.description}
+            </Text>
           ) : null}
           {city?.googleMapsUrl && (
             <Text
               onPress={() => Linking.openURL(city.googleMapsUrl)}
               style={[styles.description, { color: "#1a73e8", textDecorationLine: "underline" }]}
             >
-              View on Google Maps
+              {t("View on Google Maps")}
             </Text>
           )}
         </View>

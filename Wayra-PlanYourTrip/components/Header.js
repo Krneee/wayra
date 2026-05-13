@@ -3,10 +3,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomText from './CustomText';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../Context/ThemeContext';
+import { useLanguage } from '../Context/LanguageContext';
 
 // Top navigation bar with a centered title and an optional left icon button (e.g. back arrow).
 export default function Header({ title, leftButton }) {
     const { colors, isDark } = useTheme();
+    const { t } = useLanguage();
     return (
         <SafeAreaView edges={['top']} style={[styles.safeArea, { backgroundColor: colors.header }]}>
             <View style={[styles.container, { backgroundColor: colors.header }]}>
@@ -20,7 +22,7 @@ export default function Header({ title, leftButton }) {
                 </View>
 
                 <CustomText variant="header" style={[styles.title, { color: colors.textPrimary }]}>
-                    Wayra - {title}
+                    Wayra - {t(title)}
                 </CustomText>
 
                 <View style={styles.side} />

@@ -16,6 +16,7 @@ import { useWishlist } from "../../Context/WishlistContext";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../Context/ThemeContext";
+import { useLanguage } from "../../Context/LanguageContext";
 
 // Half the screen width minus padding, used for the two-column grid card size.
 const CARD_WIDTH = (Dimensions.get("window").width - 36) / 2;
@@ -26,6 +27,7 @@ export default function Favorites() {
   const { wishlist, toggleWishlist, isLoading: countriesLoading } = useWishlist();
   const { cityWishlist, toggleCityWishlist, isLoading: citiesLoading } = useCityWishlist();
   const { colors } = useTheme();
+  const { t } = useLanguage();
 
   const isLoading = activeTab === "countries" ? countriesLoading : citiesLoading;
 
@@ -41,7 +43,7 @@ export default function Favorites() {
           activeOpacity={0.8}
         >
           <Text style={[styles.tabText, { color: colors.textSecondary }, activeTab === "countries" && { color: colors.textPrimary }]}>
-            Countries
+            {t("Countries")}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -50,7 +52,7 @@ export default function Favorites() {
           activeOpacity={0.8}
         >
           <Text style={[styles.tabText, { color: colors.textSecondary }, activeTab === "cities" && { color: colors.textPrimary }]}>
-            Cities
+            {t("Cities")}
           </Text>
         </TouchableOpacity>
       </View>
@@ -63,7 +65,7 @@ export default function Favorites() {
         wishlist.length === 0 ? (
           <View style={styles.empty}>
             <Ionicons name="heart-outline" size={48} color={colors.textMuted} />
-            <Text style={[styles.emptyText, { color: colors.textMuted }]}>No countries saved yet</Text>
+            <Text style={[styles.emptyText, { color: colors.textMuted }]}>{t("No countries saved yet")}</Text>
           </View>
         ) : (
           <FlatList
@@ -118,7 +120,7 @@ export default function Favorites() {
       ) : cityWishlist.length === 0 ? (
         <View style={styles.empty}>
           <Ionicons name="heart-outline" size={48} color={colors.textMuted} />
-          <Text style={[styles.emptyText, { color: colors.textMuted }]}>No cities saved yet</Text>
+            <Text style={[styles.emptyText, { color: colors.textMuted }]}>{t("No cities saved yet")}</Text>
         </View>
       ) : (
         <FlatList

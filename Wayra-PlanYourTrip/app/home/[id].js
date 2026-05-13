@@ -16,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useCityWishlist } from "../../Context/CityWishlistContext";
 import { useVisited } from "../../Context/VisitedContext";
 import { useTheme } from "../../Context/ThemeContext";
+import { useLanguage } from "../../Context/LanguageContext";
 import citiesData from "../../data/Countries_Cities.json";
 
 // Fetches and displays detailed info for the country identified by the `id` route param.
@@ -23,6 +24,7 @@ export default function CountryDetail() {
   const { id, from } = useLocalSearchParams();
   const router = useRouter();
   const { colors } = useTheme();
+  const { t, language } = useLanguage();
   const [country, setCountry] = useState(null);
   const [loading, setLoading] = useState(true);
   const { toggleVisitedCountry, isVisitedCountry } = useVisited();
@@ -34,7 +36,7 @@ export default function CountryDetail() {
     const q = encodeURIComponent(id);
     setLoading(true);
     fetch(
-      `https://restcountries.com/v3.1/name/${q}?fullText=true&fields=name,capital,flags,currencies,languages,region,population,cca2,cca3`,
+      `https://restcountries.com/v3.1/name/${q}?fullText=true&fields=name,capital,flags,currencies,languages,region,population,cca2,cca3,translations`,
       { signal: controller.signal },
     )
       .then((res) => {
@@ -67,7 +69,7 @@ export default function CountryDetail() {
     return (
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         <Header title={id} />
-        <Text style={[styles.notFound, { color: colors.textPrimary }]}>Country not found: {id}</Text>
+        <Text style={[styles.notFound, { color: colors.textPrimary }]}>{t("Country not found")}: {id}</Text>
       </View>
     );
   }
@@ -102,22 +104,26 @@ export default function CountryDetail() {
         </View>
 
         <View style={styles.info}>
-          <Text style={[styles.title, { color: colors.textPrimary }]}>{country.name.common}</Text>
-          <Text style={[styles.official, { color: colors.textSecondary }]}>{country.name.official}</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>
+            {language === "de" ? (country.translations?.deu?.common ?? country.name.common) : country.name.common}
+          </Text>
+          <Text style={[styles.official, { color: colors.textSecondary }]}>
+            {language === "de" ? (country.translations?.deu?.official ?? country.name.official) : country.name.official}
+          </Text>
 
           <View style={styles.stats}>
             <View style={[styles.chip, { backgroundColor: colors.card }]}>
-              <Text style={[styles.chipLabel, { color: colors.textMuted }]}>Region</Text>
+              <Text style={[styles.chipLabel, { color: colors.textMuted }]}>{t("Region")}</Text>
               <Text style={[styles.chipValue, { color: colors.textPrimary }]}>{country.region ?? "—"}</Text>
             </View>
             <View style={[styles.chip, { backgroundColor: colors.card }]}>
-              <Text style={[styles.chipLabel, { color: colors.textMuted }]}>Capital</Text>
+              <Text style={[styles.chipLabel, { color: colors.textMuted }]}>{t("Capital")}</Text>
               <Text style={[styles.chipValue, { color: colors.textPrimary }]}>
                 {country.capital?.[0] ?? "—"}
               </Text>
             </View>
             <View style={[styles.chip, { backgroundColor: colors.card }]}>
-              <Text style={[styles.chipLabel, { color: colors.textMuted }]}>Population</Text>
+              <Text style={[styles.chipLabel, { color: colors.textMuted }]}>{t("Population")}</Text>
               <Text style={[styles.chipValue, { color: colors.textPrimary }]}>
                 {country.population ? country.population.toLocaleString() : "—"}
               </Text>
@@ -126,7 +132,7 @@ export default function CountryDetail() {
 
           <View style={styles.detailsRow}>
             <View style={styles.detailsCol}>
-              <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Currency</Text>
+              <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t("Currency")}</Text>
               <Text style={[styles.fieldValue, { color: colors.textPrimary }]}>
                 {country.currencies
                   ? Object.keys(country.currencies).join(", ")
@@ -135,7 +141,7 @@ export default function CountryDetail() {
             </View>
 
             <View style={styles.detailsCol}>
-              <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Languages</Text>
+              <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t("Languages")}</Text>
               <Text style={[styles.fieldValue, { color: colors.textPrimary }]}>
                 {country.languages
                   ? Object.values(country.languages).join(", ")
@@ -156,6 +162,7 @@ function CitiesSection({ countryName, cca2, router }) {
   const { toggleCityWishlist, isCityWishlisted } = useCityWishlist();
   const { toggleVisitedCity, isVisitedCity } = useVisited();
   const { colors } = useTheme();
+  const { t } = useLanguage();
   // Checks if city equals country
   const countryEntry = citiesData.data.find(
     (c) => (cca2 && c.iso2 === cca2) || c.country === countryName
@@ -165,9 +172,9 @@ function CitiesSection({ countryName, cca2, router }) {
   if (!cities.length) {
     return (
       <View style={styles.citiesSection}>
-        <Text style={[styles.citiesSectionTitle, { color: colors.textPrimary }]}>Cities to Explore</Text>
+        <Text style={[styles.citiesSectionTitle, { color: colors.textPrimary }]}>{t("Cities to Explore")}</Text>
         <View style={[styles.noCitiesBox, { backgroundColor: colors.card }]}>
-          <Text style={[styles.noCitiesText, { color: colors.textMuted }]}>No City data for non Touristic countries</Text>
+          <Text style={[styles.noCitiesText, { color: colors.textMuted }]}>{t("No City data for non Touristic countries")}</Text>
         </View>
       </View>
     );
@@ -175,7 +182,7 @@ function CitiesSection({ countryName, cca2, router }) {
 
   return (
     <View style={styles.citiesSection}>
-      <Text style={[styles.citiesSectionTitle, { color: colors.textPrimary }]}>Cities to Explore</Text>
+      <Text style={[styles.citiesSectionTitle, { color: colors.textPrimary }]}>{t("Cities to Explore")}</Text>
       {cities.map((city) => {
         const wishlisted = isCityWishlisted(city.name, countryName);
         return (

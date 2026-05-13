@@ -15,6 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useWishlist } from "../Context/WishlistContext";
 import { TouchableOpacity } from "react-native";
 import { useTheme } from "../Context/ThemeContext";
+import { useLanguage } from "../Context/LanguageContext";
 
 // Fetches all countries from REST Countries API and renders a searchable, scrollable card list.
 export default function CountryCard() {
@@ -24,11 +25,12 @@ export default function CountryCard() {
   const [search, setSearch] = useState("");
   const { toggleWishlist, isWishlisted } = useWishlist();
   const { colors } = useTheme();
+  const { t, language } = useLanguage();
 
   // Fetch Country data from REST Countries API 
   useEffect(() => {
     fetch(
-      "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region,cca2,cca3",
+      "https://restcountries.com/v3.1/all?fields=name,capital,flags,currencies,languages,region,cca2,cca3,translations",
     )
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -47,10 +49,15 @@ export default function CountryCard() {
     const query = search.trim().toLowerCase();
     return data
       .filter(
-        (country) =>
-          country.name.common.toLowerCase().includes(query) ||
-          country.cca2?.toLowerCase() === query ||
-          country.cca3?.toLowerCase() === query,
+        (country) => {
+          const deName = country.translations?.deu?.common?.toLowerCase() ?? "";
+          return (
+            country.name.common.toLowerCase().includes(query) ||
+            deName.includes(query) ||
+            country.cca2?.toLowerCase() === query ||
+            country.cca3?.toLowerCase() === query
+          );
+        },
       )
       // Sort exact matches to the top forexample, searching "de" would show Germany first (cca2: "DE") and then other matches like "Sweden".
       .sort((a, b) => {
@@ -64,7 +71,7 @@ export default function CountryCard() {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#1a73e8" />
-        <Text style={styles.loadingText}>Länder werden geladen...</Text>
+        <Text style={styles.loadingText}>{t("Countries are loading...")}</Text>
       </View>
     );
   }
@@ -72,7 +79,7 @@ export default function CountryCard() {
   if (fetchError) {
     return (
       <View style={styles.loadingContainer}>
-        <Text style={[styles.loadingText, { color: "#b00" }]}>Could not load countries. Check your connection.</Text>
+        <Text style={[styles.loadingText, { color: "#b00" }]}>{t("Could not load countries. Check your connection.")}</Text>
       </View>
     );
   }
@@ -84,7 +91,7 @@ export default function CountryCard() {
         <Text style={styles.searchIcon}>🔍</Text>
         <TextInput
           style={[styles.searchInput, { color: colors.textPrimary }]}
-          placeholder="Search for a country..."
+          placeholder={t("Search for a country...")}
           placeholderTextColor={colors.textMuted}
           value={search}
           onChangeText={(text) => setSearch(text)}
@@ -132,7 +139,7 @@ export default function CountryCard() {
                   ) : null}
                   <View style={styles.overlay}>
                     <Text style={styles.name} numberOfLines={1}>
-                      {item.name.common}
+                      {language === "de" ? (item.translations?.deu?.common ?? item.name.common) : item.name.common}
                     </Text>
                     {item.capital?.[0] ? (
                       <Text style={styles.capital} numberOfLines={1}>
